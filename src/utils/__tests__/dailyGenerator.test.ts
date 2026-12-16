@@ -43,7 +43,7 @@ describe('Datasets & Deterministic Daily Generator (8 Rotating Topics)', () => {
     const pNext = generateDailyPuzzle('2026-12-17');
 
     expect(p1).toEqual(p2);
-    expect(new Set(p1.rounds.map((r) => r.category)).size).toBe(3);
+    expect(new Set(p1.rounds.map((r) => r.category)).size).toBe(5);
     expect(p1.rounds.map((r) => r.promptText)).not.toEqual(
       pNext.rounds.map((r) => r.promptText),
     );
@@ -62,8 +62,8 @@ describe('Datasets & Deterministic Daily Generator (8 Rotating Topics)', () => {
       const key = getLocalDateKey(d);
       const puzzle = generateDailyPuzzle(key);
 
-      expect(puzzle.rounds).toHaveLength(3);
-      expect(new Set(puzzle.rounds.map((r) => r.category)).size).toBe(3);
+      expect(puzzle.rounds).toHaveLength(5);
+      expect(new Set(puzzle.rounds.map((r) => r.category)).size).toBe(5);
 
       for (const round of puzzle.rounds) {
         seenCategories.add(round.category);
@@ -92,7 +92,7 @@ describe('Datasets & Deterministic Daily Generator (8 Rotating Topics)', () => {
     const practiceA = generatePracticePuzzle('seed-alpha');
     const practiceB = generatePracticePuzzle('seed-beta');
     expect(practiceA.mode).toBe('practice');
-    expect(practiceA.rounds).toHaveLength(3);
+    expect(practiceA.rounds).toHaveLength(5);
     expect(practiceA.seedKey).not.toBe(practiceB.seedKey);
   });
 });

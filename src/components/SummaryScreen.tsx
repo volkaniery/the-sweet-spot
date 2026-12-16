@@ -1,5 +1,9 @@
 import { useEffect, useMemo, useState } from 'react';
-import { CATEGORY_CONFIG, METRIC_CONFIGS } from '../data/catalog';
+import {
+  CATEGORY_CONFIG,
+  MAX_BASE_SCORE,
+  METRIC_CONFIGS,
+} from '../data/catalog';
 import type {
   DailyPuzzle,
   LifetimeStats,
@@ -228,7 +232,7 @@ export function SummaryScreen({
                 {totalScore.toLocaleString('en-US')}
               </span>
               <span className="text-xs tabular-nums text-[var(--text-muted)]">
-                / 3,000
+                / {MAX_BASE_SCORE.toLocaleString('en-US')}
               </span>
             </div>
             <div className="mt-1 text-xs tabular-nums text-[var(--text-secondary)]">
@@ -245,7 +249,7 @@ export function SummaryScreen({
                 {dailyAvg.toLocaleString('en-US')}
               </span>
               <span className="text-xs tabular-nums text-[var(--text-muted)]">
-                / 3,000
+                / {MAX_BASE_SCORE.toLocaleString('en-US')}
               </span>
             </div>
             <div

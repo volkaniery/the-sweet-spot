@@ -1,3 +1,4 @@
+import { MAX_BASE_SCORE } from '../data/catalog';
 import type {
   AccuracyTier,
   CategoryId,
@@ -57,7 +58,7 @@ export function buildShareText(
 
   // Narrow WhatsApp-safe monospace block (every line strictly <= 22 chars)
   const statLines: string[] = [
-    `SCORE   ${totalScore} / 3000`,
+    `SCORE   ${totalScore} / ${MAX_BASE_SCORE}`,
     `AVG ERR ${avgErr.toFixed(1)}%`,
   ];
 

@@ -1,6 +1,7 @@
 import {
   ALL_CATEGORIES,
   CATEGORY_CONFIG,
+  ROUNDS_PER_GAME,
 } from '../data/catalog';
 import type {
   AnyEntity,
@@ -162,23 +163,21 @@ function getCategoryVariants(category: CategoryId): GeneratedPromptVariant[] {
   return all;
 }
 
-function generateThreeVariedRounds(rng: () => number): RoundSpec[] {
-  // Shuffle all 8 categories deterministically and pick 3 distinct topics
+function generateDailyRounds(rng: () => number): RoundSpec[] {
+  // Shuffle all 8 categories deterministically and pick ROUNDS_PER_GAME (5) distinct topics
   const shuffledCats = [...ALL_CATEGORIES];
   for (let i = shuffledCats.length - 1; i > 0; i--) {
     const j = Math.floor(rng() * (i + 1));
     [shuffledCats[i], shuffledCats[j]] = [shuffledCats[j], shuffledCats[i]];
   }
-  const pickedCategories = shuffledCats.slice(0, 3);
+  const pickedCategories = shuffledCats.slice(0, ROUNDS_PER_GAME);
   const usedStyles = new Set<PromptStyle>();
 
   return pickedCategories.map((category, roundIndex) => {
     const variants = getCategoryVariants(category);
-    // Prefer a prompt style not yet used in today's 3 rounds
     const freshStyleVariants = variants.filter((v) => !usedStyles.has(v.promptStyle));
     const pool = freshStyleVariants.length > 0 ? freshStyleVariants : variants;
 
-    // Weight non-classic styles slightly higher so runs feel lively and varied
     const nonClassic = pool.filter((v) => v.promptStyle !== 'classic');
     const chosenPool =
       nonClassic.length > 0 && rng() < 0.72 ? nonClassic : pool;
@@ -190,7 +189,7 @@ function generateThreeVariedRounds(rng: () => number): RoundSpec[] {
 }
 
 export function generateDailyPuzzle(dateKey: string = getLocalDateKey()): DailyPuzzle {
-  const seedKey = `sweet-spot-daily-v2:${dateKey}`;
+  const seedKey = `sweet-spot-daily-v3:${dateKey}`;
   const rng = createMulberry32(hashSeedString(seedKey));
   const editionNumber = getEditionNumber(dateKey);
 
@@ -199,7 +198,7 @@ export function generateDailyPuzzle(dateKey: string = getLocalDateKey()): DailyP
     dateKey,
     editionNumber,
     seedKey,
-    rounds: generateThreeVariedRounds(rng),
+    rounds: generateDailyRounds(rng),
   };
 }
 
@@ -215,6 +214,6 @@ export function generatePracticePuzzle(seedHint?: string): DailyPuzzle {
     dateKey,
     editionNumber: getEditionNumber(dateKey),
     seedKey,
-    rounds: generateThreeVariedRounds(rng),
+    rounds: generateDailyRounds(rng),
   };
 }

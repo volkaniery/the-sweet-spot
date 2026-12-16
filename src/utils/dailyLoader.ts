@@ -1,4 +1,4 @@
-import { CATEGORY_CONFIG, METRIC_CONFIGS } from '../data/catalog';
+import { CATEGORY_CONFIG, METRIC_CONFIGS, ROUNDS_PER_GAME } from '../data/catalog';
 import type {
   CategoryId,
   DailyPuzzle,
@@ -33,7 +33,7 @@ const monthCache = new Map<string, MonthlyScheduleMap | null>();
 function hydrateScheduledRounds(
   entries: ScheduledRoundJson[],
 ): RoundSpec[] | null {
-  if (!Array.isArray(entries) || entries.length !== 3) return null;
+  if (!Array.isArray(entries) || entries.length !== ROUNDS_PER_GAME) return null;
 
   const hydrated: RoundSpec[] = [];
   for (let i = 0; i < entries.length; i++) {

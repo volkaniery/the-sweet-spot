@@ -26158,6 +26158,16 @@
     "optimalToken": "cbf2673e4b"
   },
   {
+    "promptId": "history:eventYear:classic:watt-steam-engine",
+    "category": "history",
+    "metricId": "eventYear",
+    "target": 1769,
+    "promptStyle": "classic",
+    "promptText": "Name a historical milestone or invention closest to 1769",
+    "excludedEntityIds": [],
+    "optimalToken": "40f8285e8676accb4eec7947cd6ab9c842"
+  },
+  {
     "promptId": "history:eventYear:mystery:watt-steam-engine",
     "category": "history",
     "metricId": "eventYear",
@@ -26182,6 +26192,19 @@
     "optimalToken": "5886d3c39e085756569282dad51442555a"
   },
   {
+    "promptId": "history:eventYear:offset:newton-principia:watt-steam-engine",
+    "category": "history",
+    "metricId": "eventYear",
+    "target": 1769,
+    "promptStyle": "gap_offset",
+    "promptText": "Name a milestone 82 years AFTER Newton Publishes Principia (1687)",
+    "styleBadge": "OFFSET +",
+    "excludedEntityIds": [
+      "newton-principia"
+    ],
+    "optimalToken": "c0e55a62066bdef7cef10b7b4d77cbf4c2"
+  },
+  {
     "promptId": "history:eventYear:classic:us-declaration",
     "category": "history",
     "metricId": "eventYear",
@@ -26190,6 +26213,40 @@
     "promptText": "Name a historical milestone or invention closest to 1776",
     "excludedEntityIds": [],
     "optimalToken": "eef902846275c705f1f353816070"
+  },
+  {
+    "promptId": "history:eventYear:mystery:us-declaration",
+    "category": "history",
+    "metricId": "eventYear",
+    "target": 1776,
+    "promptStyle": "mystery_stat",
+    "promptText": "Which milestone belongs to the exact year 1776?",
+    "styleBadge": "EXACT STAT",
+    "excludedEntityIds": [],
+    "optimalToken": "0c4be2ce80c7274f1341b3cb82c2"
+  },
+  {
+    "promptId": "history:eventYear:offset:newton-principia:us-declaration",
+    "category": "history",
+    "metricId": "eventYear",
+    "target": 1776,
+    "promptStyle": "gap_offset",
+    "promptText": "Name a milestone 89 years AFTER Newton Publishes Principia (1687)",
+    "styleBadge": "OFFSET +",
+    "excludedEntityIds": [
+      "newton-principia"
+    ],
+    "optimalToken": "44a80b63c824cee25ba25a66ca21"
+  },
+  {
+    "promptId": "history:eventYear:classic:french-revolution",
+    "category": "history",
+    "metricId": "eventYear",
+    "target": 1789,
+    "promptStyle": "classic",
+    "promptText": "Name a historical milestone or invention closest to 1789",
+    "excludedEntityIds": [],
+    "optimalToken": "6cf8b60cf57e7a9477e4b406eb6a368174"
   },
   {
     "promptId": "history:eventYear:mystery:french-revolution",
@@ -26216,6 +26273,19 @@
     "optimalToken": "d66dd6e94feb1a71cd71d4e351ff5664ce"
   },
   {
+    "promptId": "history:eventYear:offset:gutenberg-press:french-revolution",
+    "category": "history",
+    "metricId": "eventYear",
+    "target": 1789,
+    "promptStyle": "gap_offset",
+    "promptText": "Name a milestone 349 years AFTER Gutenberg Printing Press (1440)",
+    "styleBadge": "OFFSET +",
+    "excludedEntityIds": [
+      "gutenberg-press"
+    ],
+    "optimalToken": "f7ed8bd16e6b4749ecf189db707f0b5cef"
+  },
+  {
     "promptId": "history:eventYear:classic:smallpox-vaccine",
     "category": "history",
     "metricId": "eventYear",
@@ -26224,6 +26294,43 @@
     "promptText": "Name a historical milestone or invention closest to 1796",
     "excludedEntityIds": [],
     "optimalToken": "3bd77badb856f13d7dd473aabf47f828"
+  },
+  {
+    "promptId": "history:eventYear:mystery:smallpox-vaccine",
+    "category": "history",
+    "metricId": "eventYear",
+    "target": 1796,
+    "promptStyle": "mystery_stat",
+    "promptText": "Which milestone belongs to the exact year 1796?",
+    "styleBadge": "EXACT STAT",
+    "excludedEntityIds": [],
+    "optimalToken": "09055fe18a84d5714f0657e68d95dc64"
+  },
+  {
+    "promptId": "history:eventYear:offset:us-declaration:smallpox-vaccine",
+    "category": "history",
+    "metricId": "eventYear",
+    "target": 1796,
+    "promptStyle": "gap_offset",
+    "promptText": "Name a milestone 20 years AFTER U.S. Declaration of Independence (1776)",
+    "styleBadge": "OFFSET +",
+    "excludedEntityIds": [
+      "us-declaration"
+    ],
+    "optimalToken": "84f0699e0771e30ec2f361990060ea1b"
+  },
+  {
+    "promptId": "history:eventYear:offset:fall-constantinople:smallpox-vaccine",
+    "category": "history",
+    "metricId": "eventYear",
+    "target": 1796,
+    "promptStyle": "gap_offset",
+    "promptText": "Name a milestone 343 years AFTER Fall of Constantinople (1453)",
+    "styleBadge": "OFFSET +",
+    "excludedEntityIds": [
+      "fall-constantinople"
+    ],
+    "optimalToken": "e31150df6090da4fa51258d86781d35a"
   },
   {
     "promptId": "history:eventYear:mid:watt-steam-engine:first-photograph:smallpox-vaccine",
@@ -26238,6 +26345,16 @@
       "first-photograph"
     ],
     "optimalToken": "d85301075bd28b979e5009005cc38282"
+  },
+  {
+    "promptId": "history:eventYear:classic:rosetta-stone",
+    "category": "history",
+    "metricId": "eventYear",
+    "target": 1799,
+    "promptStyle": "classic",
+    "promptText": "Name a historical milestone or invention closest to 1799",
+    "excludedEntityIds": [],
+    "optimalToken": "2fc4cb06b5435dca36c7df05ac"
   },
   {
     "promptId": "history:eventYear:mystery:rosetta-stone",
@@ -26264,6 +26381,19 @@
     "optimalToken": "007ac56b9afd53a71979d16883"
   },
   {
+    "promptId": "history:eventYear:offset:columbus-americas:rosetta-stone",
+    "category": "history",
+    "metricId": "eventYear",
+    "target": 1799,
+    "promptStyle": "gap_offset",
+    "promptText": "Name a milestone 307 years AFTER Columbus Reaches the Americas (1492)",
+    "styleBadge": "OFFSET +",
+    "excludedEntityIds": [
+      "columbus-americas"
+    ],
+    "optimalToken": "24707e2dbef7e8e13d736a2ea7"
+  },
+  {
     "promptId": "history:eventYear:classic:morse-telegraph",
     "category": "history",
     "metricId": "eventYear",
@@ -26272,6 +26402,53 @@
     "promptText": "Name a historical milestone or invention closest to 1844",
     "excludedEntityIds": [],
     "optimalToken": "58885154cc56d3c6419a4c5dc003c7"
+  },
+  {
+    "promptId": "history:eventYear:mystery:morse-telegraph",
+    "category": "history",
+    "metricId": "eventYear",
+    "target": 1844,
+    "promptStyle": "mystery_stat",
+    "promptText": "Which milestone belongs to the exact year 1844?",
+    "styleBadge": "EXACT STAT",
+    "excludedEntityIds": [],
+    "optimalToken": "b9874b862d59c914a095568f210cdd"
+  },
+  {
+    "promptId": "history:eventYear:offset:battle-waterloo:morse-telegraph",
+    "category": "history",
+    "metricId": "eventYear",
+    "target": 1844,
+    "promptStyle": "gap_offset",
+    "promptText": "Name a milestone 29 years AFTER Battle of Waterloo (1815)",
+    "styleBadge": "OFFSET +",
+    "excludedEntityIds": [
+      "battle-waterloo"
+    ],
+    "optimalToken": "00f3a125942d23b719e1bc2c987837"
+  },
+  {
+    "promptId": "history:eventYear:offset:copernicus-heliocentrism:morse-telegraph",
+    "category": "history",
+    "metricId": "eventYear",
+    "target": 1844,
+    "promptStyle": "gap_offset",
+    "promptText": "Name a milestone 301 years AFTER Copernicus Publishes Heliocentric Model (1543)",
+    "styleBadge": "OFFSET +",
+    "excludedEntityIds": [
+      "copernicus-heliocentrism"
+    ],
+    "optimalToken": "3747ad29a3992fbb2e55b020afcc3b"
+  },
+  {
+    "promptId": "history:eventYear:classic:california-gold-rush",
+    "category": "history",
+    "metricId": "eventYear",
+    "target": 1848,
+    "promptStyle": "classic",
+    "promptText": "Name a historical milestone or invention closest to 1848",
+    "excludedEntityIds": [],
+    "optimalToken": "faaf5207633dc884e8b71b016236d6cffbab3d36"
   },
   {
     "promptId": "history:eventYear:mystery:california-gold-rush",
@@ -26298,6 +26475,19 @@
     "optimalToken": "a98bc3ef3019596cbb938ae931124727a88facde"
   },
   {
+    "promptId": "history:eventYear:offset:galileo-telescope:california-gold-rush",
+    "category": "history",
+    "metricId": "eventYear",
+    "target": 1848,
+    "promptStyle": "gap_offset",
+    "promptText": "Name a milestone 239 years AFTER Galileo Improves the Telescope (1609)",
+    "styleBadge": "OFFSET +",
+    "excludedEntityIds": [
+      "galileo-telescope"
+    ],
+    "optimalToken": "9b70ae8002e234038968e78603e92a489a74c1b1"
+  },
+  {
     "promptId": "history:eventYear:classic:darwin-origin",
     "category": "history",
     "metricId": "eventYear",
@@ -26306,6 +26496,53 @@
     "promptText": "Name a historical milestone or invention closest to 1859",
     "excludedEntityIds": [],
     "optimalToken": "f112ffe26081247eff02e2f46f"
+  },
+  {
+    "promptId": "history:eventYear:mystery:darwin-origin",
+    "category": "history",
+    "metricId": "eventYear",
+    "target": 1859,
+    "promptStyle": "mystery_stat",
+    "promptText": "Which milestone belongs to the exact year 1859?",
+    "styleBadge": "EXACT STAT",
+    "excludedEntityIds": [],
+    "optimalToken": "f92dc3e768be187bf73ddef167"
+  },
+  {
+    "promptId": "history:eventYear:offset:morse-telegraph:darwin-origin",
+    "category": "history",
+    "metricId": "eventYear",
+    "target": 1859,
+    "promptStyle": "gap_offset",
+    "promptText": "Name a milestone 15 years AFTER First Telegraph Message (1844)",
+    "styleBadge": "OFFSET +",
+    "excludedEntityIds": [
+      "morse-telegraph"
+    ],
+    "optimalToken": "8ffa5e3c1e6985a081ea432a11"
+  },
+  {
+    "promptId": "history:eventYear:offset:mayflower-plymouth:darwin-origin",
+    "category": "history",
+    "metricId": "eventYear",
+    "target": 1859,
+    "promptStyle": "gap_offset",
+    "promptText": "Name a milestone 239 years AFTER Mayflower Lands at Plymouth (1620)",
+    "styleBadge": "OFFSET +",
+    "excludedEntityIds": [
+      "mayflower-plymouth"
+    ],
+    "optimalToken": "16fd8bb7876e502b18ed96a188"
+  },
+  {
+    "promptId": "history:eventYear:classic:american-civil-war",
+    "category": "history",
+    "metricId": "eventYear",
+    "target": 1861,
+    "promptStyle": "classic",
+    "promptText": "Name a historical milestone or invention closest to 1861",
+    "excludedEntityIds": [],
+    "optimalToken": "7f1800bbeb8a80232b0e04b7e38dc4326f17"
   },
   {
     "promptId": "history:eventYear:mystery:american-civil-war",
@@ -26332,6 +26569,19 @@
     "optimalToken": "15b736c28125b65a41a132ce8922f24b05b8"
   },
   {
+    "promptId": "history:eventYear:offset:newton-principia:american-civil-war",
+    "category": "history",
+    "metricId": "eventYear",
+    "target": 1861,
+    "promptStyle": "gap_offset",
+    "promptText": "Name a milestone 174 years AFTER Newton Publishes Principia (1687)",
+    "styleBadge": "OFFSET +",
+    "excludedEntityIds": [
+      "newton-principia"
+    ],
+    "optimalToken": "b976a5522de425caed60a15e25e361dba979"
+  },
+  {
     "promptId": "history:eventYear:classic:mendeleev-periodic-table",
     "category": "history",
     "metricId": "eventYear",
@@ -26340,6 +26590,53 @@
     "promptText": "Name a historical milestone or invention closest to 1869",
     "excludedEntityIds": [],
     "optimalToken": "ece7261a7872a99fefb73013677fab96f8f1153a8c4cd0af"
+  },
+  {
+    "promptId": "history:eventYear:mystery:mendeleev-periodic-table",
+    "category": "history",
+    "metricId": "eventYear",
+    "target": 1869,
+    "promptStyle": "mystery_stat",
+    "promptText": "Which milestone belongs to the exact year 1869?",
+    "styleBadge": "EXACT STAT",
+    "excludedEntityIds": [],
+    "optimalToken": "0ccf4db0985ac2350f9f5bb98757c03c18d97e906c64bb05"
+  },
+  {
+    "promptId": "history:eventYear:offset:darwin-origin:mendeleev-periodic-table",
+    "category": "history",
+    "metricId": "eventYear",
+    "target": 1869,
+    "promptStyle": "gap_offset",
+    "promptText": "Name a milestone 10 years AFTER Darwin Publishes On the Origin of Species (1859)",
+    "styleBadge": "OFFSET +",
+    "excludedEntityIds": [
+      "darwin-origin"
+    ],
+    "optimalToken": "ebd59e107f401195e8858819604d139cffc3ad308b7e68a5"
+  },
+  {
+    "promptId": "history:eventYear:offset:watt-steam-engine:mendeleev-periodic-table",
+    "category": "history",
+    "metricId": "eventYear",
+    "target": 1869,
+    "promptStyle": "gap_offset",
+    "promptText": "Name a milestone 100 years AFTER James Watt Steam Engine (1769)",
+    "styleBadge": "OFFSET +",
+    "excludedEntityIds": [
+      "watt-steam-engine"
+    ],
+    "optimalToken": "4db82061d92dafe44ee83668c620aded59ae13412d13d6d4"
+  },
+  {
+    "promptId": "history:eventYear:classic:bell-telephone",
+    "category": "history",
+    "metricId": "eventYear",
+    "target": 1876,
+    "promptStyle": "classic",
+    "promptText": "Name a historical milestone or invention closest to 1876",
+    "excludedEntityIds": [],
+    "optimalToken": "528a7a108107f7944d87761bca1e"
   },
   {
     "promptId": "history:eventYear:mystery:bell-telephone",
@@ -26366,6 +26663,19 @@
     "optimalToken": "562df53e85a078ba4920f935ceb9"
   },
   {
+    "promptId": "history:eventYear:offset:us-declaration:bell-telephone",
+    "category": "history",
+    "metricId": "eventYear",
+    "target": 1876,
+    "promptStyle": "gap_offset",
+    "promptText": "Name a milestone 100 years AFTER U.S. Declaration of Independence (1776)",
+    "styleBadge": "OFFSET +",
+    "excludedEntityIds": [
+      "us-declaration"
+    ],
+    "optimalToken": "058f9926d60214a21a82952d9d1b"
+  },
+  {
     "promptId": "history:eventYear:mid:darwin-origin:modern-olympics:bell-telephone",
     "category": "history",
     "metricId": "eventYear",
@@ -26388,6 +26698,53 @@
     "promptText": "Name a historical milestone or invention closest to 1879",
     "excludedEntityIds": [],
     "optimalToken": "7a875f3fec119fa46e9c5630a615cfac6d"
+  },
+  {
+    "promptId": "history:eventYear:mystery:edison-light-bulb",
+    "category": "history",
+    "metricId": "eventYear",
+    "target": 1879,
+    "promptStyle": "mystery_stat",
+    "promptText": "Which milestone belongs to the exact year 1879?",
+    "styleBadge": "EXACT STAT",
+    "excludedEntityIds": [],
+    "optimalToken": "6db34e61fb258efa79a8476eb121def27a"
+  },
+  {
+    "promptId": "history:eventYear:offset:mendeleev-periodic-table:edison-light-bulb",
+    "category": "history",
+    "metricId": "eventYear",
+    "target": 1879,
+    "promptStyle": "gap_offset",
+    "promptText": "Name a milestone 10 years AFTER Mendeleev Periodic Table (1869)",
+    "styleBadge": "OFFSET +",
+    "excludedEntityIds": [
+      "mendeleev-periodic-table"
+    ],
+    "optimalToken": "d459de6442cf1effc042d76b08cb4ef7c3"
+  },
+  {
+    "promptId": "history:eventYear:offset:french-revolution:edison-light-bulb",
+    "category": "history",
+    "metricId": "eventYear",
+    "target": 1879,
+    "promptStyle": "gap_offset",
+    "promptText": "Name a milestone 90 years AFTER Storming of the Bastille (1789)",
+    "styleBadge": "OFFSET +",
+    "excludedEntityIds": [
+      "french-revolution"
+    ],
+    "optimalToken": "e7720e8871e4ce13f36907873be09e1bf0"
+  },
+  {
+    "promptId": "history:eventYear:classic:benz-automobile",
+    "category": "history",
+    "metricId": "eventYear",
+    "target": 1886,
+    "promptStyle": "classic",
+    "promptText": "Name a historical milestone or invention closest to 1886",
+    "excludedEntityIds": [],
+    "optimalToken": "78a0a878ab3837f26db0a168e73d2f"
   },
   {
     "promptId": "history:eventYear:mystery:benz-automobile",
@@ -26414,6 +26771,19 @@
     "optimalToken": "101b3d28c383a2a2050b34388f86ba"
   },
   {
+    "promptId": "history:eventYear:offset:smallpox-vaccine:benz-automobile",
+    "category": "history",
+    "metricId": "eventYear",
+    "target": 1886,
+    "promptStyle": "gap_offset",
+    "promptText": "Name a milestone 90 years AFTER First Smallpox Vaccine (1796)",
+    "styleBadge": "OFFSET +",
+    "excludedEntityIds": [
+      "smallpox-vaccine"
+    ],
+    "optimalToken": "221be1dff1837e55370be8cfbd8666"
+  },
+  {
     "promptId": "history:eventYear:classic:modern-olympics",
     "category": "history",
     "metricId": "eventYear",
@@ -26422,6 +26792,53 @@
     "promptText": "Name a historical milestone or invention closest to 1896",
     "excludedEntityIds": [],
     "optimalToken": "78e4fee3fb79336d61eafffee87c65"
+  },
+  {
+    "promptId": "history:eventYear:mystery:modern-olympics",
+    "category": "history",
+    "metricId": "eventYear",
+    "target": 1896,
+    "promptStyle": "mystery_stat",
+    "promptText": "Which milestone belongs to the exact year 1896?",
+    "styleBadge": "EXACT STAT",
+    "excludedEntityIds": [],
+    "optimalToken": "f740e01b74dd2d95ee4ee10667d87b"
+  },
+  {
+    "promptId": "history:eventYear:offset:edison-light-bulb:modern-olympics",
+    "category": "history",
+    "metricId": "eventYear",
+    "target": 1896,
+    "promptStyle": "gap_offset",
+    "promptText": "Name a milestone 17 years AFTER Edison Practical Light Bulb (1879)",
+    "styleBadge": "OFFSET +",
+    "excludedEntityIds": [
+      "edison-light-bulb"
+    ],
+    "optimalToken": "bd7a8cec3ee74162a4748df12de217"
+  },
+  {
+    "promptId": "history:eventYear:offset:rosetta-stone:modern-olympics",
+    "category": "history",
+    "metricId": "eventYear",
+    "target": 1896,
+    "promptStyle": "gap_offset",
+    "promptText": "Name a milestone 97 years AFTER Discovery of the Rosetta Stone (1799)",
+    "styleBadge": "OFFSET +",
+    "excludedEntityIds": [
+      "rosetta-stone"
+    ],
+    "optimalToken": "2f5b85eaacc64864365584f7bfc31e"
+  },
+  {
+    "promptId": "history:eventYear:classic:wright-brothers-flight",
+    "category": "history",
+    "metricId": "eventYear",
+    "target": 1903,
+    "promptStyle": "classic",
+    "promptText": "Name a historical milestone or invention closest to 1903",
+    "excludedEntityIds": [],
+    "optimalToken": "790ce69ffa96261e6409f398ff987059780296af0aa6"
   },
   {
     "promptId": "history:eventYear:mystery:wright-brothers-flight",
@@ -26448,6 +26865,19 @@
     "optimalToken": "7e137849fd89b8c863166d4ef887ee8f7f1d08790db9"
   },
   {
+    "promptId": "history:eventYear:offset:battle-waterloo:wright-brothers-flight",
+    "category": "history",
+    "metricId": "eventYear",
+    "target": 1903,
+    "promptStyle": "gap_offset",
+    "promptText": "Name a milestone 88 years AFTER Battle of Waterloo (1815)",
+    "styleBadge": "OFFSET +",
+    "excludedEntityIds": [
+      "battle-waterloo"
+    ],
+    "optimalToken": "c76c0f1744f6cf96da691a1041f899d1c6627f27b4c6"
+  },
+  {
     "promptId": "history:eventYear:classic:einstein-relativity",
     "category": "history",
     "metricId": "eventYear",
@@ -26456,6 +26886,53 @@
     "promptText": "Name a historical milestone or invention closest to 1905",
     "excludedEntityIds": [],
     "optimalToken": "1d0fe7f9909f64604d0ce4ee8d866c70010280"
+  },
+  {
+    "promptId": "history:eventYear:mystery:einstein-relativity",
+    "category": "history",
+    "metricId": "eventYear",
+    "target": 1905,
+    "promptStyle": "mystery_stat",
+    "promptText": "Which milestone belongs to the exact year 1905?",
+    "styleBadge": "EXACT STAT",
+    "excludedEntityIds": [],
+    "optimalToken": "af0d5b7f229dd8e6ff0e58683f84d0f6b3003c"
+  },
+  {
+    "promptId": "history:eventYear:offset:modern-olympics:einstein-relativity",
+    "category": "history",
+    "metricId": "eventYear",
+    "target": 1905,
+    "promptStyle": "gap_offset",
+    "promptText": "Name a milestone 9 years AFTER First Modern Olympic Games (1896)",
+    "styleBadge": "OFFSET +",
+    "excludedEntityIds": [
+      "modern-olympics"
+    ],
+    "optimalToken": "9ab267fe1722e467cab164e90a3bec7786bf00"
+  },
+  {
+    "promptId": "history:eventYear:offset:first-photograph:einstein-relativity",
+    "category": "history",
+    "metricId": "eventYear",
+    "target": 1905,
+    "promptStyle": "gap_offset",
+    "promptText": "Name a milestone 79 years AFTER First Permanent Photograph (1826)",
+    "styleBadge": "OFFSET +",
+    "excludedEntityIds": [
+      "first-photograph"
+    ],
+    "optimalToken": "d158fc5a5cc87fc3815bff4d41d177d3cd559b"
+  },
+  {
+    "promptId": "history:eventYear:classic:model-t-ford",
+    "category": "history",
+    "metricId": "eventYear",
+    "target": 1908,
+    "promptStyle": "classic",
+    "promptText": "Name a historical milestone or invention closest to 1908",
+    "excludedEntityIds": [],
+    "optimalToken": "ab118bf336cf1f3fb80995fa"
   },
   {
     "promptId": "history:eventYear:mystery:model-t-ford",
@@ -26482,6 +26959,19 @@
     "optimalToken": "4e822be2d35cbf2e5d9a35eb"
   },
   {
+    "promptId": "history:eventYear:offset:morse-telegraph:model-t-ford",
+    "category": "history",
+    "metricId": "eventYear",
+    "target": 1908,
+    "promptStyle": "gap_offset",
+    "promptText": "Name a milestone 64 years AFTER First Telegraph Message (1844)",
+    "styleBadge": "OFFSET +",
+    "excludedEntityIds": [
+      "morse-telegraph"
+    ],
+    "optimalToken": "d39338884e4dac44c08b2681"
+  },
+  {
     "promptId": "history:eventYear:mid:modern-olympics:king-tut-tomb:model-t-ford",
     "category": "history",
     "metricId": "eventYear",
@@ -26504,6 +26994,53 @@
     "promptText": "Name a historical milestone or invention closest to 1912",
     "excludedEntityIds": [],
     "optimalToken": "0478b34682e4208e1b60a1448deb2c"
+  },
+  {
+    "promptId": "history:eventYear:mystery:titanic-sinking",
+    "category": "history",
+    "metricId": "eventYear",
+    "target": 1912,
+    "promptStyle": "mystery_stat",
+    "promptText": "Which milestone belongs to the exact year 1912?",
+    "styleBadge": "EXACT STAT",
+    "excludedEntityIds": [],
+    "optimalToken": "8ce51aaf0a79896793fd08ad057685"
+  },
+  {
+    "promptId": "history:eventYear:offset:einstein-relativity:titanic-sinking",
+    "category": "history",
+    "metricId": "eventYear",
+    "target": 1912,
+    "promptStyle": "gap_offset",
+    "promptText": "Name a milestone 7 years AFTER Einstein Special Relativity (1905)",
+    "styleBadge": "OFFSET +",
+    "excludedEntityIds": [
+      "einstein-relativity"
+    ],
+    "optimalToken": "431eb59ac58226525c06a798ca8d2a"
+  },
+  {
+    "promptId": "history:eventYear:offset:california-gold-rush:titanic-sinking",
+    "category": "history",
+    "metricId": "eventYear",
+    "target": 1912,
+    "promptStyle": "gap_offset",
+    "promptText": "Name a milestone 64 years AFTER California Gold Rush Begins (1848)",
+    "styleBadge": "OFFSET +",
+    "excludedEntityIds": [
+      "california-gold-rush"
+    ],
+    "optimalToken": "c895ddc44e094e0cd78dcfc6410642"
+  },
+  {
+    "promptId": "history:eventYear:classic:world-war-i-begins",
+    "category": "history",
+    "metricId": "eventYear",
+    "target": 1914,
+    "promptStyle": "classic",
+    "promptText": "Name a historical milestone or invention closest to 1914",
+    "excludedEntityIds": [],
+    "optimalToken": "68c88a33e7160bba7592997ae95613ba61c4"
   },
   {
     "promptId": "history:eventYear:mystery:world-war-i-begins",
@@ -26530,6 +27067,19 @@
     "optimalToken": "6560d2cbeabe5342783ac182e4fe4b426c6c"
   },
   {
+    "promptId": "history:eventYear:offset:darwin-origin:world-war-i-begins",
+    "category": "history",
+    "metricId": "eventYear",
+    "target": 1914,
+    "promptStyle": "gap_offset",
+    "promptText": "Name a milestone 55 years AFTER Darwin Publishes On the Origin of Species (1859)",
+    "styleBadge": "OFFSET +",
+    "excludedEntityIds": [
+      "darwin-origin"
+    ],
+    "optimalToken": "54f8fb62db267aeb49a2e82bd56662eb5df4"
+  },
+  {
     "promptId": "history:eventYear:classic:king-tut-tomb",
     "category": "history",
     "metricId": "eventYear",
@@ -26538,6 +27088,53 @@
     "promptText": "Name a historical milestone or invention closest to 1922",
     "excludedEntityIds": [],
     "optimalToken": "54be07838e3f98140abb0e81c9"
+  },
+  {
+    "promptId": "history:eventYear:mystery:king-tut-tomb",
+    "category": "history",
+    "metricId": "eventYear",
+    "target": 1922,
+    "promptStyle": "mystery_stat",
+    "promptText": "Which milestone belongs to the exact year 1922?",
+    "styleBadge": "EXACT STAT",
+    "excludedEntityIds": [],
+    "optimalToken": "ff8b8f9b250a100ca18e869962"
+  },
+  {
+    "promptId": "history:eventYear:offset:titanic-sinking:king-tut-tomb",
+    "category": "history",
+    "metricId": "eventYear",
+    "target": 1922,
+    "promptStyle": "gap_offset",
+    "promptText": "Name a milestone 10 years AFTER Sinking of the RMS Titanic (1912)",
+    "styleBadge": "OFFSET +",
+    "excludedEntityIds": [
+      "titanic-sinking"
+    ],
+    "optimalToken": "bb0a4848618bd7dfe50f414a26"
+  },
+  {
+    "promptId": "history:eventYear:offset:american-civil-war:king-tut-tomb",
+    "category": "history",
+    "metricId": "eventYear",
+    "target": 1922,
+    "promptStyle": "gap_offset",
+    "promptText": "Name a milestone 61 years AFTER American Civil War Begins (1861)",
+    "styleBadge": "OFFSET +",
+    "excludedEntityIds": [
+      "american-civil-war"
+    ],
+    "optimalToken": "ef84097a350596edb181007872"
+  },
+  {
+    "promptId": "history:eventYear:classic:first-television",
+    "category": "history",
+    "metricId": "eventYear",
+    "target": 1926,
+    "promptStyle": "classic",
+    "promptText": "Name a historical milestone or invention closest to 1926",
+    "excludedEntityIds": [],
+    "optimalToken": "8c053a9602ddb8049e1136840d91ab07"
   },
   {
     "promptId": "history:eventYear:mystery:first-television",
@@ -26564,6 +27161,19 @@
     "optimalToken": "608a6449ee52e6db729e685be11ef5d8"
   },
   {
+    "promptId": "history:eventYear:offset:mendeleev-periodic-table:first-television",
+    "category": "history",
+    "metricId": "eventYear",
+    "target": 1926,
+    "promptStyle": "gap_offset",
+    "promptText": "Name a milestone 57 years AFTER Mendeleev Periodic Table (1869)",
+    "styleBadge": "OFFSET +",
+    "excludedEntityIds": [
+      "mendeleev-periodic-table"
+    ],
+    "optimalToken": "e02ed8536ef65ac1f23ad44161ba49c2"
+  },
+  {
     "promptId": "history:eventYear:classic:lindbergh-atlantic",
     "category": "history",
     "metricId": "eventYear",
@@ -26572,6 +27182,53 @@
     "promptText": "Name a historical milestone or invention closest to 1927",
     "excludedEntityIds": [],
     "optimalToken": "87d20094154298139b8e078c134e8c0892c8"
+  },
+  {
+    "promptId": "history:eventYear:mystery:lindbergh-atlantic",
+    "category": "history",
+    "metricId": "eventYear",
+    "target": 1927,
+    "promptStyle": "mystery_stat",
+    "promptText": "Which milestone belongs to the exact year 1927?",
+    "styleBadge": "EXACT STAT",
+    "excludedEntityIds": [],
+    "optimalToken": "9b3cc0fe09ac58798760c7e60fa04c628e26"
+  },
+  {
+    "promptId": "history:eventYear:offset:king-tut-tomb:lindbergh-atlantic",
+    "category": "history",
+    "metricId": "eventYear",
+    "target": 1927,
+    "promptStyle": "gap_offset",
+    "promptText": "Name a milestone 5 years AFTER Discovery of King Tut Tomb (1922)",
+    "styleBadge": "OFFSET +",
+    "excludedEntityIds": [
+      "king-tut-tomb"
+    ],
+    "optimalToken": "9056762102c6eea68c0a713904cafabd854c"
+  },
+  {
+    "promptId": "history:eventYear:offset:bell-telephone:lindbergh-atlantic",
+    "category": "history",
+    "metricId": "eventYear",
+    "target": 1927,
+    "promptStyle": "gap_offset",
+    "promptText": "Name a milestone 51 years AFTER First Telephone Call (1876)",
+    "styleBadge": "OFFSET +",
+    "excludedEntityIds": [
+      "bell-telephone"
+    ],
+    "optimalToken": "10d12c2c8241b4ab0c8d2b34844da0b005cb"
+  },
+  {
+    "promptId": "history:eventYear:classic:penicillin-discovery",
+    "category": "history",
+    "metricId": "eventYear",
+    "target": 1928,
+    "promptStyle": "classic",
+    "promptText": "Name a historical milestone or invention closest to 1928",
+    "excludedEntityIds": [],
+    "optimalToken": "31081773be9891f2301b5c76bc8a96f927187b53"
   },
   {
     "promptId": "history:eventYear:mystery:penicillin-discovery",
@@ -26598,6 +27255,19 @@
     "optimalToken": "260496eea994106f2717ddebab8617643014face"
   },
   {
+    "promptId": "history:eventYear:offset:edison-light-bulb:penicillin-discovery",
+    "category": "history",
+    "metricId": "eventYear",
+    "target": 1928,
+    "promptStyle": "gap_offset",
+    "promptText": "Name a milestone 49 years AFTER Edison Practical Light Bulb (1879)",
+    "styleBadge": "OFFSET +",
+    "excludedEntityIds": [
+      "edison-light-bulb"
+    ],
+    "optimalToken": "251e11d5aa8e9754240d5ad0a89c905f330e7df5"
+  },
+  {
     "promptId": "history:eventYear:mid:king-tut-tomb:world-war-ii-begins:penicillin-discovery",
     "category": "history",
     "metricId": "eventYear",
@@ -26620,6 +27290,53 @@
     "promptText": "Name a historical milestone or invention closest to 1929",
     "excludedEntityIds": [],
     "optimalToken": "f2a4403d342adca7f8b850747223c1aefd"
+  },
+  {
+    "promptId": "history:eventYear:mystery:wall-street-crash",
+    "category": "history",
+    "metricId": "eventYear",
+    "target": 1929,
+    "promptStyle": "mystery_stat",
+    "promptText": "Which milestone belongs to the exact year 1929?",
+    "styleBadge": "EXACT STAT",
+    "excludedEntityIds": [],
+    "optimalToken": "20bb3564e635a9fe2aa7252da03cb4f72f"
+  },
+  {
+    "promptId": "history:eventYear:offset:lindbergh-atlantic:wall-street-crash",
+    "category": "history",
+    "metricId": "eventYear",
+    "target": 1929,
+    "promptStyle": "gap_offset",
+    "promptText": "Name a milestone 2 years AFTER Lindbergh Solo Atlantic Flight (1927)",
+    "styleBadge": "OFFSET +",
+    "excludedEntityIds": [
+      "lindbergh-atlantic"
+    ],
+    "optimalToken": "c424815d02aa1dc7ce38911444a300cecb"
+  },
+  {
+    "promptId": "history:eventYear:offset:benz-automobile:wall-street-crash",
+    "category": "history",
+    "metricId": "eventYear",
+    "target": 1929,
+    "promptStyle": "gap_offset",
+    "promptText": "Name a milestone 43 years AFTER First Gasoline Automobile (1886)",
+    "styleBadge": "OFFSET +",
+    "excludedEntityIds": [
+      "benz-automobile"
+    ],
+    "optimalToken": "f10c1975378285effb10093c718b98e6fe"
+  },
+  {
+    "promptId": "history:eventYear:classic:first-world-cup",
+    "category": "history",
+    "metricId": "eventYear",
+    "target": 1930,
+    "promptStyle": "classic",
+    "promptText": "Name a historical milestone or invention closest to 1930",
+    "excludedEntityIds": [],
+    "optimalToken": "37e5a8beb93d29263bf8b6e8a66d26"
   },
   {
     "promptId": "history:eventYear:mystery:first-world-cup",
@@ -26646,6 +27363,19 @@
     "optimalToken": "2928c01da7f041852535de4bb8a04e"
   },
   {
+    "promptId": "history:eventYear:offset:modern-olympics:first-world-cup",
+    "category": "history",
+    "metricId": "eventYear",
+    "target": 1930,
+    "promptStyle": "gap_offset",
+    "promptText": "Name a milestone 34 years AFTER First Modern Olympic Games (1896)",
+    "styleBadge": "OFFSET +",
+    "excludedEntityIds": [
+      "modern-olympics"
+    ],
+    "optimalToken": "b9612cfa37b9ad62b57c32ac28e9a2"
+  },
+  {
     "promptId": "history:eventYear:classic:world-war-ii-begins",
     "category": "history",
     "metricId": "eventYear",
@@ -26654,6 +27384,43 @@
     "promptText": "Name a historical milestone or invention closest to 1939",
     "excludedEntityIds": [],
     "optimalToken": "91bcd7f21e62567b8ce6c4ff5f254c759fada6"
+  },
+  {
+    "promptId": "history:eventYear:mystery:world-war-ii-begins",
+    "category": "history",
+    "metricId": "eventYear",
+    "target": 1939,
+    "promptStyle": "mystery_stat",
+    "promptText": "Which milestone belongs to the exact year 1939?",
+    "styleBadge": "EXACT STAT",
+    "excludedEntityIds": [],
+    "optimalToken": "7f6b9827f0b519ae62318b2ab1f203a0717ae9"
+  },
+  {
+    "promptId": "history:eventYear:offset:wall-street-crash:world-war-ii-begins",
+    "category": "history",
+    "metricId": "eventYear",
+    "target": 1939,
+    "promptStyle": "gap_offset",
+    "promptText": "Name a milestone 10 years AFTER Wall Street Crash (1929)",
+    "styleBadge": "OFFSET +",
+    "excludedEntityIds": [
+      "wall-street-crash"
+    ],
+    "optimalToken": "4a42e6e9c59c67605718f5e484db7d6e445397"
+  },
+  {
+    "promptId": "history:eventYear:offset:wright-brothers-flight:world-war-ii-begins",
+    "category": "history",
+    "metricId": "eventYear",
+    "target": 1939,
+    "promptStyle": "gap_offset",
+    "promptText": "Name a milestone 36 years AFTER Wright Brothers First Flight (1903)",
+    "styleBadge": "OFFSET +",
+    "excludedEntityIds": [
+      "wright-brothers-flight"
+    ],
+    "optimalToken": "7c3f137ff3e192f661650072b2a688f8722e62"
   },
   {
     "promptId": "history:eventYear:mid:penicillin-discovery:dna-double-helix:world-war-ii-begins",
@@ -26668,6 +27435,16 @@
       "dna-double-helix"
     ],
     "optimalToken": "553de631dae367b84867f53c9ba47db65b2c97"
+  },
+  {
+    "promptId": "history:eventYear:classic:united-nations-founded",
+    "category": "history",
+    "metricId": "eventYear",
+    "target": 1945,
+    "promptStyle": "classic",
+    "promptText": "Name a historical milestone or invention closest to 1945",
+    "excludedEntityIds": [],
+    "optimalToken": "bd8e290c3118e992b18c211f3207e192b7855e2cc128"
   },
   {
     "promptId": "history:eventYear:mystery:united-nations-founded",
@@ -26694,6 +27471,19 @@
     "optimalToken": "bdf912dc316fd242b1fb1acf3270da42b7f265fcc15f"
   },
   {
+    "promptId": "history:eventYear:offset:einstein-relativity:united-nations-founded",
+    "category": "history",
+    "metricId": "eventYear",
+    "target": 1945,
+    "promptStyle": "gap_offset",
+    "promptText": "Name a milestone 40 years AFTER Einstein Special Relativity (1905)",
+    "styleBadge": "OFFSET +",
+    "excludedEntityIds": [
+      "einstein-relativity"
+    ],
+    "optimalToken": "13857ef59f13be6b1f8776e69c0cb66b198e09d56f23"
+  },
+  {
     "promptId": "history:eventYear:classic:transistor-invented",
     "category": "history",
     "metricId": "eventYear",
@@ -26702,6 +27492,53 @@
     "promptText": "Name a historical milestone or invention closest to 1947",
     "excludedEntityIds": [],
     "optimalToken": "0c91231b9716b5850f8967148201ab971c9656"
+  },
+  {
+    "promptId": "history:eventYear:mystery:transistor-invented",
+    "category": "history",
+    "metricId": "eventYear",
+    "target": 1947,
+    "promptStyle": "mystery_stat",
+    "promptText": "Which milestone belongs to the exact year 1947?",
+    "styleBadge": "EXACT STAT",
+    "excludedEntityIds": [],
+    "optimalToken": "1d2c11b986ab87271e3455b693bc99350d2b64"
+  },
+  {
+    "promptId": "history:eventYear:offset:world-war-ii-begins:transistor-invented",
+    "category": "history",
+    "metricId": "eventYear",
+    "target": 1947,
+    "promptStyle": "gap_offset",
+    "promptText": "Name a milestone 8 years AFTER World War II Begins (1939)",
+    "styleBadge": "OFFSET +",
+    "excludedEntityIds": [
+      "world-war-ii-begins"
+    ],
+    "optimalToken": "78ea0c96e36d9a087bf24899f67a841a68ed79"
+  },
+  {
+    "promptId": "history:eventYear:offset:model-t-ford:transistor-invented",
+    "category": "history",
+    "metricId": "eventYear",
+    "target": 1947,
+    "promptStyle": "gap_offset",
+    "promptText": "Name a milestone 39 years AFTER Ford Model T Debuts (1908)",
+    "styleBadge": "OFFSET +",
+    "excludedEntityIds": [
+      "model-t-ford"
+    ],
+    "optimalToken": "70bfa32feb3835b173a7e720fe2f2ba360b8d6"
+  },
+  {
+    "promptId": "history:eventYear:classic:dna-double-helix",
+    "category": "history",
+    "metricId": "eventYear",
+    "target": 1953,
+    "promptStyle": "classic",
+    "promptText": "Name a historical milestone or invention closest to 1953",
+    "excludedEntityIds": [],
+    "optimalToken": "a45bc42038c654ebb448806d31cd40f9"
   },
   {
     "promptId": "history:eventYear:mystery:dna-double-helix",
@@ -26728,6 +27565,19 @@
     "optimalToken": "ef8cef8673117f4dff9fabcb7a1a6b5f"
   },
   {
+    "promptId": "history:eventYear:offset:titanic-sinking:dna-double-helix",
+    "category": "history",
+    "metricId": "eventYear",
+    "target": 1953,
+    "promptStyle": "gap_offset",
+    "promptText": "Name a milestone 41 years AFTER Sinking of the RMS Titanic (1912)",
+    "styleBadge": "OFFSET +",
+    "excludedEntityIds": [
+      "titanic-sinking"
+    ],
+    "optimalToken": "1e29ff4f82b46f840e3abb028bbf7b96"
+  },
+  {
     "promptId": "history:eventYear:mid:first-television:voyager-launch:dna-double-helix",
     "category": "history",
     "metricId": "eventYear",
@@ -26750,6 +27600,53 @@
     "promptText": "Name a historical milestone or invention closest to 1953",
     "excludedEntityIds": [],
     "optimalToken": "fc3c998560a1094eec2fddc869aa1d5c"
+  },
+  {
+    "promptId": "history:eventYear:mystery:everest-summit",
+    "category": "history",
+    "metricId": "eventYear",
+    "target": 1953,
+    "promptStyle": "mystery_stat",
+    "promptText": "Which milestone belongs to the exact year 1953?",
+    "styleBadge": "EXACT STAT",
+    "excludedEntityIds": [],
+    "optimalToken": "57408371cbdd13ba4753c73cc2d607a8"
+  },
+  {
+    "promptId": "history:eventYear:offset:transistor-invented:everest-summit",
+    "category": "history",
+    "metricId": "eventYear",
+    "target": 1953,
+    "promptStyle": "gap_offset",
+    "promptText": "Name a milestone 6 years AFTER Invention of the Transistor (1947)",
+    "styleBadge": "OFFSET +",
+    "excludedEntityIds": [
+      "transistor-invented"
+    ],
+    "optimalToken": "6691e611fa0c76da7682a25cf30762c8"
+  },
+  {
+    "promptId": "history:eventYear:offset:world-war-i-begins:everest-summit",
+    "category": "history",
+    "metricId": "eventYear",
+    "target": 1953,
+    "promptStyle": "gap_offset",
+    "promptText": "Name a milestone 39 years AFTER World War I Begins (1914)",
+    "styleBadge": "OFFSET +",
+    "excludedEntityIds": [
+      "world-war-i-begins"
+    ],
+    "optimalToken": "e9698f4175f41f8af97acb0c7cff0b98"
+  },
+  {
+    "promptId": "history:eventYear:classic:sputnik-launch",
+    "category": "history",
+    "metricId": "eventYear",
+    "target": 1957,
+    "promptStyle": "classic",
+    "promptText": "Name a historical milestone or invention closest to 1957",
+    "excludedEntityIds": [],
+    "optimalToken": "442b3431c5aeaeec43223c23c0a7"
   },
   {
     "promptId": "history:eventYear:mystery:sputnik-launch",
@@ -26776,6 +27673,19 @@
     "optimalToken": "28d07188a955eb552fd9799aac5c"
   },
   {
+    "promptId": "history:eventYear:offset:king-tut-tomb:sputnik-launch",
+    "category": "history",
+    "metricId": "eventYear",
+    "target": 1957,
+    "promptStyle": "gap_offset",
+    "promptText": "Name a milestone 35 years AFTER Discovery of King Tut Tomb (1922)",
+    "styleBadge": "OFFSET +",
+    "excludedEntityIds": [
+      "king-tut-tomb"
+    ],
+    "optimalToken": "8a662ac20be3b01f8d6f22d00eea"
+  },
+  {
     "promptId": "history:eventYear:classic:yuri-gagarin-space",
     "category": "history",
     "metricId": "eventYear",
@@ -26784,6 +27694,43 @@
     "promptText": "Name a historical milestone or invention closest to 1961",
     "excludedEntityIds": [],
     "optimalToken": "55e93f7f9d67a8f555f62c70957bb1fb5fe9"
+  },
+  {
+    "promptId": "history:eventYear:mystery:yuri-gagarin-space",
+    "category": "history",
+    "metricId": "eventYear",
+    "target": 1961,
+    "promptStyle": "mystery_stat",
+    "promptText": "Which milestone belongs to the exact year 1961?",
+    "styleBadge": "EXACT STAT",
+    "excludedEntityIds": [],
+    "optimalToken": "114d2da4d9c3ba2e11523eabd1dfa3201b4d"
+  },
+  {
+    "promptId": "history:eventYear:offset:everest-summit:yuri-gagarin-space",
+    "category": "history",
+    "metricId": "eventYear",
+    "target": 1961,
+    "promptStyle": "gap_offset",
+    "promptText": "Name a milestone 8 years AFTER First Mount Everest Summit (1953)",
+    "styleBadge": "OFFSET +",
+    "excludedEntityIds": [
+      "everest-summit"
+    ],
+    "optimalToken": "8d7da0e445f3376e8d62b3eb4def2e60877d"
+  },
+  {
+    "promptId": "history:eventYear:offset:first-television:yuri-gagarin-space",
+    "category": "history",
+    "metricId": "eventYear",
+    "target": 1961,
+    "promptStyle": "gap_offset",
+    "promptText": "Name a milestone 35 years AFTER First Television Demonstration (1926)",
+    "styleBadge": "OFFSET +",
+    "excludedEntityIds": [
+      "first-television"
+    ],
+    "optimalToken": "37f99cf3ff770b7937e68ffcf76b12773df9"
   },
   {
     "promptId": "history:eventYear:mid:dna-double-helix:first-email:yuri-gagarin-space",
@@ -26798,6 +27745,16 @@
       "first-email"
     ],
     "optimalToken": "c69f811a0e111690c6809215060d0f9ecc9f"
+  },
+  {
+    "promptId": "history:eventYear:classic:apollo-11-moon",
+    "category": "history",
+    "metricId": "eventYear",
+    "target": 1969,
+    "promptStyle": "classic",
+    "promptText": "Name a historical milestone or invention closest to 1969",
+    "excludedEntityIds": [],
+    "optimalToken": "83bc99bb123f5f62cbf993b01936"
   },
   {
     "promptId": "history:eventYear:mystery:apollo-11-moon",
@@ -26824,6 +27781,19 @@
     "optimalToken": "ce6f90af5fec5676862a9aa454e5"
   },
   {
+    "promptId": "history:eventYear:offset:lindbergh-atlantic:apollo-11-moon",
+    "category": "history",
+    "metricId": "eventYear",
+    "target": 1969,
+    "promptStyle": "gap_offset",
+    "promptText": "Name a milestone 42 years AFTER Lindbergh Solo Atlantic Flight (1927)",
+    "styleBadge": "OFFSET +",
+    "excludedEntityIds": [
+      "lindbergh-atlantic"
+    ],
+    "optimalToken": "f65befa267d8297bbe1ee5a96cd1"
+  },
+  {
     "promptId": "history:eventYear:classic:arpanet-message",
     "category": "history",
     "metricId": "eventYear",
@@ -26832,6 +27802,53 @@
     "promptText": "Name a historical milestone or invention closest to 1969",
     "excludedEntityIds": [],
     "optimalToken": "78fc4aa5e97f8c7c30b940aee276"
+  },
+  {
+    "promptId": "history:eventYear:mystery:arpanet-message",
+    "category": "history",
+    "metricId": "eventYear",
+    "target": 1969,
+    "promptStyle": "mystery_stat",
+    "promptText": "Which milestone belongs to the exact year 1969?",
+    "styleBadge": "EXACT STAT",
+    "excludedEntityIds": [],
+    "optimalToken": "2d5fc046bcdc069f651aca4db7d5"
+  },
+  {
+    "promptId": "history:eventYear:offset:yuri-gagarin-space:arpanet-message",
+    "category": "history",
+    "metricId": "eventYear",
+    "target": 1969,
+    "promptStyle": "gap_offset",
+    "promptText": "Name a milestone 8 years AFTER First Human in Space (1961)",
+    "styleBadge": "OFFSET +",
+    "excludedEntityIds": [
+      "yuri-gagarin-space"
+    ],
+    "optimalToken": "02279a2e93a45cf74a62902598ad"
+  },
+  {
+    "promptId": "history:eventYear:offset:penicillin-discovery:arpanet-message",
+    "category": "history",
+    "metricId": "eventYear",
+    "target": 1969,
+    "promptStyle": "gap_offset",
+    "promptText": "Name a milestone 41 years AFTER Discovery of Penicillin (1928)",
+    "styleBadge": "OFFSET +",
+    "excludedEntityIds": [
+      "penicillin-discovery"
+    ],
+    "optimalToken": "d160e1e640e3273f9925ebed4bea"
+  },
+  {
+    "promptId": "history:eventYear:classic:first-email",
+    "category": "history",
+    "metricId": "eventYear",
+    "target": 1971,
+    "promptStyle": "classic",
+    "promptText": "Name a historical milestone or invention closest to 1971",
+    "excludedEntityIds": [],
+    "optimalToken": "5a5b8fa3d4831c39454399"
   },
   {
     "promptId": "history:eventYear:mystery:first-email",
@@ -26858,6 +27875,19 @@
     "optimalToken": "0c4ac2a58292513f1352d4"
   },
   {
+    "promptId": "history:eventYear:offset:wall-street-crash:first-email",
+    "category": "history",
+    "metricId": "eventYear",
+    "target": 1971,
+    "promptStyle": "gap_offset",
+    "promptText": "Name a milestone 42 years AFTER Wall Street Crash (1929)",
+    "styleBadge": "OFFSET +",
+    "excludedEntityIds": [
+      "wall-street-crash"
+    ],
+    "optimalToken": "97ecc2ba1934512088f4d4"
+  },
+  {
     "promptId": "history:eventYear:mid:yuri-gagarin-space:personal-computer-ibm:first-email",
     "category": "history",
     "metricId": "eventYear",
@@ -26880,6 +27910,53 @@
     "promptText": "Name a historical milestone or invention closest to 1973",
     "excludedEntityIds": [],
     "optimalToken": "4b77b9c1c5af2259576fafdf94fa2f51536b"
+  },
+  {
+    "promptId": "history:eventYear:mystery:first-mobile-phone",
+    "category": "history",
+    "metricId": "eventYear",
+    "target": 1973,
+    "promptStyle": "mystery_stat",
+    "promptText": "Which milestone belongs to the exact year 1973?",
+    "styleBadge": "EXACT STAT",
+    "excludedEntityIds": [],
+    "optimalToken": "bf3c5e2b31e4c5b3a324483560b1c8bba720"
+  },
+  {
+    "promptId": "history:eventYear:offset:arpanet-message:first-mobile-phone",
+    "category": "history",
+    "metricId": "eventYear",
+    "target": 1973,
+    "promptStyle": "gap_offset",
+    "promptText": "Name a milestone 4 years AFTER First ARPANET Message (1969)",
+    "styleBadge": "OFFSET +",
+    "excludedEntityIds": [
+      "arpanet-message"
+    ],
+    "optimalToken": "0d0d754a83d5eed211156354d280e3da1511"
+  },
+  {
+    "promptId": "history:eventYear:offset:first-world-cup:first-mobile-phone",
+    "category": "history",
+    "metricId": "eventYear",
+    "target": 1973,
+    "promptStyle": "gap_offset",
+    "promptText": "Name a milestone 43 years AFTER First FIFA World Cup (1930)",
+    "styleBadge": "OFFSET +",
+    "excludedEntityIds": [
+      "first-world-cup"
+    ],
+    "optimalToken": "e671c9c568a9525dfa69dfdb39fc5f55fe6d"
+  },
+  {
+    "promptId": "history:eventYear:classic:voyager-launch",
+    "category": "history",
+    "metricId": "eventYear",
+    "target": 1977,
+    "promptStyle": "classic",
+    "promptText": "Name a historical milestone or invention closest to 1977",
+    "excludedEntityIds": [],
+    "optimalToken": "ed7df9d060eb7618ef6bfdd76cee"
   },
   {
     "promptId": "history:eventYear:mystery:voyager-launch",
@@ -26906,6 +27983,19 @@
     "optimalToken": "12dbaff49f4d203c10cdabf39348"
   },
   {
+    "promptId": "history:eventYear:offset:world-war-ii-begins:voyager-launch",
+    "category": "history",
+    "metricId": "eventYear",
+    "target": 1977,
+    "promptStyle": "gap_offset",
+    "promptText": "Name a milestone 38 years AFTER World War II Begins (1939)",
+    "styleBadge": "OFFSET +",
+    "excludedEntityIds": [
+      "world-war-ii-begins"
+    ],
+    "optimalToken": "22e4d1d3af725e1b20f2d5d4a377"
+  },
+  {
     "promptId": "history:eventYear:classic:personal-computer-ibm",
     "category": "history",
     "metricId": "eventYear",
@@ -26914,6 +28004,43 @@
     "promptText": "Name a historical milestone or invention closest to 1981",
     "excludedEntityIds": [],
     "optimalToken": "04046d048793fa9f411a78129080e79e165c062575"
+  },
+  {
+    "promptId": "history:eventYear:mystery:personal-computer-ibm",
+    "category": "history",
+    "metricId": "eventYear",
+    "target": 1981,
+    "promptStyle": "mystery_stat",
+    "promptText": "Which milestone belongs to the exact year 1981?",
+    "styleBadge": "EXACT STAT",
+    "excludedEntityIds": [],
+    "optimalToken": "453c5f48c6abc8d300224a5ed1b8d5d25764346934"
+  },
+  {
+    "promptId": "history:eventYear:offset:first-mobile-phone:personal-computer-ibm",
+    "category": "history",
+    "metricId": "eventYear",
+    "target": 1981,
+    "promptStyle": "gap_offset",
+    "promptText": "Name a milestone 8 years AFTER First Mobile Phone Call (1973)",
+    "styleBadge": "OFFSET +",
+    "excludedEntityIds": [
+      "first-mobile-phone"
+    ],
+    "optimalToken": "1498297e970fbee551863c68801ca3e406c0425f65"
+  },
+  {
+    "promptId": "history:eventYear:offset:united-nations-founded:personal-computer-ibm",
+    "category": "history",
+    "metricId": "eventYear",
+    "target": 1981,
+    "promptStyle": "gap_offset",
+    "promptText": "Name a milestone 36 years AFTER United Nations Founded (1945)",
+    "styleBadge": "OFFSET +",
+    "excludedEntityIds": [
+      "united-nations-founded"
+    ],
+    "optimalToken": "d5090c6a569e9bf19017197c418d86f0c751674ba4"
   },
   {
     "promptId": "history:eventYear:mid:first-email:hubble-telescope:personal-computer-ibm",
@@ -26928,6 +28055,16 @@
       "hubble-telescope"
     ],
     "optimalToken": "639b1d47e00c8adc26850851f71f97dd71c3766612"
+  },
+  {
+    "promptId": "history:eventYear:classic:berlin-wall-falls",
+    "category": "history",
+    "metricId": "eventYear",
+    "target": 1989,
+    "promptStyle": "classic",
+    "promptText": "Name a historical milestone or invention closest to 1989",
+    "excludedEntityIds": [],
+    "optimalToken": "6b5fa657fcc87dc8704eb01efbcf34db6a"
   },
   {
     "promptId": "history:eventYear:mystery:berlin-wall-falls",
@@ -26954,6 +28091,19 @@
     "optimalToken": "c576cf3952e114a6de67d97055e65db5c4"
   },
   {
+    "promptId": "history:eventYear:offset:transistor-invented:berlin-wall-falls",
+    "category": "history",
+    "metricId": "eventYear",
+    "target": 1989,
+    "promptStyle": "gap_offset",
+    "promptText": "Name a milestone 42 years AFTER Invention of the Transistor (1947)",
+    "styleBadge": "OFFSET +",
+    "excludedEntityIds": [
+      "transistor-invented"
+    ],
+    "optimalToken": "9d38d7f40aaf0c6b8629c1bd0da845789c"
+  },
+  {
     "promptId": "history:eventYear:classic:world-wide-web",
     "category": "history",
     "metricId": "eventYear",
@@ -26962,6 +28112,53 @@
     "promptText": "Name a historical milestone or invention closest to 1989",
     "excludedEntityIds": [],
     "optimalToken": "9b6a8e3e0cfd55a1807b98770bfa1cb29a"
+  },
+  {
+    "promptId": "history:eventYear:mystery:world-wide-web",
+    "category": "history",
+    "metricId": "eventYear",
+    "target": 1989,
+    "promptStyle": "mystery_stat",
+    "promptText": "Which milestone belongs to the exact year 1989?",
+    "styleBadge": "EXACT STAT",
+    "excludedEntityIds": [],
+    "optimalToken": "16074f128190948d0d16595b8697dd9e17"
+  },
+  {
+    "promptId": "history:eventYear:offset:personal-computer-ibm:world-wide-web",
+    "category": "history",
+    "metricId": "eventYear",
+    "target": 1989,
+    "promptStyle": "gap_offset",
+    "promptText": "Name a milestone 8 years AFTER IBM Personal Computer Debuts (1981)",
+    "styleBadge": "OFFSET +",
+    "excludedEntityIds": [
+      "personal-computer-ibm"
+    ],
+    "optimalToken": "b68e5c71211987eead9f4a38261ecefdb7"
+  },
+  {
+    "promptId": "history:eventYear:offset:dna-double-helix:world-wide-web",
+    "category": "history",
+    "metricId": "eventYear",
+    "target": 1989,
+    "promptStyle": "gap_offset",
+    "promptText": "Name a milestone 36 years AFTER DNA Double Helix Discovered (1953)",
+    "styleBadge": "OFFSET +",
+    "excludedEntityIds": [
+      "dna-double-helix"
+    ],
+    "optimalToken": "c666211251f1fa8ddd77375b56f6b39ec7"
+  },
+  {
+    "promptId": "history:eventYear:classic:hubble-telescope",
+    "category": "history",
+    "metricId": "eventYear",
+    "target": 1990,
+    "promptStyle": "classic",
+    "promptText": "Name a historical milestone or invention closest to 1990",
+    "excludedEntityIds": [],
+    "optimalToken": "4f5033b1d7dcf8235a513ca8d0dead3a"
   },
   {
     "promptId": "history:eventYear:mystery:hubble-telescope",
@@ -26986,6 +28183,19 @@
       "berlin-wall-falls"
     ],
     "optimalToken": "3ac05ec0a24c95522fc151d9a54ec04b"
+  },
+  {
+    "promptId": "history:eventYear:offset:everest-summit:hubble-telescope",
+    "category": "history",
+    "metricId": "eventYear",
+    "target": 1990,
+    "promptStyle": "gap_offset",
+    "promptText": "Name a milestone 37 years AFTER First Mount Everest Summit (1953)",
+    "styleBadge": "OFFSET +",
+    "excludedEntityIds": [
+      "everest-summit"
+    ],
+    "optimalToken": "074b43199fc7888b124a4c0098c5dd92"
   },
   {
     "promptId": "history:eventYear:mid:personal-computer-ibm:human-genome-complete:hubble-telescope",

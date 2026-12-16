@@ -548,6 +548,9 @@ export const CATEGORY_CONFIG: Record<
   },
 };
 
+export const ROUNDS_PER_GAME = 5;
+export const MAX_BASE_SCORE = ROUNDS_PER_GAME * 1000;
+
 export const ALL_CATEGORIES: CategoryId[] = [
   'geography',
   'cinema',

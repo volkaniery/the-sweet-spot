@@ -1,3 +1,4 @@
+import { ROUNDS_PER_GAME } from '../data/catalog';
 import { useAnimatedNumber } from '../hooks/useAnimatedNumber';
 import type {
   AccuracyTier,
@@ -47,18 +48,18 @@ export function HudBar({
 
   return (
     <div className="w-full max-w-[540px] mx-auto pixel-panel px-3.5 py-2 flex items-center justify-between gap-3">
-      {/* 3 round clusters x 3 shot squares */}
+      {/* 5 round clusters x 3 shot squares */}
       <div
-        className="flex items-center gap-3"
+        className="flex items-center gap-2 sm:gap-2.5 flex-wrap"
         aria-label="Round and shot progress"
       >
-        {[0, 1, 2].map((rIdx) => {
+        {Array.from({ length: ROUNDS_PER_GAME }, (_, rIdx) => {
           const completed = completedRounds[rIdx];
           const isCurrentRound =
             !completed && rIdx === currentRoundIndex && phase !== 'summary';
 
           return (
-            <div key={rIdx} className="flex items-center gap-1">
+            <div key={rIdx} className="flex items-center gap-0.5 sm:gap-1">
               {[0, 1, 2].map((sIdx) => {
                 let tier: AccuracyTier | 'empty' = 'empty';
                 let isActiveSlot = false;
@@ -84,7 +85,7 @@ export function HudBar({
                     style={{
                       backgroundColor: getTierColorVar(tier),
                     }}
-                    className={`w-3 h-3 inline-block border ${
+                    className={`w-2.5 h-2.5 sm:w-3 sm:h-3 inline-block border ${
                       isActiveSlot
                         ? 'border-[var(--cat-accent)] scale-110'
                         : tier === 'empty'

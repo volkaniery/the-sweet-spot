@@ -143,13 +143,15 @@ export function buildPromptVariantsForMetric(
     variants.push(v);
   };
 
+  const isSingleMetricCategory = cat.metrics.length === 1;
+
   for (let i = 0; i < coreEntities.length; i++) {
     const targetEntity = coreEntities[i];
     const targetVal = metric.getValue(targetEntity);
     const formattedTarget = metric.formatExact(targetVal);
 
-    // Style 1: Classic Exact Target (even indices) / Style 2: Mystery Stat (odd indices)
-    if (i % 2 === 0) {
+    // Style 1: Classic Exact Target / Style 2: Mystery Stat
+    if (isSingleMetricCategory || i % 2 === 0) {
       pushVariant({
         promptId: `${category}:${metricId}:classic:${targetEntity.id}`,
         category,
@@ -159,7 +161,8 @@ export function buildPromptVariantsForMetric(
         promptText: metric.buildPrompt(formattedTarget),
         excludedEntityIds: [],
       });
-    } else {
+    }
+    if (isSingleMetricCategory || i % 2 === 1) {
       pushVariant({
         promptId: `${category}:${metricId}:mystery:${targetEntity.id}`,
         category,
@@ -209,33 +212,39 @@ export function buildPromptVariantsForMetric(
     }
 
     // Style 4: Gap Offset (+/- exact difference from a nearby recognizable anchor)
-    if (i % 2 === 1) {
-      const offsetPartnerIdx = i + 4 < sorted.length ? i + 4 : i - 4;
-      const anchor = sorted[offsetPartnerIdx];
-      if (anchor && anchor.id !== targetEntity.id) {
-        const anchorVal = metric.getValue(anchor);
-        const rawDiff = targetVal - anchorVal;
-        const absDiff = Math.abs(rawDiff);
-        if (absDiff > 0) {
-          const adj = getOffsetAdjectives(metric);
-          const dirWord = rawDiff > 0 ? adj.more : adj.less;
-          const formattedDiff = formatOffsetAmount(absDiff, metric);
-          const anchorFmt = metric.formatExact(anchorVal);
-          const text =
-            metric.errorMode === 'yearGap'
-              ? `Name a ${cat.entityNoun} ${formattedDiff} ${dirWord} ${anchor.name} (${anchorFmt})`
-              : `Name a ${cat.entityNoun} with ${formattedDiff} ${dirWord} ${anchor.name} (${anchorFmt})`;
+    if (isSingleMetricCategory || i % 2 === 1) {
+      const partnerOffsets = isSingleMetricCategory ? [4, -5] : [4];
+      for (const deltaIdx of partnerOffsets) {
+        const partnerIdx =
+          i + deltaIdx >= 0 && i + deltaIdx < sorted.length
+            ? i + deltaIdx
+            : i - deltaIdx;
+        const anchor = sorted[partnerIdx];
+        if (anchor && anchor.id !== targetEntity.id) {
+          const anchorVal = metric.getValue(anchor);
+          const rawDiff = targetVal - anchorVal;
+          const absDiff = Math.abs(rawDiff);
+          if (absDiff > 0) {
+            const adj = getOffsetAdjectives(metric);
+            const dirWord = rawDiff > 0 ? adj.more : adj.less;
+            const formattedDiff = formatOffsetAmount(absDiff, metric);
+            const anchorFmt = metric.formatExact(anchorVal);
+            const text =
+              metric.errorMode === 'yearGap'
+                ? `Name a ${cat.entityNoun} ${formattedDiff} ${dirWord} ${anchor.name} (${anchorFmt})`
+                : `Name a ${cat.entityNoun} with ${formattedDiff} ${dirWord} ${anchor.name} (${anchorFmt})`;
 
-          pushVariant({
-            promptId: `${category}:${metricId}:offset:${anchor.id}:${targetEntity.id}`,
-            category,
-            metricId,
-            target: targetVal,
-            promptStyle: 'gap_offset',
-            promptText: text,
-            styleBadge: rawDiff > 0 ? 'OFFSET +' : 'OFFSET -',
-            excludedEntityIds: [anchor.id],
-          });
+            pushVariant({
+              promptId: `${category}:${metricId}:offset:${anchor.id}:${targetEntity.id}`,
+              category,
+              metricId,
+              target: targetVal,
+              promptStyle: 'gap_offset',
+              promptText: text,
+              styleBadge: rawDiff > 0 ? 'OFFSET +' : 'OFFSET -',
+              excludedEntityIds: [anchor.id],
+            });
+          }
         }
       }
     }

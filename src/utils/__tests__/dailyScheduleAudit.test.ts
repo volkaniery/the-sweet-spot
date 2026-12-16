@@ -46,12 +46,12 @@ describe('CI Daily Schedule Audit (public/daily/*.json)', () => {
     const seenStyles = new Set<string>();
 
     for (const { dateKey, rounds } of allDays) {
-      expect(rounds, `Expected 3 rounds on ${dateKey}`).toHaveLength(3);
-      // Every day must feature 3 distinct categories
+      expect(rounds, `Expected 5 rounds on ${dateKey}`).toHaveLength(5);
+      // Every day must feature 5 distinct categories
       expect(
         new Set(rounds.map((r) => r.category)).size,
         `Duplicate category on ${dateKey}`,
-      ).toBe(3);
+      ).toBe(5);
 
       const seenToday = new Set<string>();
       let recycledToday = 0;

@@ -14,6 +14,7 @@ const USAGE_PATH = path.join(DATA_DIR, 'usageHistory.json');
 
 const COOLDOWN_DAYS = 150;
 const MAX_REPEATS_PER_DAY = 1;
+const ROUNDS_PER_DAY = 5;
 const MONTHS_AHEAD = 3; // Current month + 3 months ahead (4 months total)
 
 function hashSeedString(str) {
@@ -188,14 +189,17 @@ async function main() {
       const dateKey = formatDateKey(year, month1, day);
 
       // Never overwrite already-scheduled live/past days
-      if (Array.isArray(monthSchedule[dateKey]) && monthSchedule[dateKey].length === 3) {
+      if (
+        Array.isArray(monthSchedule[dateKey]) &&
+        monthSchedule[dateKey].length === ROUNDS_PER_DAY
+      ) {
         prevDayCategories = new Set(monthSchedule[dateKey].map((r) => r.category));
         continue;
       }
 
-      const rng = createMulberry32(hashSeedString(`sweet-spot-v2-schedule:${dateKey}`));
+      const rng = createMulberry32(hashSeedString(`sweet-spot-v3-schedule:${dateKey}`));
 
-      // Pick 3 distinct categories, strongly preferring categories NOT played yesterday
+      // Pick 5 distinct categories, strongly preferring categories NOT played yesterday
       const freshCats = ALL_CATEGORIES.filter((c) => !prevDayCategories.has(c));
       const shuffle = (arr) => {
         const copy = [...arr];
@@ -208,13 +212,13 @@ async function main() {
       const pickedCategories = [
         ...shuffle(freshCats),
         ...shuffle(ALL_CATEGORIES.filter((c) => prevDayCategories.has(c))),
-      ].slice(0, 3);
+      ].slice(0, ROUNDS_PER_DAY);
 
       const usedStylesToday = new Set();
       const dayRounds = [];
       let repeatsUsedToday = 0;
 
-      for (let roundIndex = 0; roundIndex < 3; roundIndex++) {
+      for (let roundIndex = 0; roundIndex < ROUNDS_PER_DAY; roundIndex++) {
         const category = pickedCategories[roundIndex];
         const candidates = poolByCategory[category];
 

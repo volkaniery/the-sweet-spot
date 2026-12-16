@@ -9,23 +9,23 @@ interface RulesModalProps {
 const STEPS = [
   {
     step: '01',
-    title: '3 ROUNDS X 3 SHOTS',
-    desc: 'Calibrate toward a numeric target across Geography, Cinema, and Science.',
+    title: '5 ROUNDS X 3 SHOTS',
+    desc: 'Calibrate toward an exact target across 5 rotating topics every day.',
   },
   {
     step: '02',
-    title: 'SELECT -> CONFIRM (20S)',
-    desc: 'Pick a valid entry and press CONFIRM before the bar drains. Staged picks auto-lock at zero.',
+    title: 'TYPE & CONFIRM (20S)',
+    desc: 'Type an answer before the bar drains. Typos show an inline autocorrect you can apply.',
   },
   {
     step: '03',
     title: 'DIAL IN ON THE SCALE',
-    desc: 'Every shot drops a pin showing HIGH or LOW. Only your single closest shot scores (0-1000).',
+    desc: 'Every shot drops a pin on the scale. Only your single closest shot scores (0-1000).',
   },
   {
     step: '04',
     title: 'BULLSEYE & SNIPER (+50)',
-    desc: 'Hit the #1 closest answer for +50 Bullseye, or lock in Shot 1 within 2% for +50 Sniper.',
+    desc: 'Hit the exact 0.0% Bullseye for +50, or lock in Shot 1 within 2% for +50 Sniper.',
   },
 ];
 
