@@ -12,12 +12,10 @@ import type {
 } from '../types/game';
 import { retroAudio } from '../utils/audio';
 import {
-  createMulberry32,
   formatCountdownHMS,
   formatEditionTag,
   getLocalDateKey,
   getMsUntilLocalMidnight,
-  hashSeedString,
 } from '../utils/dailyGenerator';
 import {
   calculateBaseScore,
@@ -25,7 +23,12 @@ import {
   formatShotDelta,
   getNormalizedError,
 } from '../utils/scoring';
-import { buildShareText } from '../utils/shareText';
+import {
+  buildShareText,
+  computeFeasibleDailyAverage,
+  copyShareText,
+  trackScoreSharedEvent,
+} from '../utils/shareText';
 import { getTierColorVar } from './HudBar';
 import { CategoryPixelIcon, DirectionPixelIcon } from './PixelIcons';
 
@@ -35,48 +38,6 @@ interface SummaryScreenProps {
   lifetimeStats: LifetimeStats;
   onPlayPractice: () => void;
   onReturnToDaily: () => void;
-}
-
-async function copyTextToClipboard(text: string): Promise<boolean> {
-  try {
-    if (navigator.clipboard?.writeText) {
-      await navigator.clipboard.writeText(text);
-      return true;
-    }
-  } catch {
-    // Fall back to textarea copy
-  }
-  try {
-    const ta = document.createElement('textarea');
-    ta.value = text;
-    ta.style.position = 'fixed';
-    ta.style.opacity = '0';
-    document.body.appendChild(ta);
-    ta.focus();
-    ta.select();
-    const ok = document.execCommand('copy');
-    document.body.removeChild(ta);
-    return ok;
-  } catch {
-    return false;
-  }
-}
-
-/**
- * Generates a realistic, deterministic community daily average (~1,940 - 2,320 / 3,000)
- * scaled gently by the day's metric strictness so players have a believable benchmark.
- */
-function computeFeasibleDailyAverage(puzzle: DailyPuzzle): number {
-  const rng = createMulberry32(hashSeedString(`sweet-spot-avg:${puzzle.seedKey}`));
-  let total = 0;
-  for (const round of puzzle.rounds) {
-    const metric = METRIC_CONFIGS[round.metricId];
-    // Tighter metrics (higher k) naturally average slightly lower than broad ones
-    const baseMean = metric.k >= 12 ? 640 : metric.k >= 8 ? 690 : 735;
-    const jitter = Math.round((rng() - 0.5) * 90);
-    total += baseMean + jitter;
-  }
-  return Math.round(total / 5) * 5;
 }
 
 /* Lazy-loaded ranked list: computes & mounts ZERO rows until the user explicitly opens it */
@@ -193,12 +154,17 @@ export function SummaryScreen({
       : totalScore;
 
   const handleShare = async () => {
-    retroAudio.playSelect();
     const text = buildShareText(puzzle, completedRounds, lifetimeStats);
-    const ok = await copyTextToClipboard(text);
+    const ok = await copyShareText(text);
     if (ok) {
+      retroAudio.playCopySuccess();
+      trackScoreSharedEvent({
+        mode: puzzle.mode,
+        editionNumber: puzzle.editionNumber,
+        totalScore,
+      });
       setCopied(true);
-      window.setTimeout(() => setCopied(false), 2200);
+      window.setTimeout(() => setCopied(false), 2600);
     }
   };
 
@@ -271,6 +237,16 @@ export function SummaryScreen({
           <button
             type="button"
             onClick={handleShare}
+            style={
+              copied
+                ? {
+                    backgroundColor: 'var(--state-correct)',
+                    borderColor: 'var(--state-correct)',
+                    color: '#08180E',
+                    boxShadow: '0 4px 0 var(--state-correct-shadow)',
+                  }
+                : undefined
+            }
             className="pixel-btn pixel-btn-primary py-3 text-xs sm:text-sm tracking-widest font-bold"
           >
             {copied ? 'COPIED' : 'SHARE'}

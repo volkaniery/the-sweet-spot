@@ -178,6 +178,11 @@ class RetroAudioEngine {
     this.playTone(659.25, 659.25, 0.11, 'triangle', 0.075, 0.06);
   }
 
+  public playCopySuccess(): void {
+    this.playTone(659.25, 659.25, 0.065, 'triangle', 0.08, 0);
+    this.playTone(987.77, 987.77, 0.12, 'triangle', 0.085, 0.065);
+  }
+
   public playWin(): void {
     this.playTone(523.25, 523.25, 0.07, 'triangle', 0.08, 0);
     this.playTone(659.25, 659.25, 0.07, 'triangle', 0.08, 0.065);

@@ -81,77 +81,117 @@ describe('Fuzzy Autocomplete, Symmetric-Log Number Line & Share Guardrails', () 
     expect(australia.percent - romania.percent).toBeGreaterThan(10);
   });
 
-  it('formats WhatsApp share card with narrow <=22-char monospace block', () => {
+  it('formats WhatsApp share card with narrow <=22-char monospace block for full and partial runs', () => {
     const puzzle = generateDailyPuzzle('2026-12-03');
-    const share = buildShareText(
-      puzzle,
-      [
-        {
-          roundIndex: 0,
-          category: 'geography',
-          metricId: 'population',
-          target: 20_000_000,
-          shots: [
-            { shotIndex: 0, kind: 'guess', baseScore: 600, tier: 'orange', isBullseye: false, isSniperEligible: false },
-            { shotIndex: 1, kind: 'guess', baseScore: 820, tier: 'yellow', isBullseye: false, isSniperEligible: false },
-            { shotIndex: 2, kind: 'guess', baseScore: 945, tier: 'bullseye', isBullseye: true, isSniperEligible: false },
-          ],
-          bestShot: null,
-          baseScore: 945,
-          bonusType: 'bullseye',
-          bonusPoints: 50,
-          totalScore: 995,
-          bestNormalizedError: 0.011,
-        },
-        {
-          roundIndex: 1,
-          category: 'cinema',
-          metricId: 'runtime',
-          target: 120,
-          shots: [
-            { shotIndex: 0, kind: 'guess', baseScore: 960, tier: 'emerald', isBullseye: false, isSniperEligible: true },
-          ],
-          bestShot: null,
-          baseScore: 960,
-          bonusType: 'sniper',
-          bonusPoints: 50,
-          totalScore: 1010,
-          bestNormalizedError: 0.015,
-        },
-        {
-          roundIndex: 2,
-          category: 'science',
-          metricId: 'atomicMass',
-          target: 65,
-          shots: [
-            { shotIndex: 0, kind: 'timeout', baseScore: 0, tier: 'timeout', isBullseye: false, isSniperEligible: false },
-            { shotIndex: 1, kind: 'guess', baseScore: 885, tier: 'emerald', isBullseye: false, isSniperEligible: false },
-            { shotIndex: 2, kind: 'guess', baseScore: 710, tier: 'yellow', isBullseye: false, isSniperEligible: false },
-          ],
-          bestShot: null,
-          baseScore: 885,
-          bonusType: 'none',
-          bonusPoints: 0,
-          totalScore: 885,
-          bestNormalizedError: 0.019,
-        },
-      ],
+    const fullRounds = [
       {
-        gamesPlayed: 5,
-        currentStreak: 4,
-        bestStreak: 4,
-        totalScoreSum: 14000,
-        lastCompletedDate: '2026-12-03',
+        roundIndex: 0,
+        category: 'geography' as const,
+        metricId: 'population' as const,
+        target: 20_000_000,
+        shots: [
+          { shotIndex: 0, kind: 'guess' as const, baseScore: 600, tier: 'orange' as const, isBullseye: false, isSniperEligible: false },
+          { shotIndex: 1, kind: 'guess' as const, baseScore: 820, tier: 'yellow' as const, isBullseye: false, isSniperEligible: false },
+          { shotIndex: 2, kind: 'guess' as const, baseScore: 1000, tier: 'bullseye' as const, isBullseye: true, isSniperEligible: false },
+        ],
+        bestShot: null,
+        baseScore: 1000,
+        bonusType: 'bullseye' as const,
+        bonusPoints: 50,
+        totalScore: 1050,
+        bestNormalizedError: 0,
       },
-    );
+      {
+        roundIndex: 1,
+        category: 'cinema' as const,
+        metricId: 'runtime' as const,
+        target: 120,
+        shots: [
+          { shotIndex: 0, kind: 'guess' as const, baseScore: 960, tier: 'emerald' as const, isBullseye: false, isSniperEligible: true },
+        ],
+        bestShot: null,
+        baseScore: 960,
+        bonusType: 'sniper' as const,
+        bonusPoints: 50,
+        totalScore: 1010,
+        bestNormalizedError: 0.015,
+      },
+      {
+        roundIndex: 2,
+        category: 'science' as const,
+        metricId: 'atomicMass' as const,
+        target: 65,
+        shots: [
+          { shotIndex: 0, kind: 'timeout' as const, baseScore: 0, tier: 'timeout' as const, isBullseye: false, isSniperEligible: false },
+          { shotIndex: 1, kind: 'guess' as const, baseScore: 885, tier: 'emerald' as const, isBullseye: false, isSniperEligible: false },
+          { shotIndex: 2, kind: 'guess' as const, baseScore: 710, tier: 'yellow' as const, isBullseye: false, isSniperEligible: false },
+        ],
+        bestShot: null,
+        baseScore: 885,
+        bonusType: 'none' as const,
+        bonusPoints: 0,
+        totalScore: 885,
+        bestNormalizedError: 0.019,
+      },
+      {
+        roundIndex: 3,
+        category: 'wildlife' as const,
+        metricId: 'topSpeed' as const,
+        target: 80,
+        shots: [
+          { shotIndex: 0, kind: 'guess' as const, baseScore: 750, tier: 'yellow' as const, isBullseye: false, isSniperEligible: false },
+          { shotIndex: 1, kind: 'guess' as const, baseScore: 920, tier: 'emerald' as const, isBullseye: false, isSniperEligible: false },
+          { shotIndex: 2, kind: 'guess' as const, baseScore: 920, tier: 'emerald' as const, isBullseye: false, isSniperEligible: false },
+        ],
+        bestShot: null,
+        baseScore: 920,
+        bonusType: 'none' as const,
+        bonusPoints: 0,
+        totalScore: 920,
+        bestNormalizedError: 0.01,
+      },
+      {
+        roundIndex: 4,
+        category: 'history' as const,
+        metricId: 'eventYear' as const,
+        target: 1969,
+        shots: [
+          { shotIndex: 0, kind: 'guess' as const, baseScore: 810, tier: 'yellow' as const, isBullseye: false, isSniperEligible: false },
+          { shotIndex: 1, kind: 'guess' as const, baseScore: 810, tier: 'yellow' as const, isBullseye: false, isSniperEligible: false },
+          { shotIndex: 2, kind: 'guess' as const, baseScore: 810, tier: 'yellow' as const, isBullseye: false, isSniperEligible: false },
+        ],
+        bestShot: null,
+        baseScore: 810,
+        bonusType: 'none' as const,
+        bonusPoints: 0,
+        totalScore: 810,
+        bestNormalizedError: 0.04,
+      },
+    ];
 
-    expect(share).toContain('*SWEET SPOT* #001');
+    const share = buildShareText(puzzle, fullRounds, {
+      gamesPlayed: 5,
+      currentStreak: 4,
+      bestStreak: 4,
+      totalScoreSum: 20000,
+      lastCompletedDate: '2026-12-03',
+    });
+
+    expect(share).toContain('*THE SWEET SPOT* #001');
+    expect(share).toContain('2026-12-03 \u00B7 COMPLETED 5/5');
+    expect(share).toContain('FINAL SCORE  4675/5000');
+    expect(share).toContain('BULLSEYES    1/5');
+    expect(share).toContain('STREAK       4');
+
     const codeBlockMatch = share.match(/```\n([\s\S]*?)\n```/);
     expect(codeBlockMatch).not.toBeNull();
-    const codeLines = codeBlockMatch![1].split('\n');
-    for (const line of codeLines) {
-      expect(line.length).toBeLessThanOrEqual(22);
+    for (const line of codeBlockMatch![1].split('\n')) {
+      expect(line.length, `Line too wide for mobile WhatsApp: "${line}"`).toBeLessThanOrEqual(22);
     }
+
+    // Also verify early-exit formatting
+    const partialShare = buildShareText(puzzle, fullRounds.slice(0, 2));
+    expect(partialShare).toContain('2026-12-03 \u00B7 ENDED @ R2');
   });
 
   it('enforces ZERO emojis across all rendered React UI source files', () => {
