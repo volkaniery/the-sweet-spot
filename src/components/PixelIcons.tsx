@@ -262,25 +262,6 @@ export function BullseyePixelIcon({ className = 'w-3.5 h-3.5' }: IconProps) {
   );
 }
 
-export function ResetPixelIcon({ className = 'w-4 h-4' }: IconProps) {
-  return (
-    <svg
-      viewBox="0 0 12 12"
-      shapeRendering="crispEdges"
-      className={className}
-      aria-hidden="true"
-    >
-      <rect x="3" y="2" width="6" height="2" fill="currentColor" />
-      <rect x="2" y="4" width="2" height="4" fill="currentColor" />
-      <rect x="3" y="8" width="6" height="2" fill="currentColor" />
-      <rect x="8" y="6" width="2" height="2" fill="currentColor" />
-      <rect x="7" y="1" width="2" height="1" fill="currentColor" />
-      <rect x="9" y="2" width="1" height="2" fill="currentColor" />
-      <rect x="7" y="4" width="2" height="1" fill="currentColor" />
-    </svg>
-  );
-}
-
 /* Bold geometric pixel-art hero emblem above prompt (inspired by roughly.is) */
 export function CategoryHeroEmblem({
   category,

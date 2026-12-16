@@ -44,7 +44,6 @@ export function App() {
     toggleMute,
     setAutoLockCandidate,
     returnToDaily,
-    resetDevRun,
   } = useGameState(rulesOpen);
 
   // Full keyboard flow: Enter triggers PLAY on Entry and NEXT ROUND / VIEW SUMMARY on Recap
@@ -128,7 +127,6 @@ export function App() {
           setRulesOpen(true);
         }}
         onReturnToDaily={returnToDaily}
-        onDevReset={resetDevRun}
       />
 
       {/* Layer 10: Top-anchored full-screen responsive stage (zero vertical layout shift) */}

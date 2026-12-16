@@ -23,7 +23,6 @@ import {
   evaluateGuessShot,
 } from '../utils/scoring';
 import {
-  clearAllDevStorage,
   loadLifetimeStats,
   loadMutedPreference,
   loadPersistedDailyRun,
@@ -428,23 +427,6 @@ export function useGameState(timerPausedExternally = false) {
     }
   }, []);
 
-  const resetDevRun = useCallback(() => {
-    retroAudio.playTap();
-    clearAllDevStorage();
-    const freshDaily = generateDailyPuzzle(getLocalDateKey());
-    setPuzzle(freshDaily);
-    setPhase('entry');
-    setCurrentRoundIndex(0);
-    setCurrentRoundShots([]);
-    setCompletedRounds([]);
-    setShotDeadlineMs(null);
-    setRemainingMs(SHOT_DURATION_MS);
-    setLifetimeStats(loadLifetimeStats());
-    setJuiceEvent(null);
-    autoLockCandidateRef.current = null;
-    lastTickSecRef.current = null;
-  }, []);
-
   const confirmedTotalScore = useMemo(
     () => completedRounds.reduce((sum, r) => sum + r.totalScore, 0),
     [completedRounds],
@@ -473,6 +455,5 @@ export function useGameState(timerPausedExternally = false) {
     toggleMute,
     setAutoLockCandidate,
     returnToDaily,
-    resetDevRun,
   };
 }

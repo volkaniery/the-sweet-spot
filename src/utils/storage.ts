@@ -111,13 +111,3 @@ export function loadMutedPreference(): boolean {
 export function saveMutedPreference(muted: boolean): void {
   safeSetItem(MUTED_KEY, muted ? '1' : '0');
 }
-
-export function clearAllDevStorage(): void {
-  try {
-    if (typeof window === 'undefined' || !window.localStorage) return;
-    window.localStorage.removeItem(DAILY_RUN_KEY);
-    window.localStorage.removeItem(STATS_KEY);
-  } catch {
-    // Ignore storage errors
-  }
-}

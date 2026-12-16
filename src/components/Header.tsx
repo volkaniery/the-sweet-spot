@@ -3,7 +3,6 @@ import { formatEditionTag } from '../utils/dailyGenerator';
 import {
   BrandCrosshairIcon,
   HelpPixelIcon,
-  ResetPixelIcon,
   SoundPixelIcon,
 } from './PixelIcons';
 
@@ -14,7 +13,6 @@ interface HeaderProps {
   onToggleMute: () => void;
   onOpenRules: () => void;
   onReturnToDaily?: () => void;
-  onDevReset?: () => void;
 }
 
 /* Sticky top bar attaching cleanly to the viewport on scroll with 40x40px tap targets */
@@ -25,7 +23,6 @@ export function Header({
   onToggleMute,
   onOpenRules,
   onReturnToDaily,
-  onDevReset,
 }: HeaderProps) {
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -73,19 +70,6 @@ export function Header({
               className="pixel-btn pixel-btn-dark h-10 px-3 flex items-center text-[11px] tracking-wider text-[var(--cat-accent)]"
             >
               DAILY
-            </button>
-          )}
-
-          {import.meta.env.DEV && onDevReset && (
-            <button
-              type="button"
-              onClick={onDevReset}
-              aria-label="Dev reset progress"
-              title="Dev Reset (clear daily run & stats)"
-              className="pixel-btn pixel-btn-dark h-10 px-2.5 flex items-center gap-1.5 text-[11px] tracking-wider text-[var(--state-warn)]"
-            >
-              <ResetPixelIcon className="w-4 h-4" />
-              <span className="hidden sm:inline">DEV RESET</span>
             </button>
           )}
 
