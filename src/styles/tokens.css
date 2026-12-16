@@ -1,0 +1,65 @@
+@font-face {
+  font-family: 'Departure Mono';
+  src: url('../assets/fonts/DepartureMono-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* Default Retro Pixel Surfaces (Night Grid — overridden dynamically per category) */
+  --bg-canvas: #0D1017;
+  --bg-panel: rgba(14, 17, 25, 0.90);
+  --bg-panel-solid: #121621;
+  --bg-elevated: #1B2130;
+  --bg-elevated-hover: #242C3F;
+
+  /* Crisp Pixel Borders */
+  --border-pixel: #2F384D;
+  --border-strong: #4A5673;
+
+  /* Text Hierarchy (WCAG AA contrast >= 5.5:1 on dark panels) */
+  --text-primary: #F4F2EA;
+  --text-secondary: #B8C3D9;
+  --text-muted: #93A0BA;
+
+  /* Active Category Accent (defaults to Retro Brass) */
+  --cat-accent: #E8B042;
+  --cat-accent-shadow: #9A6E1B;
+  --cat-accent-ink: #12100B;
+  --cat-accent-tint: rgba(232, 176, 66, 0.16);
+
+  /* Accuracy Tier Colors */
+  --tier-bullseye: #F4C946;
+  --tier-bullseye-shadow: #9E7815;
+  --tier-bullseye-tint: rgba(244, 201, 70, 0.18);
+
+  --tier-emerald: #48D678;
+  --tier-emerald-shadow: #227841;
+  --tier-emerald-tint: rgba(72, 214, 120, 0.16);
+
+  --tier-yellow: #F0C43C;
+  --tier-yellow-shadow: #967518;
+  --tier-yellow-tint: rgba(240, 196, 60, 0.16);
+
+  --tier-orange: #F08A3C;
+  --tier-orange-shadow: #994C14;
+  --tier-orange-tint: rgba(240, 138, 60, 0.16);
+
+  --tier-red: #E85252;
+  --tier-red-shadow: #8F2525;
+  --tier-red-tint: rgba(232, 82, 82, 0.18);
+
+  --tier-timeout: #7A2D36;
+  --tier-skipped: #2A3244;
+
+  /* Semantic States */
+  --state-correct: #48D678;
+  --state-correct-shadow: #227841;
+  --state-warn: #F0C43C;
+  --state-wrong: #E85252;
+  --state-wrong-shadow: #8F2525;
+
+  /* Retro Pixel Font Stack */
+  --font-pixel: 'Departure Mono', 'Courier New', monospace;
+}
