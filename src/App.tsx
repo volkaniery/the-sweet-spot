@@ -40,10 +40,9 @@ export function App() {
     confirmSniperLockIn,
     continueAfterSniper,
     advanceFromRecap,
-    startPracticeMode,
     toggleMute,
     setAutoLockCandidate,
-    returnToDaily,
+    loadNewDaily,
   } = useGameState(rulesOpen);
 
   // Full keyboard flow: Enter triggers PLAY on Entry and NEXT ROUND / VIEW SUMMARY on Recap
@@ -118,7 +117,6 @@ export function App() {
 
       {/* Layer 30: Sticky top bar */}
       <Header
-        mode={puzzle.mode}
         editionNumber={puzzle.editionNumber}
         muted={muted}
         onToggleMute={toggleMute}
@@ -126,7 +124,6 @@ export function App() {
           retroAudio.playTap();
           setRulesOpen(true);
         }}
-        onReturnToDaily={returnToDaily}
       />
 
       {/* Layer 10: Top-anchored full-screen responsive stage (zero vertical layout shift) */}
@@ -237,8 +234,7 @@ export function App() {
               puzzle={puzzle}
               completedRounds={completedRounds}
               lifetimeStats={lifetimeStats}
-              onPlayPractice={startPracticeMode}
-              onReturnToDaily={returnToDaily}
+              onLoadNewDaily={loadNewDaily}
             />
           </main>
         )}

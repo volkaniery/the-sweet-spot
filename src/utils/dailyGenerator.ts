@@ -201,19 +201,3 @@ export function generateDailyPuzzle(dateKey: string = getLocalDateKey()): DailyP
     rounds: generateDailyRounds(rng),
   };
 }
-
-export function generatePracticePuzzle(seedHint?: string): DailyPuzzle {
-  const dateKey = getLocalDateKey();
-  const seedKey =
-    seedHint ??
-    `sweet-spot-practice:${Date.now()}-${Math.random().toString(36).slice(2, 9)}`;
-  const rng = createMulberry32(hashSeedString(seedKey));
-
-  return {
-    mode: 'practice',
-    dateKey,
-    editionNumber: getEditionNumber(dateKey),
-    seedKey,
-    rounds: generateDailyRounds(rng),
-  };
-}

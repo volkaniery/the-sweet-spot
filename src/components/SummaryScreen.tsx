@@ -36,8 +36,7 @@ interface SummaryScreenProps {
   puzzle: DailyPuzzle;
   completedRounds: RoundResult[];
   lifetimeStats: LifetimeStats;
-  onPlayPractice: () => void;
-  onReturnToDaily: () => void;
+  onLoadNewDaily: () => void;
 }
 
 /* Lazy-loaded ranked list: computes & mounts ZERO rows until the user explicitly opens it */
@@ -124,8 +123,7 @@ export function SummaryScreen({
   puzzle,
   completedRounds,
   lifetimeStats,
-  onPlayPractice,
-  onReturnToDaily,
+  onLoadNewDaily,
 }: SummaryScreenProps) {
   const [copied, setCopied] = useState(false);
   const [openLists, setOpenLists] = useState<Record<number, boolean>>({});
@@ -173,10 +171,7 @@ export function SummaryScreen({
     setOpenLists((prev) => ({ ...prev, [roundIdx]: !prev[roundIdx] }));
   };
 
-  const badgeLabel =
-    puzzle.mode === 'daily'
-      ? `DAILY ${formatEditionTag(puzzle.editionNumber)} COMPLETE`
-      : 'PRACTICE COMPLETE';
+  const badgeLabel = `DAILY ${formatEditionTag(puzzle.editionNumber)} COMPLETE`;
 
   return (
     <section className="w-full max-w-[760px] mx-auto space-y-5 animate-stage-in">
@@ -232,44 +227,24 @@ export function SummaryScreen({
           </div>
         </div>
 
-        {/* Action Buttons + Lifetime Stats */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-          <button
-            type="button"
-            onClick={handleShare}
-            style={
-              copied
-                ? {
-                    backgroundColor: 'var(--state-correct)',
-                    borderColor: 'var(--state-correct)',
-                    color: '#08180E',
-                    boxShadow: '0 4px 0 var(--state-correct-shadow)',
-                  }
-                : undefined
-            }
-            className="pixel-btn pixel-btn-primary py-3 text-xs sm:text-sm tracking-widest font-bold"
-          >
-            {copied ? 'COPIED' : 'SHARE'}
-          </button>
-
-          <button
-            type="button"
-            onClick={onPlayPractice}
-            className="pixel-btn pixel-btn-dark py-3 text-xs sm:text-sm tracking-widest"
-          >
-            {puzzle.mode === 'practice' ? 'NEW PRACTICE' : 'PLAY PRACTICE'}
-          </button>
-        </div>
-
-        {puzzle.mode === 'practice' && (
-          <button
-            type="button"
-            onClick={onReturnToDaily}
-            className="pixel-btn pixel-btn-dark w-full py-2.5 text-xs tracking-widest text-[var(--cat-accent)]"
-          >
-            BACK TO DAILY
-          </button>
-        )}
+        {/* Primary Share CTA + Lifetime Stats */}
+        <button
+          type="button"
+          onClick={handleShare}
+          style={
+            copied
+              ? {
+                  backgroundColor: 'var(--state-correct)',
+                  borderColor: 'var(--state-correct)',
+                  color: '#08180E',
+                  boxShadow: '0 4px 0 var(--state-correct-shadow)',
+                }
+              : undefined
+          }
+          className="pixel-btn pixel-btn-primary w-full py-3 text-xs sm:text-sm tracking-widest font-bold"
+        >
+          {copied ? 'COPIED' : 'SHARE'}
+        </button>
 
         <div className="grid grid-cols-4 gap-2 text-center pt-1">
           {[
@@ -292,7 +267,7 @@ export function SummaryScreen({
         {hasNewDailyAvailable ? (
           <button
             type="button"
-            onClick={onReturnToDaily}
+            onClick={onLoadNewDaily}
             className="pixel-btn pixel-btn-gold w-full py-2.5 text-xs tracking-widest font-bold"
           >
             PLAY NEW DAILY

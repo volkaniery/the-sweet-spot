@@ -7,22 +7,18 @@ import {
 } from './PixelIcons';
 
 interface HeaderProps {
-  mode: 'daily' | 'practice';
   editionNumber: number;
   muted: boolean;
   onToggleMute: () => void;
   onOpenRules: () => void;
-  onReturnToDaily?: () => void;
 }
 
 /* Sticky top bar attaching cleanly to the viewport on scroll with 40x40px tap targets */
 export function Header({
-  mode,
   editionNumber,
   muted,
   onToggleMute,
   onOpenRules,
-  onReturnToDaily,
 }: HeaderProps) {
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -45,8 +41,7 @@ export function Header({
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [onToggleMute]);
 
-  const tagLabel =
-    mode === 'daily' ? formatEditionTag(editionNumber) : 'PRACTICE';
+  const tagLabel = formatEditionTag(editionNumber);
 
   return (
     <header className="sticky top-0 z-30 w-full bg-[var(--bg-canvas)]/95 border-b-2 border-[var(--border-pixel)]">
@@ -62,17 +57,6 @@ export function Header({
         </div>
 
         <div className="flex items-center gap-2 shrink-0">
-          {mode === 'practice' && onReturnToDaily && (
-            <button
-              type="button"
-              onClick={onReturnToDaily}
-              title="Return to today's Daily puzzle"
-              className="pixel-btn pixel-btn-dark h-10 px-3 flex items-center text-[11px] tracking-wider text-[var(--cat-accent)]"
-            >
-              DAILY
-            </button>
-          )}
-
           <button
             type="button"
             onClick={onOpenRules}

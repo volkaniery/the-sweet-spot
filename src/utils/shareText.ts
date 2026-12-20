@@ -68,10 +68,7 @@ export function buildShareText(
   const totalRounds = puzzle.rounds.length;
   const completedCount = completedRounds.length;
 
-  const tag =
-    puzzle.mode === 'daily'
-      ? formatEditionTag(puzzle.editionNumber)
-      : 'PRACTICE';
+  const tag = formatEditionTag(puzzle.editionNumber);
 
   const line1 = `*THE SWEET SPOT* ${tag}`;
   const statusText =
@@ -142,7 +139,7 @@ export async function copyShareText(text: string): Promise<boolean> {
 }
 
 export function trackScoreSharedEvent(payload: {
-  mode: 'daily' | 'practice';
+  mode: 'daily';
   editionNumber: number;
   totalScore: number;
 }): void {

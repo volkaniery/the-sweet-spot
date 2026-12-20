@@ -13,7 +13,6 @@ import type {
 import { retroAudio } from '../utils/audio';
 import {
   generateDailyPuzzle,
-  generatePracticePuzzle,
   getLocalDateKey,
 } from '../utils/dailyGenerator';
 import { loadDailyPuzzleForDate } from '../utils/dailyLoader';
@@ -363,21 +362,6 @@ export function useGameState(timerPausedExternally = false) {
     }
   }, [completedRounds, currentRoundIndex, phase, puzzle]);
 
-  const startPracticeMode = useCallback(() => {
-    retroAudio.unlockAndStart();
-    retroAudio.playTap();
-    const nextPractice = generatePracticePuzzle();
-    const deadline = Date.now() + SHOT_DURATION_MS;
-    setPuzzle(nextPractice);
-    setCurrentRoundIndex(0);
-    setCurrentRoundShots([]);
-    setCompletedRounds([]);
-    setShotDeadlineMs(deadline);
-    setRemainingMs(SHOT_DURATION_MS);
-    lastTickSecRef.current = null;
-    setPhase('active_shot');
-  }, []);
-
   const toggleMute = useCallback(() => {
     setMuted((prev) => {
       const next = !prev;
@@ -395,7 +379,7 @@ export function useGameState(timerPausedExternally = false) {
     autoLockCandidateRef.current = entity;
   }, []);
 
-  const returnToDaily = useCallback(() => {
+  const loadNewDaily = useCallback(() => {
     retroAudio.playTap();
     const liveKey = getLocalDateKey();
     const dailyPuzzle = generateDailyPuzzle(liveKey);
@@ -451,9 +435,8 @@ export function useGameState(timerPausedExternally = false) {
     confirmSniperLockIn,
     continueAfterSniper,
     advanceFromRecap,
-    startPracticeMode,
     toggleMute,
     setAutoLockCandidate,
-    returnToDaily,
+    loadNewDaily,
   };
 }

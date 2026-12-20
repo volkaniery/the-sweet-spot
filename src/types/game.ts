@@ -163,7 +163,7 @@ export interface RoundSpec {
 }
 
 export interface DailyPuzzle {
-  mode: 'daily' | 'practice';
+  mode: 'daily';
   dateKey: string; // YYYY-MM-DD
   editionNumber: number;
   seedKey: string;

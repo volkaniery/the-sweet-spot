@@ -7,7 +7,6 @@ import {
 import {
   formatEditionTag,
   generateDailyPuzzle,
-  generatePracticePuzzle,
   getEditionNumber,
   getLocalDateKey,
   isValidTarget,
@@ -86,13 +85,5 @@ describe('Datasets & Deterministic Daily Generator (8 Rotating Topics)', () => {
     // All 8 topics and all 6 styles appear naturally over time
     expect(seenCategories.size).toBe(8);
     expect(seenStyles.size).toBeGreaterThanOrEqual(5);
-  });
-
-  it('generates valid independent Practice Mode puzzles', () => {
-    const practiceA = generatePracticePuzzle('seed-alpha');
-    const practiceB = generatePracticePuzzle('seed-beta');
-    expect(practiceA.mode).toBe('practice');
-    expect(practiceA.rounds).toHaveLength(5);
-    expect(practiceA.seedKey).not.toBe(practiceB.seedKey);
   });
 });
