@@ -52,6 +52,24 @@ export function useGameState(timerPausedExternally = false) {
     void loadDailyPuzzleForDate(puzzle.dateKey).then((loaded) => {
       if (!cancelled && loaded.seedKey !== puzzle.seedKey) {
         setPuzzle(loaded);
+        // Guard against any mismatched persisted rounds if today's schedule was refreshed
+        setCompletedRounds((prev) => {
+          const mismatch = prev.some(
+            (r, idx) =>
+              !loaded.rounds[idx] ||
+              r.category !== loaded.rounds[idx].category ||
+              r.metricId !== loaded.rounds[idx].metricId ||
+              Math.abs(r.target - loaded.rounds[idx].target) > 1e-6,
+          );
+          if (mismatch) {
+            setPhase('entry');
+            setCurrentRoundIndex(0);
+            setCurrentRoundShots([]);
+            setShotDeadlineMs(null);
+            return [];
+          }
+          return prev;
+        });
       }
     });
     return () => {

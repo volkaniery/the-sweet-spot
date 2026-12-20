@@ -62,7 +62,7 @@ function hydrateScheduledRounds(
       categoryTitle: cat.title,
       metricId: metric.id,
       target: item.target,
-      promptStyle: item.promptStyle ?? 'classic',
+      promptStyle: item.promptStyle ?? 'direct',
       promptText,
       styleBadge: item.styleBadge,
       excludedEntityIds: item.excludedEntityIds ?? [],
@@ -85,7 +85,7 @@ async function fetchMonthSchedule(
     const base = import.meta.env.BASE_URL ?? '/';
     const normalizedBase = base.endsWith('/') ? base : `${base}/`;
     const res = await fetch(`${normalizedBase}daily/${monthKey}.json`, {
-      cache: 'default',
+      cache: 'no-cache',
     });
     if (!res.ok) {
       monthCache.set(monthKey, null);

@@ -1,6 +1,6 @@
 import type { LifetimeStats, PersistedRunState } from '../types/game';
 
-const DAILY_RUN_KEY = 'sweet_spot_daily_v1';
+const DAILY_RUN_KEY = 'sweet_spot_daily_v2';
 const STATS_KEY = 'sweet_spot_stats_v1';
 const MUTED_KEY = 'sweet_spot_muted_v1';
 
