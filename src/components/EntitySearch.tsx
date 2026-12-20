@@ -18,7 +18,7 @@ interface EntitySearchProps {
   onCheckingChange: (checking: boolean) => void;
 }
 
-/* Free-text input: autocorrect pops up only after pressing Enter, then user clicks Confirm, then Submit */
+/* Free-text input: no live autocorrect while typing; on Enter, invalid guesses autocorrect into the bar and wait for player to Submit */
 export function EntitySearch({
   category,
   metricId,
@@ -33,7 +33,8 @@ export function EntitySearch({
 }: EntitySearchProps) {
   const catConfig = CATEGORY_CONFIG[category];
   const [query, setQuery] = useState('');
-  const [revealedSuggestion, setRevealedSuggestion] = useState(false);
+  const [autocorrectedName, setAutocorrectedName] = useState<string | null>(null);
+  const [postCorrectionAlts, setPostCorrectionAlts] = useState<AnyEntity[]>([]);
   const [failedFlash, setFailedFlash] = useState(false);
   const [shakeCount, setShakeCount] = useState(0);
   const [checkingLive, setCheckingLive] = useState(false);
@@ -45,7 +46,8 @@ export function EntitySearch({
   useEffect(() => {
     activeLookupRef.current += 1;
     setQuery('');
-    setRevealedSuggestion(false);
+    setAutocorrectedName(null);
+    setPostCorrectionAlts([]);
     setFailedFlash(false);
     setCheckingLive(false);
     setLiveFoundName(null);
@@ -94,16 +96,20 @@ export function EntitySearch({
 
   const triggerFailureFeedback = () => {
     setFailedFlash(true);
-    setRevealedSuggestion(false);
+    setAutocorrectedName(null);
+    setPostCorrectionAlts([]);
     setShakeCount((c) => c + 1);
     retroAudio.playMiss();
     inputRef.current?.focus();
   };
 
-  const confirmSuggestion = (entity: AnyEntity) => {
+  const applyToBar = (entity: AnyEntity, alternatives?: AnyEntity[]) => {
     retroAudio.playSelect();
     setQuery(entity.name);
-    setRevealedSuggestion(false);
+    setAutocorrectedName(entity.name);
+    setPostCorrectionAlts(
+      (alternatives ?? []).filter((alt) => alt.id !== entity.id),
+    );
     setFailedFlash(false);
     setLiveFoundName(null);
     inputRef.current?.focus();
@@ -112,22 +118,15 @@ export function EntitySearch({
   const handleAction = async () => {
     if (checkingLive) return;
 
-    // Step 3 (or exact match): submit the confirmed answer
+    // Valid exact guess -> submit
     if (resolution.status === 'exact') {
       onConfirmGuess(resolution.entity);
       return;
     }
 
-    // Step 1 -> Step 2: first Enter pops up the autocorrect suggestion;
-    // clicking Confirm (or pressing Enter again) fills it in so user can Submit
+    // Invalid/misspelled guess with autocorrect match -> automatically fill the bar and let the player decide whether to submit
     if (resolution.status === 'corrected') {
-      if (!revealedSuggestion) {
-        retroAudio.playSelect();
-        setRevealedSuggestion(true);
-        setFailedFlash(false);
-        return;
-      }
-      confirmSuggestion(resolution.entity);
+      applyToBar(resolution.entity, resolution.alternatives);
       return;
     }
 
@@ -146,7 +145,8 @@ export function EntitySearch({
     const lookupId = ++activeLookupRef.current;
     setCheckingLive(true);
     setFailedFlash(false);
-    setRevealedSuggestion(false);
+    setAutocorrectedName(null);
+    setPostCorrectionAlts([]);
     setLiveFoundName(null);
     onCheckingChange(true);
 
@@ -172,14 +172,7 @@ export function EntitySearch({
     triggerFailureFeedback();
   };
 
-  const showSuggestion = revealedSuggestion && resolution.status === 'corrected';
-
   const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
-    if (e.key === 'Tab' && showSuggestion) {
-      e.preventDefault();
-      confirmSuggestion(resolution.entity);
-      return;
-    }
     if (e.key === 'Enter') {
       e.preventDefault();
       void handleAction();
@@ -189,19 +182,13 @@ export function EntitySearch({
   const isFailedState =
     failedFlash && (resolution.status === 'none' || resolution.status === 'excluded');
 
-  const buttonLabel = checkingLive
-    ? 'CHECKING...'
-    : showSuggestion
-      ? 'CONFIRM'
-      : 'SUBMIT';
+  const isJustAutocorrected =
+    autocorrectedName !== null &&
+    resolution.status === 'exact' &&
+    resolution.entity.name === autocorrectedName;
 
   const isExcludedAnchor =
     resolution.status === 'excluded' && anchorIds.has(resolution.entity.id);
-
-  const hasAlternatives =
-    showSuggestion &&
-    resolution.alternatives &&
-    resolution.alternatives.length >= 2;
 
   return (
     <div className="space-y-2.5">
@@ -209,10 +196,18 @@ export function EntitySearch({
       <div className="flex items-center justify-between h-5 text-xs text-[var(--text-secondary)]">
         <span className="tracking-wider">SHOT {shotNumber} / 3</span>
         {resolution.status === 'exact' && (
-          <span className="text-[var(--state-correct)] truncate max-w-[260px]">
+          <span
+            className={`truncate max-w-[260px] ${
+              isJustAutocorrected
+                ? 'text-[var(--state-warn)]'
+                : 'text-[var(--state-correct)]'
+            }`}
+          >
             {liveFoundName === resolution.entity.name
               ? `FOUND: ${resolution.entity.name}`
-              : `READY: ${resolution.entity.name}`}
+              : isJustAutocorrected
+                ? `AUTOCORRECTED: ${resolution.entity.name}`
+                : `READY: ${resolution.entity.name}`}
           </span>
         )}
       </div>
@@ -226,7 +221,8 @@ export function EntitySearch({
           disabled={checkingLive}
           onChange={(e) => {
             setQuery(e.target.value);
-            setRevealedSuggestion(false);
+            setAutocorrectedName(null);
+            setPostCorrectionAlts([]);
             setFailedFlash(false);
             setLiveFoundName(null);
           }}
@@ -240,16 +236,16 @@ export function EntitySearch({
           className={`pixel-input w-full px-3 py-3 text-sm bg-[var(--bg-panel-solid)] border-2 ${
             isFailedState
               ? 'border-[var(--state-wrong)] text-[var(--text-primary)]'
-              : resolution.status === 'exact'
-                ? 'border-[var(--state-correct)] text-[var(--text-primary)]'
-                : showSuggestion
-                  ? 'border-[var(--state-warn)] text-[var(--text-primary)]'
+              : isJustAutocorrected
+                ? 'border-[var(--state-warn)] text-[var(--text-primary)]'
+                : resolution.status === 'exact'
+                  ? 'border-[var(--state-correct)] text-[var(--text-primary)]'
                   : 'border-[var(--border-pixel)] text-[var(--text-primary)]'
           } placeholder:text-[var(--text-muted)]`}
         />
       </div>
 
-      {/* Reserved fixed-height inline autocorrect / disambiguation / failure feedback row */}
+      {/* Reserved fixed-height feedback row (never spoils while typing) */}
       <div
         className="min-h-[32px] flex items-center justify-between gap-2 text-xs"
         aria-live="polite"
@@ -258,35 +254,26 @@ export function EntitySearch({
           <span className="text-[var(--cat-accent)] tracking-wider">
             CHECKING ENCYCLOPEDIA...
           </span>
-        ) : hasAlternatives ? (
+        ) : isJustAutocorrected && postCorrectionAlts.length > 0 ? (
           <div className="flex items-center gap-1.5 flex-wrap w-full">
             <span className="text-[11px] text-[var(--state-warn)] shrink-0">
-              DID YOU MEAN:
+              AUTOCORRECTED — OR TRY:
             </span>
-            {resolution.alternatives!.map((alt) => (
+            {postCorrectionAlts.map((alt) => (
               <button
                 key={alt.id}
                 type="button"
-                onClick={() => confirmSuggestion(alt)}
+                onClick={() => applyToBar(alt, [resolution.entity, ...postCorrectionAlts])}
                 className="pixel-btn pixel-btn-dark px-2 py-0.5 text-[11px] text-[var(--state-warn)] truncate max-w-[140px]"
               >
                 {alt.name}
               </button>
             ))}
           </div>
-        ) : showSuggestion ? (
-          <>
-            <span className="text-[var(--state-warn)] truncate">
-              DID YOU MEAN: <strong>{resolution.entity.name}</strong>?
-            </span>
-            <button
-              type="button"
-              onClick={() => confirmSuggestion(resolution.entity)}
-              className="pixel-btn pixel-btn-dark px-2.5 py-0.5 text-[11px] text-[var(--state-warn)] shrink-0"
-            >
-              CONFIRM
-            </button>
-          </>
+        ) : isJustAutocorrected ? (
+          <span className="text-[var(--state-warn)] truncate">
+            AUTOCORRECTED — PRESS SUBMIT TO LOCK IN, OR EDIT
+          </span>
         ) : isFailedState && resolution.status === 'excluded' ? (
           <span className="text-[var(--state-wrong)] truncate">
             {isExcludedAnchor
@@ -309,12 +296,10 @@ export function EntitySearch({
         disabled={resolution.status === 'empty' || checkingLive}
         onClick={() => void handleAction()}
         className={`pixel-btn w-full py-3 text-xs sm:text-sm tracking-widest font-bold ${
-          showSuggestion
-            ? 'pixel-btn-gold'
-            : 'pixel-btn-primary'
+          isJustAutocorrected ? 'pixel-btn-gold' : 'pixel-btn-primary'
         }`}
       >
-        {buttonLabel}
+        {checkingLive ? 'CHECKING...' : 'SUBMIT'}
       </button>
     </div>
   );
