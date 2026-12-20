@@ -9,6 +9,11 @@ const DAILY_MONTH_FILES = import.meta.glob('/public/daily/*.json', {
   import: 'default',
 }) as Record<string, MonthlyScheduleMap>;
 
+const ENCYCLOPEDIC_DATASETS = import.meta.glob('/public/datasets/*.json', {
+  eager: true,
+  import: 'default',
+}) as Record<string, unknown[]>;
+
 function daysBetween(earlierKey: string, laterKey: string): number {
   const [y1, m1, d1] = earlierKey.split('-').map(Number);
   const [y2, m2, d2] = laterKey.split('-').map(Number);
@@ -59,7 +64,7 @@ describe('CI Daily Schedule Audit (public/daily/*.json)', () => {
       for (const round of rounds) {
         seenCategories.add(round.category);
         seenStyles.add(round.promptStyle);
-        expect(round.promptStyle).not.toBe('combo_sum');
+        expect(['direct', 'question', 'twice_half']).toContain(round.promptStyle);
 
         expect(seenToday.has(round.promptId), `Duplicate prompt on ${dateKey}`).toBe(
           false,
@@ -81,8 +86,8 @@ describe('CI Daily Schedule Audit (public/daily/*.json)', () => {
           expect(round.target).toBeGreaterThanOrEqual(150);
         }
 
-        // Mobile-safe prompt length & zero emojis
-        expect(round.promptText.length).toBeLessThanOrEqual(145);
+        // Short, natural mobile-safe prompt length (<= 78 chars) & zero emojis
+        expect(round.promptText.length, `Prompt too long: "${round.promptText}"`).toBeLessThanOrEqual(78);
         expect(emojiRegex.test(round.promptText)).toBe(false);
 
         // Verify exact 0.0% on-point Bullseye answer exists & optimalToken decodes to an exact #1 entity
@@ -125,6 +130,12 @@ describe('CI Daily Schedule Audit (public/daily/*.json)', () => {
 
     // Confirm real variety across the generated 4-month schedule
     expect(seenCategories.size).toBe(8);
-    expect(seenStyles.size).toBeGreaterThanOrEqual(5);
+    expect(seenStyles.size).toBe(3);
+
+    // Confirm encyclopedic datasets are built and comprehensive
+    expect(CATEGORY_CONFIG.science.dataset.length).toBe(118);
+    expect(ENCYCLOPEDIC_DATASETS['/public/datasets/geography.json']?.length ?? 0).toBeGreaterThanOrEqual(210);
+    expect(ENCYCLOPEDIC_DATASETS['/public/datasets/cinema.json']?.length ?? 0).toBeGreaterThanOrEqual(500);
+    expect(ENCYCLOPEDIC_DATASETS['/public/datasets/history.json']?.length ?? 0).toBeGreaterThanOrEqual(200);
   });
 });

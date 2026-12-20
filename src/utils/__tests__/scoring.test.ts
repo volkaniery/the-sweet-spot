@@ -40,7 +40,7 @@ describe('Scoring, Accuracy Tiers & Bonuses', () => {
       categoryTitle: 'GEOGRAPHY',
       metricId: 'population',
       target: 20_000_000,
-      promptStyle: 'classic',
+      promptStyle: 'direct',
       promptText: 'Name a country with a population closest to 20,000,000',
       optimalMinDiff: 100_000, // Kazakhstan is 100k off
       topOptimal: [
@@ -95,7 +95,7 @@ describe('Scoring, Accuracy Tiers & Bonuses', () => {
       categoryTitle: 'CINEMA',
       metricId: 'releaseYear',
       target: 2000,
-      promptStyle: 'classic',
+      promptStyle: 'direct',
       promptText: 'Name a movie released closest to 2000',
       optimalMinDiff: 0, // Gladiator is 2000
       topOptimal: [],

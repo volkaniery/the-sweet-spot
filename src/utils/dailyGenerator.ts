@@ -178,11 +178,7 @@ function generateDailyRounds(rng: () => number): RoundSpec[] {
     const freshStyleVariants = variants.filter((v) => !usedStyles.has(v.promptStyle));
     const pool = freshStyleVariants.length > 0 ? freshStyleVariants : variants;
 
-    const nonClassic = pool.filter((v) => v.promptStyle !== 'classic');
-    const chosenPool =
-      nonClassic.length > 0 && rng() < 0.72 ? nonClassic : pool;
-
-    const chosen = chosenPool[Math.floor(rng() * chosenPool.length)];
+    const chosen = pool[Math.floor(rng() * pool.length)];
     usedStyles.add(chosen.promptStyle);
     return buildRoundSpecFromVariant(roundIndex, chosen);
   });

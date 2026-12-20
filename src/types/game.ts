@@ -29,19 +29,15 @@ export type MetricId =
   | FoodMetricId
   | HistoryMetricId;
 
-export type PromptStyle =
-  | 'classic'
-  | 'mystery_stat'
-  | 'anchor_ratio'
-  | 'combo_sum'
-  | 'gap_offset'
-  | 'midpoint';
+export type PromptStyle = 'direct' | 'question' | 'twice_half';
 
 export interface BaseEntity {
   id: string;
   name: string;
   aliases?: string[];
   badgeTag?: string; // e.g. chemical symbol "Au" (never a stat spoiler)
+  familiarity?: number; // Higher = more mainstream (from Wikipedia sitelinks / core tier)
+  coreTarget?: boolean; // false = valid guess only, excluded from daily #1 target selection
 }
 
 export interface CountryEntity extends BaseEntity {

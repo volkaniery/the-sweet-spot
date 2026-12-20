@@ -7,74 +7,194 @@ import type {
   PromptStyle,
   RoundSpec,
 } from '../types/game';
+import { hasValidMetricValue } from './datasetLoader';
 import { getNormalizedError } from './scoring';
+
+export const MAX_PROMPT_LENGTH = 78;
 
 export interface GeneratedPromptVariant {
   promptId: string;
   category: CategoryId;
   metricId: MetricId;
-  target: number; // Always matches at least one real entity's exact value (0.0% Bullseye!)
+  target: number; // Always matches at least one real mainstream entity's exact value (0.0% Bullseye!)
   promptStyle: PromptStyle;
   promptText: string;
-  styleBadge?: string;
   excludedEntityIds: string[];
 }
 
-function formatOffsetAmount(diff: number, metric: MetricConfig): string {
-  if (metric.errorMode === 'yearGap') {
-    const yrs = Math.round(diff);
-    return yrs === 1 ? '1 year' : `${yrs} years`;
-  }
-  if (metric.id === 'atomicNumber') {
-    return `${Math.round(diff)}`;
-  }
-  return metric.formatExact(diff);
-}
-
-function getOffsetAdjectives(metric: MetricConfig): { more: string; less: string } {
-  if (metric.errorMode === 'yearGap') return { more: 'AFTER', less: 'BEFORE' };
+/**
+ * Formats target numbers cleanly and naturally for short prompts:
+ * e.g. 20,000,000 -> "20M", 130 min -> "2h 10m", 790 ($M) -> "$790M".
+ */
+function formatNaturalTarget(value: number, metric: MetricConfig): string {
   switch (metric.id) {
-    case 'height':
-    case 'highestPeak':
-      return { more: 'TALLER than', less: 'SHORTER than' };
-    case 'runtime':
-    case 'storyHours':
-    case 'lifespan':
-      return { more: 'LONGER than', less: 'SHORTER than' };
-    case 'topSpeed':
-      return { more: 'FASTER than', less: 'SLOWER than' };
+    case 'population':
+    case 'landArea':
+    case 'boxOffice':
     case 'weight':
-      return { more: 'HEAVIER than', less: 'LIGHTER than' };
+    case 'annualVisitors':
+    case 'copiesSold':
+      return metric.formatCompact(value);
+    case 'runtime': {
+      const mins = Math.round(value);
+      const h = Math.floor(mins / 60);
+      const m = mins % 60;
+      if (h > 0 && m > 0) return `${h}h ${m}m`;
+      if (h > 0) return `${h}h`;
+      return `${mins} min`;
+    }
+    case 'lifespan':
+      return `${Math.round(value)} years`;
+    case 'storyHours':
+      return `${Math.round(value)} hours`;
+    case 'atomicMass':
+      return `${Math.round(value)} u`;
     case 'meltingPoint':
-      return { more: 'HOTTER than', less: 'COOLER than' };
+      return `${Math.round(value)} C`;
     default:
-      return { more: 'MORE than', less: 'LESS than' };
+      return metric.formatExact(value);
   }
 }
 
-function buildMysteryPrompt(
-  entityNoun: string,
-  metric: MetricConfig,
-  formattedTarget: string,
-): string {
-  if (metric.errorMode === 'yearGap') {
-    return `Which ${entityNoun} belongs to the exact year ${formattedTarget}?`;
-  }
+function buildDirectPrompt(metric: MetricConfig, t: string): string {
   switch (metric.id) {
-    case 'meltingPoint':
-      return `Which element melts at exactly ${formattedTarget}?`;
-    case 'runtime':
-      return `Which movie runs for exactly ${formattedTarget}?`;
-    case 'topSpeed':
-      return `Which animal tops out at exactly ${formattedTarget}?`;
-    case 'height':
-      return `Which landmark stands exactly ${formattedTarget} tall?`;
-    case 'calories':
-      return `Which food has exactly ${formattedTarget} per 100g?`;
+    case 'population':
+      return `Name a country with a population near ${t}`;
+    case 'landArea':
+      return `Name a country with a land area near ${t}`;
     case 'highestPeak':
-      return `Which country's highest peak reaches exactly ${formattedTarget}?`;
+      return `Name a country whose highest peak is near ${t}`;
+    case 'runtime':
+      return `Name a movie around ${t} long`;
+    case 'releaseYear':
+      return `Name a movie released around ${t}`;
+    case 'boxOffice':
+      return `Name a movie that grossed near ${t}`;
+    case 'atomicMass':
+      return `Name an element with atomic mass near ${t}`;
+    case 'meltingPoint':
+      return `Name an element that melts near ${t}`;
+    case 'atomicNumber':
+      return `Name an element near atomic number ${t}`;
+    case 'topSpeed':
+      return `Name an animal with a top speed near ${t}`;
+    case 'lifespan':
+      return `Name an animal that lives about ${t}`;
+    case 'weight':
+      return `Name an animal weighing around ${t}`;
+    case 'height':
+      return `Name a famous landmark about ${t} tall`;
+    case 'yearOpened':
+      return `Name a famous landmark built around ${t}`;
+    case 'annualVisitors':
+      return `Name a landmark with about ${t} visitors/yr`;
+    case 'copiesSold':
+      return `Name a video game with sales near ${t} copies`;
+    case 'storyHours':
+      return `Name a video game taking about ${t} to beat`;
+    case 'gameReleaseYear':
+      return `Name a video game released around ${t}`;
+    case 'calories':
+      return `Name a food with about ${t} per 100g`;
+    case 'protein':
+      return `Name a food with about ${t} protein per 100g`;
+    case 'carbs':
+      return `Name a food with about ${t} carbs per 100g`;
+    case 'eventYear':
+      return `Name a historical event or invention near ${t}`;
+  }
+}
+
+function buildQuestionPrompt(metric: MetricConfig, t: string): string {
+  switch (metric.id) {
+    case 'population':
+      return `Which country has about ${t} people?`;
+    case 'landArea':
+      return `Which country covers about ${t}?`;
+    case 'highestPeak':
+      return `Which country's tallest peak is near ${t}?`;
+    case 'runtime':
+      return `Which movie runs for about ${t}?`;
+    case 'releaseYear':
+      return `Which movie came out in ${t}?`;
+    case 'boxOffice':
+      return `Which movie made around ${t} worldwide?`;
+    case 'atomicMass':
+      return `Which element has an atomic mass near ${t}?`;
+    case 'meltingPoint':
+      return `Which element melts around ${t}?`;
+    case 'atomicNumber':
+      return `Which element is atomic number ${t}?`;
+    case 'topSpeed':
+      return `Which animal tops out near ${t}?`;
+    case 'lifespan':
+      return `Which animal lives around ${t}?`;
+    case 'weight':
+      return `Which animal weighs about ${t}?`;
+    case 'height':
+      return `Which landmark stands about ${t} tall?`;
+    case 'yearOpened':
+      return `Which famous landmark opened in ${t}?`;
+    case 'annualVisitors':
+      return `Which landmark draws about ${t} visitors/yr?`;
+    case 'copiesSold':
+      return `Which game sold around ${t} copies?`;
+    case 'storyHours':
+      return `Which game takes about ${t} to beat?`;
+    case 'gameReleaseYear':
+      return `Which video game launched in ${t}?`;
+    case 'calories':
+      return `Which food has about ${t} per 100g?`;
+    case 'protein':
+      return `Which food packs about ${t} protein per 100g?`;
+    case 'carbs':
+      return `Which food has about ${t} carbs per 100g?`;
+    case 'eventYear':
+      return `What major event or invention happened in ${t}?`;
+  }
+}
+
+function buildTwiceHalfPrompt(
+  metric: MetricConfig,
+  ratio: 2 | 0.5,
+  anchorName: string,
+): string | null {
+  const word = ratio === 2 ? 'twice' : 'half';
+  switch (metric.id) {
+    case 'population':
+      return `Name a country with ${word} the population of ${anchorName}`;
+    case 'landArea':
+      return `Name a country ${word} the size of ${anchorName}`;
+    case 'highestPeak':
+      return `Name a country with a peak ${word} as tall as ${anchorName}'s`;
+    case 'boxOffice':
+      return `Name a movie that earned ${word} as much as ${anchorName}`;
+    case 'atomicMass':
+      return `Name an element with ${word} the atomic mass of ${anchorName}`;
+    case 'atomicNumber':
+      return `Name an element with ${word} the atomic number of ${anchorName}`;
+    case 'topSpeed':
+      return `Name an animal ${word} as fast as a ${anchorName}`;
+    case 'lifespan':
+      return `Name an animal that lives ${word} as long as a ${anchorName}`;
+    case 'weight':
+      return `Name an animal ${word} the weight of a ${anchorName}`;
+    case 'height':
+      return `Name a landmark ${word} as tall as ${anchorName}`;
+    case 'annualVisitors':
+      return `Name a landmark with ${word} the visitors of ${anchorName}`;
+    case 'copiesSold':
+      return `Name a game with ${word} the sales of ${anchorName}`;
+    case 'storyHours':
+      return `Name a game ${word} as long as ${anchorName}`;
+    case 'calories':
+      return `Name a food with ${word} the calories of ${anchorName}`;
+    case 'protein':
+      return `Name a food with ${word} the protein of ${anchorName}`;
+    case 'carbs':
+      return `Name a food with ${word} the carbs of ${anchorName}`;
     default:
-      return `Pinpoint the exact ${entityNoun} with ${metric.label.toLowerCase()} of ${formattedTarget}`;
+      return null;
   }
 }
 
@@ -96,6 +216,7 @@ export function hasExactAndNeighbors(
   let within8Count = 0;
   for (const entity of dataset) {
     if (excludedIds.has(entity.id)) continue;
+    if (!hasValidMetricValue(entity, metric)) continue;
     const val = metric.getValue(entity);
     if (Math.abs(val - target) <= 1e-7) exactCount++;
     const err = getNormalizedError(val, target, metric);
@@ -105,8 +226,12 @@ export function hasExactAndNeighbors(
 }
 
 /**
- * Generates a rich bank of exact-answer calibration prompts across up to 6 distinct
- * question styles for a given category + metric.
+ * Generates short, natural, exact-answer calibration prompts across 3 clean styles:
+ * - direct ("Name a country with a population near 40M")
+ * - question ("Which country has about 40M people?")
+ * - twice_half ("Name a country twice the size of France")
+ *
+ * All prompts are strictly <= 78 chars and target mainstream (coreTarget !== false) entities.
  */
 export function buildPromptVariantsForMetric(
   category: CategoryId,
@@ -118,8 +243,10 @@ export function buildPromptVariantsForMetric(
 
   const sorted = [...dataset]
     .filter((e) => {
+      if (e.coreTarget === false) return false;
+      if (!hasValidMetricValue(e, metric)) return false;
       const v = metric.getValue(e);
-      if (!Number.isFinite(v) || v <= 0) return false;
+      if (v <= 0) return false;
       if (metric.minTargetValue !== undefined && v < metric.minTargetValue) return false;
       return true;
     })
@@ -135,7 +262,7 @@ export function buildPromptVariantsForMetric(
   const seenIds = new Set<string>();
 
   const pushVariant = (v: GeneratedPromptVariant) => {
-    if (v.promptText.length > 145) return;
+    if (v.promptText.length > MAX_PROMPT_LENGTH) return;
     if (seenIds.has(v.promptId)) return;
     const excl = new Set(v.excludedEntityIds);
     if (!hasExactAndNeighbors(v.target, dataset, metric, excl)) return;
@@ -143,40 +270,35 @@ export function buildPromptVariantsForMetric(
     variants.push(v);
   };
 
-  const isSingleMetricCategory = cat.metrics.length === 1;
-
   for (let i = 0; i < coreEntities.length; i++) {
     const targetEntity = coreEntities[i];
     const targetVal = metric.getValue(targetEntity);
-    const formattedTarget = metric.formatExact(targetVal);
+    const naturalTarget = formatNaturalTarget(targetVal, metric);
 
-    // Style 1: Classic Exact Target / Style 2: Mystery Stat
-    if (isSingleMetricCategory || i % 2 === 0) {
-      pushVariant({
-        promptId: `${category}:${metricId}:classic:${targetEntity.id}`,
-        category,
-        metricId,
-        target: targetVal,
-        promptStyle: 'classic',
-        promptText: metric.buildPrompt(formattedTarget),
-        excludedEntityIds: [],
-      });
-    }
-    if (isSingleMetricCategory || i % 2 === 1) {
-      pushVariant({
-        promptId: `${category}:${metricId}:mystery:${targetEntity.id}`,
-        category,
-        metricId,
-        target: targetVal,
-        promptStyle: 'mystery_stat',
-        promptText: buildMysteryPrompt(cat.entityNoun, metric, formattedTarget),
-        styleBadge: 'EXACT STAT',
-        excludedEntityIds: [],
-      });
-    }
+    // Style 1: Direct
+    pushVariant({
+      promptId: `${category}:${metricId}:direct:${targetEntity.id}`,
+      category,
+      metricId,
+      target: targetVal,
+      promptStyle: 'direct',
+      promptText: buildDirectPrompt(metric, naturalTarget),
+      excludedEntityIds: [],
+    });
 
-    // Style 3: Anchor Ratio (DOUBLE / HALF) — only when an anchor is within 2.5% of exact 2x or 0.5x!
-    if (metric.supportsRatio && metric.buildRatioPrompt) {
+    // Style 2: Question
+    pushVariant({
+      promptId: `${category}:${metricId}:question:${targetEntity.id}`,
+      category,
+      metricId,
+      target: targetVal,
+      promptStyle: 'question',
+      promptText: buildQuestionPrompt(metric, naturalTarget),
+      excludedEntityIds: [],
+    });
+
+    // Style 3: Twice / Half (natural, short comparison without parenthetical math)
+    if (metric.supportsRatio) {
       for (const ratio of [2, 0.5] as const) {
         const idealAnchorVal = targetVal / ratio;
         let bestAnchor: AnyEntity | null = null;
@@ -191,92 +313,20 @@ export function buildPromptVariantsForMetric(
           }
         }
         if (bestAnchor && bestRelDiff <= 0.025) {
-          const ratioWord = ratio === 2 ? 'DOUBLE' : 'HALF';
-          pushVariant({
-            promptId: `${category}:${metricId}:ratio${ratio}:${bestAnchor.id}:${targetEntity.id}`,
-            category,
-            metricId,
-            target: targetVal,
-            promptStyle: 'anchor_ratio',
-            promptText: metric.buildRatioPrompt(
-              ratioWord,
-              bestAnchor.name,
-              metric.formatExact(metric.getValue(bestAnchor)),
-            ),
-            styleBadge: ratio === 2 ? 'DOUBLE ANCHOR' : 'HALF ANCHOR',
-            excludedEntityIds: [bestAnchor.id],
-          });
-          break; // at most 1 ratio variant per target entity
-        }
-      }
-    }
-
-    // Style 4: Gap Offset (+/- exact difference from a nearby recognizable anchor)
-    if (isSingleMetricCategory || i % 2 === 1) {
-      const partnerOffsets = isSingleMetricCategory ? [4, -5] : [4];
-      for (const deltaIdx of partnerOffsets) {
-        const partnerIdx =
-          i + deltaIdx >= 0 && i + deltaIdx < sorted.length
-            ? i + deltaIdx
-            : i - deltaIdx;
-        const anchor = sorted[partnerIdx];
-        if (anchor && anchor.id !== targetEntity.id) {
-          const anchorVal = metric.getValue(anchor);
-          const rawDiff = targetVal - anchorVal;
-          const absDiff = Math.abs(rawDiff);
-          if (absDiff > 0) {
-            const adj = getOffsetAdjectives(metric);
-            const dirWord = rawDiff > 0 ? adj.more : adj.less;
-            const formattedDiff = formatOffsetAmount(absDiff, metric);
-            const anchorFmt = metric.formatExact(anchorVal);
-            const text =
-              metric.errorMode === 'yearGap'
-                ? `Name a ${cat.entityNoun} ${formattedDiff} ${dirWord} ${anchor.name} (${anchorFmt})`
-                : `Name a ${cat.entityNoun} with ${formattedDiff} ${dirWord} ${anchor.name} (${anchorFmt})`;
-
+          const text = buildTwiceHalfPrompt(metric, ratio, bestAnchor.name);
+          if (text) {
             pushVariant({
-              promptId: `${category}:${metricId}:offset:${anchor.id}:${targetEntity.id}`,
+              promptId: `${category}:${metricId}:ratio${ratio}:${bestAnchor.id}:${targetEntity.id}`,
               category,
               metricId,
               target: targetVal,
-              promptStyle: 'gap_offset',
+              promptStyle: 'twice_half',
               promptText: text,
-              styleBadge: rawDiff > 0 ? 'OFFSET +' : 'OFFSET -',
-              excludedEntityIds: [anchor.id],
+              excludedEntityIds: [bestAnchor.id],
             });
+            break;
           }
         }
-      }
-    }
-
-    // Style 6: Midpoint (dead center between A and B)
-    if (i % 3 === 0) {
-      // Look for A < target < B where (A+B)/2 is within 2.5% of targetVal
-      let foundMid: { low: AnyEntity; high: AnyEntity } | null = null;
-      const targetPosInSorted = sorted.findIndex((e) => e.id === targetEntity.id);
-      for (let step = 3; step <= 10 && !foundMid; step++) {
-        const low = sorted[targetPosInSorted - step];
-        const high = sorted[targetPosInSorted + step];
-        if (!low || !high) continue;
-        const mid = (metric.getValue(low) + metric.getValue(high)) / 2;
-        const err = getNormalizedError(mid, targetVal, metric);
-        if (err <= 0.025) {
-          foundMid = { low, high };
-        }
-      }
-      if (foundMid) {
-        const lowFmt = metric.formatCompact(metric.getValue(foundMid.low));
-        const highFmt = metric.formatCompact(metric.getValue(foundMid.high));
-        pushVariant({
-          promptId: `${category}:${metricId}:mid:${foundMid.low.id}:${foundMid.high.id}:${targetEntity.id}`,
-          category,
-          metricId,
-          target: targetVal,
-          promptStyle: 'midpoint',
-          promptText: `Name a ${cat.entityNoun} halfway in ${metric.label.toLowerCase()} between ${foundMid.low.name} (${lowFmt}) and ${foundMid.high.name} (${highFmt})`,
-          styleBadge: 'MIDPOINT',
-          excludedEntityIds: [foundMid.low.id, foundMid.high.id],
-        });
       }
     }
   }
@@ -293,7 +343,7 @@ export function buildRoundSpecFromVariant(
   const excludedSet = new Set(variant.excludedEntityIds);
 
   const ranked = cat.dataset
-    .filter((e) => !excludedSet.has(e.id))
+    .filter((e) => !excludedSet.has(e.id) && hasValidMetricValue(e, metric))
     .map((entity) => {
       const value = metric.getValue(entity);
       const absDiff = Math.abs(value - variant.target);
@@ -317,7 +367,6 @@ export function buildRoundSpecFromVariant(
     target: variant.target,
     promptStyle: variant.promptStyle,
     promptText: variant.promptText,
-    styleBadge: variant.styleBadge,
     excludedEntityIds: variant.excludedEntityIds,
     optimalMinDiff: ranked[0]?.absDiff ?? 0,
     topOptimal: ranked.slice(0, 3),

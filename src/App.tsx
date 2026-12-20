@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { EntitySearch } from './components/EntitySearch';
 import { EntryScreen } from './components/EntryScreen';
 import { Header } from './components/Header';
@@ -14,11 +14,20 @@ import { SummaryScreen } from './components/SummaryScreen';
 import { TimerBar } from './components/TimerBar';
 import { METRIC_CONFIGS } from './data/catalog';
 import { useGameState } from './hooks/useGameState';
+import type { AnyEntity } from './types/game';
 import { retroAudio } from './utils/audio';
+import {
+  filterDatasetForMetric,
+  getLoadedCategoryDataset,
+  injectRuntimeEntity,
+  loadCategoryDataset,
+} from './utils/datasetLoader';
 import { pickBestShot } from './utils/scoring';
 
 export function App() {
   const [rulesOpen, setRulesOpen] = useState(false);
+  const [checkingLiveEntity, setCheckingLiveEntity] = useState(false);
+  const [datasetVersion, setDatasetVersion] = useState(0);
   const [stageAnimClass, setStageAnimClass] = useState('');
 
   const {
@@ -43,7 +52,27 @@ export function App() {
     toggleMute,
     setAutoLockCandidate,
     loadNewDaily,
-  } = useGameState(rulesOpen);
+  } = useGameState(rulesOpen || checkingLiveEntity);
+
+  // Lazy-load today's 5 encyclopedic JSON datasets in the background on mount
+  useEffect(() => {
+    let cancelled = false;
+    const uniqueCats = Array.from(new Set(puzzle.rounds.map((r) => r.category)));
+    void Promise.all(uniqueCats.map((cat) => loadCategoryDataset(cat))).then(() => {
+      if (!cancelled) setDatasetVersion((v) => v + 1);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [puzzle.rounds]);
+
+  const handleLiveEntityFound = useCallback(
+    (entity: AnyEntity) => {
+      injectRuntimeEntity(currentRoundSpec.category, entity);
+      setDatasetVersion((v) => v + 1);
+    },
+    [currentRoundSpec.category],
+  );
 
   // Full keyboard flow: Enter triggers PLAY on Entry and NEXT ROUND / VIEW SUMMARY on Recap
   useEffect(() => {
@@ -86,6 +115,13 @@ export function App() {
   }, [juiceEvent]);
 
   const currentMetric = METRIC_CONFIGS[currentRoundSpec.metricId];
+  const activeRoundDataset = useMemo(() => {
+    void datasetVersion;
+    return filterDatasetForMetric(
+      getLoadedCategoryDataset(currentRoundSpec.category),
+      currentMetric,
+    );
+  }, [currentMetric, currentRoundSpec.category, datasetVersion]);
   const latestRecapResult =
     phase === 'round_recap'
       ? completedRounds[completedRounds.length - 1]
@@ -179,15 +215,19 @@ export function App() {
                   <TimerBar
                     remainingMs={remainingMs}
                     durationMs={shotDurationMs}
-                    paused={rulesOpen}
+                    paused={rulesOpen || checkingLiveEntity}
                   />
                   <EntitySearch
                     category={currentRoundSpec.category}
+                    metricId={currentRoundSpec.metricId}
+                    dataset={activeRoundDataset}
                     shotNumber={currentRoundShots.length + 1}
                     placedShots={currentRoundShots}
                     excludedEntityIds={currentRoundSpec.excludedEntityIds}
                     onConfirmGuess={submitEntityGuess}
                     onAutoLockCandidateChange={setAutoLockCandidate}
+                    onLiveEntityFound={handleLiveEntityFound}
+                    onCheckingChange={setCheckingLiveEntity}
                   />
                 </div>
               )}

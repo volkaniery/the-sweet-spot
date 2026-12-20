@@ -234,10 +234,7 @@ async function main() {
 
         const pickStyled = (list) => {
           const freshStyle = list.filter((p) => !usedStylesToday.has(p.promptStyle));
-          const stage1 = freshStyle.length > 0 ? freshStyle : list;
-          const nonClassic = stage1.filter((p) => p.promptStyle !== 'classic');
-          const finalPool =
-            nonClassic.length > 0 && rng() < 0.72 ? nonClassic : stage1;
+          const finalPool = freshStyle.length > 0 ? freshStyle : list;
           return finalPool[Math.floor(rng() * finalPool.length)];
         };
 

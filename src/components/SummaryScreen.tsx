@@ -18,6 +18,10 @@ import {
   getMsUntilLocalMidnight,
 } from '../utils/dailyGenerator';
 import {
+  filterDatasetForMetric,
+  getLoadedCategoryDataset,
+} from '../utils/datasetLoader';
+import {
   calculateBaseScore,
   computeAverageErrorPercent,
   formatShotDelta,
@@ -39,7 +43,10 @@ interface SummaryScreenProps {
   onLoadNewDaily: () => void;
 }
 
-/* Lazy-loaded ranked list: computes & mounts ZERO rows until the user explicitly opens it */
+const RANKED_PAGE_SIZE = 80;
+
+/* Lazy-loaded ranked list: computes & mounts ZERO rows until the user explicitly opens it,
+   pins the player's own guesses + rank at top, and paginates in 80-row slices for 60fps mobile scrolling */
 function LazyRankedAnswers({
   spec,
   guessedIds,
@@ -47,12 +54,16 @@ function LazyRankedAnswers({
   spec: RoundSpec;
   guessedIds: Set<string>;
 }) {
-  const cat = CATEGORY_CONFIG[spec.category];
   const metric = METRIC_CONFIGS[spec.metricId];
+  const [visibleCount, setVisibleCount] = useState(RANKED_PAGE_SIZE);
 
   const rankedAll = useMemo(() => {
     const excluded = new Set(spec.excludedEntityIds ?? []);
-    return cat.dataset
+    const full = filterDatasetForMetric(
+      getLoadedCategoryDataset(spec.category),
+      metric,
+    );
+    return full
       .filter((e) => !excluded.has(e.id))
       .map((entity) => {
         const value = metric.getValue(entity);
@@ -72,11 +83,32 @@ function LazyRankedAnswers({
         };
       })
       .sort((a, b) => a.absDiff - b.absDiff || a.name.localeCompare(b.name));
-  }, [cat.dataset, guessedIds, metric, spec.excludedEntityIds, spec.target]);
+  }, [guessedIds, metric, spec.category, spec.excludedEntityIds, spec.target]);
+
+  const playerRanks = useMemo(
+    () =>
+      rankedAll
+        .map((row, idx) => ({ row, rank: idx + 1 }))
+        .filter((x) => x.row.isPlayerGuess),
+    [rankedAll],
+  );
+
+  const visibleRows = rankedAll.slice(0, visibleCount);
+  const remainingCount = Math.max(0, rankedAll.length - visibleCount);
 
   return (
-    <div className="mt-2 border-2 border-[var(--border-pixel)] bg-[var(--bg-panel-solid)] max-h-[260px] overflow-y-auto divide-y divide-[var(--border-pixel)]/60">
-      {rankedAll.map((row, idx) => (
+    <div className="mt-2 border-2 border-[var(--border-pixel)] bg-[var(--bg-panel-solid)] max-h-[280px] overflow-y-auto divide-y divide-[var(--border-pixel)]/60">
+      {playerRanks.length > 0 && (
+        <div className="px-2.5 py-1.5 bg-[var(--bg-elevated)] text-[11px] text-[var(--cat-accent)] flex flex-wrap items-center gap-x-3 gap-y-1">
+          <span className="font-bold tracking-wider">YOUR RANK:</span>
+          {playerRanks.map(({ row, rank }) => (
+            <span key={row.id} className="tabular-nums text-[var(--text-primary)]">
+              #{rank} / {rankedAll.length} {row.name}
+            </span>
+          ))}
+        </div>
+      )}
+      {visibleRows.map((row, idx) => (
         <div
           key={row.id}
           className={`px-2.5 py-1.5 flex items-center justify-between gap-2 text-xs ${
@@ -88,7 +120,7 @@ function LazyRankedAnswers({
           }`}
         >
           <div className="flex items-center gap-2 min-w-0">
-            <span className="text-[11px] tabular-nums text-[var(--text-muted)] w-7 shrink-0">
+            <span className="text-[11px] tabular-nums text-[var(--text-muted)] w-8 shrink-0">
               #{idx + 1}
             </span>
             <span className="truncate text-[var(--text-primary)]">
@@ -115,6 +147,17 @@ function LazyRankedAnswers({
           </div>
         </div>
       ))}
+      {remainingCount > 0 && (
+        <div className="p-2 text-center bg-[var(--bg-elevated)]">
+          <button
+            type="button"
+            onClick={() => setVisibleCount((c) => c + RANKED_PAGE_SIZE)}
+            className="pixel-btn pixel-btn-dark px-3 py-1 text-[11px] text-[var(--cat-accent)] tracking-wider"
+          >
+            SHOW MORE ({remainingCount} LEFT)
+          </button>
+        </div>
+      )}
     </div>
   );
 }
@@ -291,7 +334,10 @@ export function SummaryScreen({
           const opt1 = spec.topOptimal[0];
           const isOpen = Boolean(openLists[idx]);
           const totalPossible =
-            cat.dataset.length - (spec.excludedEntityIds?.length ?? 0);
+            filterDatasetForMetric(
+              getLoadedCategoryDataset(round.category),
+              metric,
+            ).length - (spec.excludedEntityIds?.length ?? 0);
           const guessedIds = new Set(
             round.shots
               .map((s) => s.entityId)

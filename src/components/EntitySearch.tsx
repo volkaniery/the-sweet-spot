@@ -1,42 +1,58 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { CATEGORY_CONFIG } from '../data/catalog';
-import type { AnyEntity, CategoryId, ShotRecord } from '../types/game';
+import type { AnyEntity, CategoryId, MetricId, ShotRecord } from '../types/game';
 import { retroAudio } from '../utils/audio';
 import { resolveAutocorrectEntity } from '../utils/fuzzySearch';
+import { resolveLiveEntity } from '../utils/liveEntityResolver';
 
 interface EntitySearchProps {
   category: CategoryId;
+  metricId: MetricId;
+  dataset: AnyEntity[];
   shotNumber: number; // 1, 2, 3
   placedShots: ShotRecord[];
   excludedEntityIds?: string[];
   onConfirmGuess: (entity: AnyEntity) => void;
   onAutoLockCandidateChange: (entity: AnyEntity | null) => void;
+  onLiveEntityFound: (entity: AnyEntity) => void;
+  onCheckingChange: (checking: boolean) => void;
 }
 
-/* Free-text input with forgiving inline autocorrect (waits for user confirm) + clear failed-answer feedback */
+/* Free-text input with forgiving inline autocorrect, disambiguation chips, and live encyclopedia fallback */
 export function EntitySearch({
   category,
+  metricId,
+  dataset,
   shotNumber,
   placedShots,
   excludedEntityIds,
   onConfirmGuess,
   onAutoLockCandidateChange,
+  onLiveEntityFound,
+  onCheckingChange,
 }: EntitySearchProps) {
   const catConfig = CATEGORY_CONFIG[category];
   const [query, setQuery] = useState('');
   const [failedFlash, setFailedFlash] = useState(false);
   const [shakeCount, setShakeCount] = useState(0);
+  const [checkingLive, setCheckingLive] = useState(false);
+  const [liveFoundName, setLiveFoundName] = useState<string | null>(null);
 
   const inputRef = useRef<HTMLInputElement | null>(null);
+  const activeLookupRef = useRef(0);
 
   useEffect(() => {
+    activeLookupRef.current += 1;
     setQuery('');
     setFailedFlash(false);
+    setCheckingLive(false);
+    setLiveFoundName(null);
+    onCheckingChange(false);
     const id = window.setTimeout(() => {
       inputRef.current?.focus();
     }, 30);
     return () => window.clearTimeout(id);
-  }, [category, shotNumber]);
+  }, [category, metricId, onCheckingChange, shotNumber]);
 
   const guessedIds = useMemo(
     () =>
@@ -60,11 +76,11 @@ export function EntitySearch({
   }, [anchorIds, guessedIds]);
 
   const resolution = useMemo(
-    () => resolveAutocorrectEntity(catConfig.dataset, query, allExcludedIds),
-    [allExcludedIds, catConfig.dataset, query],
+    () => resolveAutocorrectEntity(dataset, query, allExcludedIds),
+    [allExcludedIds, dataset, query],
   );
 
-  // On timeout, auto-try submitting whatever exact or autocorrectable answer is in the box
+  // On timeout, auto-try submitting whatever exact or single autocorrectable answer is in the box
   useEffect(() => {
     onAutoLockCandidateChange(
       resolution.status === 'exact' || resolution.status === 'corrected'
@@ -85,10 +101,12 @@ export function EntitySearch({
     retroAudio.playSelect();
     setQuery(entity.name);
     setFailedFlash(false);
+    setLiveFoundName(null);
     inputRef.current?.focus();
   };
 
-  const handleAction = () => {
+  const handleAction = async () => {
+    if (checkingLive) return;
     if (resolution.status === 'exact') {
       onConfirmGuess(resolution.entity);
       return;
@@ -98,6 +116,43 @@ export function EntitySearch({
       applyCorrection(resolution.entity);
       return;
     }
+    if (resolution.status === 'excluded') {
+      triggerFailureFeedback();
+      return;
+    }
+
+    // Live zero-key encyclopedia fallback (Wikidata / OpenFoodFacts)
+    const trimmed = query.trim();
+    if (trimmed.length < 2) {
+      triggerFailureFeedback();
+      return;
+    }
+
+    const lookupId = ++activeLookupRef.current;
+    setCheckingLive(true);
+    setFailedFlash(false);
+    setLiveFoundName(null);
+    onCheckingChange(true);
+
+    const liveRes = await resolveLiveEntity(trimmed, category, metricId);
+
+    if (activeLookupRef.current !== lookupId) return;
+    setCheckingLive(false);
+    onCheckingChange(false);
+
+    if (liveRes.found && liveRes.entity) {
+      if (allExcludedIds.has(liveRes.entity.id)) {
+        triggerFailureFeedback();
+        return;
+      }
+      onLiveEntityFound(liveRes.entity);
+      retroAudio.playSelect();
+      setQuery(liveRes.entity.name);
+      setLiveFoundName(liveRes.entity.name);
+      inputRef.current?.focus();
+      return;
+    }
+
     triggerFailureFeedback();
   };
 
@@ -109,18 +164,26 @@ export function EntitySearch({
     }
     if (e.key === 'Enter') {
       e.preventDefault();
-      handleAction();
+      void handleAction();
     }
   };
 
   const isFailedState =
     failedFlash && (resolution.status === 'none' || resolution.status === 'excluded');
 
-  const buttonLabel =
-    resolution.status === 'corrected' ? 'FIX & REVIEW' : 'CONFIRM';
+  const buttonLabel = checkingLive
+    ? 'CHECKING...'
+    : resolution.status === 'corrected'
+      ? 'FIX & REVIEW'
+      : 'CONFIRM';
 
   const isExcludedAnchor =
     resolution.status === 'excluded' && anchorIds.has(resolution.entity.id);
+
+  const hasAlternatives =
+    resolution.status === 'corrected' &&
+    resolution.alternatives &&
+    resolution.alternatives.length >= 2;
 
   return (
     <div className="space-y-2.5">
@@ -128,8 +191,10 @@ export function EntitySearch({
       <div className="flex items-center justify-between h-5 text-xs text-[var(--text-secondary)]">
         <span className="tracking-wider">SHOT {shotNumber} / 3</span>
         {resolution.status === 'exact' && (
-          <span className="text-[var(--state-correct)] truncate max-w-[240px]">
-            READY: {resolution.entity.name}
+          <span className="text-[var(--state-correct)] truncate max-w-[260px]">
+            {liveFoundName === resolution.entity.name
+              ? `FOUND: ${resolution.entity.name}`
+              : `READY: ${resolution.entity.name}`}
           </span>
         )}
       </div>
@@ -140,9 +205,11 @@ export function EntitySearch({
           ref={inputRef}
           type="text"
           value={query}
+          disabled={checkingLive}
           onChange={(e) => {
             setQuery(e.target.value);
             setFailedFlash(false);
+            setLiveFoundName(null);
           }}
           onKeyDown={handleKeyDown}
           placeholder={catConfig.placeholder}
@@ -163,12 +230,32 @@ export function EntitySearch({
         />
       </div>
 
-      {/* Reserved fixed-height inline autocorrect / failure feedback row (zero shift) */}
+      {/* Reserved fixed-height inline autocorrect / disambiguation / failure feedback row */}
       <div
-        className="h-7 flex items-center justify-between gap-2 text-xs"
+        className="min-h-[32px] flex items-center justify-between gap-2 text-xs"
         aria-live="polite"
       >
-        {resolution.status === 'corrected' ? (
+        {checkingLive ? (
+          <span className="text-[var(--cat-accent)] tracking-wider">
+            CHECKING ENCYCLOPEDIA...
+          </span>
+        ) : hasAlternatives ? (
+          <div className="flex items-center gap-1.5 flex-wrap w-full">
+            <span className="text-[11px] text-[var(--state-warn)] shrink-0">
+              DID YOU MEAN:
+            </span>
+            {resolution.alternatives!.map((alt) => (
+              <button
+                key={alt.id}
+                type="button"
+                onClick={() => applyCorrection(alt)}
+                className="pixel-btn pixel-btn-dark px-2 py-0.5 text-[11px] text-[var(--state-warn)] truncate max-w-[140px]"
+              >
+                {alt.name}
+              </button>
+            ))}
+          </div>
+        ) : resolution.status === 'corrected' ? (
           <>
             <span className="text-[var(--state-warn)] truncate">
               AUTOCORRECT -&gt; <strong>{resolution.entity.name}</strong>
@@ -200,8 +287,8 @@ export function EntitySearch({
 
       <button
         type="button"
-        disabled={resolution.status === 'empty'}
-        onClick={handleAction}
+        disabled={resolution.status === 'empty' || checkingLive}
+        onClick={() => void handleAction()}
         className={`pixel-btn w-full py-3 text-xs sm:text-sm tracking-widest font-bold ${
           resolution.status === 'corrected'
             ? 'pixel-btn-gold'

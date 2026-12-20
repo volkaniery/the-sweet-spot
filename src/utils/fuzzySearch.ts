@@ -1,15 +1,130 @@
 import type { AnyEntity } from '../types/game';
 
-const STOP_WORDS = new Set(['the', 'a', 'an', 'of', 'and', 'in', 'de', 'to']);
+const STOP_WORDS = new Set(['the', 'a', 'an', 'of', 'and', 'in', 'de', 'to', 'for', 'on', 'at', 'by']);
+
+const WRAPPER_WORDS = new Set([
+  'invention',
+  'invented',
+  'inventor',
+  'discovery',
+  'discovered',
+  'founded',
+  'founding',
+  'founder',
+  'launch',
+  'launched',
+  'release',
+  'released',
+  'creation',
+  'created',
+  'start',
+  'started',
+  'began',
+  'fall',
+  'sinking',
+  'event',
+  'milestone',
+  'history',
+  'historical',
+  'country',
+  'republic',
+  'kingdom',
+  'nation',
+  'animal',
+  'bird',
+  'fish',
+  'mammal',
+  'reptile',
+  'insect',
+  'pet',
+  'wild',
+  'food',
+  'dish',
+  'meal',
+  'fruit',
+  'vegetable',
+  'raw',
+  'cooked',
+  'fresh',
+  'baked',
+  'fried',
+  'roasted',
+  'boiled',
+  'grilled',
+  'movie',
+  'film',
+  'cinema',
+  'video',
+  'game',
+  'landmark',
+  'monument',
+  'element',
+  'chemical',
+  'atom',
+  'metal',
+  'gas',
+]);
+
+const ROMAN_TO_ARABIC: Record<string, string> = {
+  ii: '2',
+  iii: '3',
+  iv: '4',
+  v: '5',
+  vi: '6',
+  vii: '7',
+  viii: '8',
+  ix: '9',
+  x: '10',
+  xi: '11',
+  xii: '12',
+  xiii: '13',
+  xiv: '14',
+  xv: '15',
+  xvi: '16',
+  xvii: '17',
+  xviii: '18',
+  xix: '19',
+  xx: '20',
+};
+
+const QWERTY_POS: Record<string, [number, number]> = {
+  '1': [0, -1], '2': [1, -1], '3': [2, -1], '4': [3, -1], '5': [4, -1],
+  '6': [5, -1], '7': [6, -1], '8': [7, -1], '9': [8, -1], '0': [9, -1],
+  q: [0, 0], w: [1, 0], e: [2, 0], r: [3, 0], t: [4, 0],
+  y: [5, 0], u: [6, 0], i: [7, 0], o: [8, 0], p: [9, 0],
+  a: [0.25, 1], s: [1.25, 1], d: [2.25, 1], f: [3.25, 1], g: [4.25, 1],
+  h: [5.25, 1], j: [6.25, 1], k: [7.25, 1], l: [8.25, 1],
+  z: [0.75, 2], x: [1.75, 2], c: [2.75, 2], v: [3.75, 2], b: [4.75, 2],
+  n: [5.75, 2], m: [6.75, 2],
+};
+
+function qwertySubCost(chA: string, chB: string): number {
+  if (chA === chB) return 0;
+  const pA = QWERTY_POS[chA];
+  const pB = QWERTY_POS[chB];
+  if (pA && pB) {
+    const dx = pA[0] - pB[0];
+    const dy = pA[1] - pB[1];
+    if (dx * dx + dy * dy <= 1.65) return 0.5;
+  }
+  return 1.0;
+}
 
 function normalizeSearchToken(s: string): string {
-  return s
+  const cleaned = s
     .toLowerCase()
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '')
+    .replace(/['’]/g, '')
     .replace(/[^a-z0-9\s]/g, ' ')
     .replace(/\s+/g, ' ')
     .trim();
+  if (!cleaned) return '';
+  // Normalize standalone Roman numerals (ii..xx -> 2..20)
+  return cleaned
+    .split(' ')
+    .map((w) => ROMAN_TO_ARABIC[w] ?? w)
+    .join(' ');
 }
 
 function stripLeadingArticle(s: string): string {
@@ -37,16 +152,28 @@ function toMeaningfulWords(s: string): string[] {
   return words.length > 0 ? words : normalizeSearchToken(s).split(' ').filter(Boolean);
 }
 
+function stripWrapperWords(raw: string): string | null {
+  const words = normalizeSearchToken(raw).split(' ').filter(Boolean);
+  if (words.length < 2) return null;
+  const filtered = words.filter((w) => !WRAPPER_WORDS.has(w) && !STOP_WORDS.has(w));
+  if (filtered.length === 0 || filtered.length === words.length) return null;
+  return filtered.join(' ');
+}
+
 /**
- * Lightweight phonetic folding so everyday misspellings like "crypton",
- * "monk parraket", "quaker parot", "elefant", "brocoli", "coloseum" match cleanly.
+ * Phonetic + silent-letter folding for everyday misspellings:
+ * "crypton" -> "kripton", "monk parraket" -> "monkparaket",
+ * "elefant" -> "elefant", "phillipines" -> "filipines", "coloseum" -> "koloseum".
  */
 function toPhoneticKey(s: string): string {
   const base = compactSearchToken(s);
   return base
+    .replace(/^kn/, 'n')
+    .replace(/^wr/, 'r')
     .replace(/ph/g, 'f')
     .replace(/ck/g, 'k')
     .replace(/qu/g, 'kw')
+    .replace(/gh/g, 'g')
     .replace(/c(?=[eiy])/g, 's')
     .replace(/c/g, 'k')
     .replace(/z/g, 's')
@@ -55,14 +182,48 @@ function toPhoneticKey(s: string): string {
 }
 
 /**
- * Optimal String Alignment (Damerau-Levenshtein) distance:
- * treats adjacent transpositions ("gremany" -> "germany", "incpetion" -> "inception") as 1 edit.
+ * Vowel-flex skeleton (keeps first character + all consonants, collapses doubles):
+ * catches "avacado" == "avocado", "chocalate" == "chocolate", "columbia" == "colombia",
+ * "parraket" == "parakeet", "brocoli" == "broccoli", "spagetti" == "spaghetti".
  */
-function damerauLevenshtein(a: string, b: string): number {
+function toConsonantSkeleton(s: string): string {
+  const p = toPhoneticKey(s);
+  if (p.length < 4) return p;
+  return p[0] + p.slice(1).replace(/[aeiou]/g, '');
+}
+
+/**
+ * Build initialism acronyms for multi-word labels (e.g. "World War 2" -> "ww2",
+ * "Lord of the Rings" -> "lotr", "Grand Theft Auto 5" -> "gta5").
+ */
+function buildAcronyms(label: string): string[] {
+  const rawWords = normalizeSearchToken(label).split(' ').filter(Boolean);
+  if (rawWords.length < 2) return [];
+  const full = rawWords.map((w) => (/^\d+$/.test(w) ? w : w[0])).join('');
+  const meaningful = rawWords
+    .filter((w) => !STOP_WORDS.has(w))
+    .map((w) => (/^\d+$/.test(w) ? w : w[0]))
+    .join('');
+  const out = new Set<string>();
+  if (full.length >= 2) out.add(full);
+  if (meaningful.length >= 2) out.add(meaningful);
+  return [...out];
+}
+
+/**
+ * QWERTY-weighted Optimal String Alignment (Damerau-Levenshtein) distance:
+ * - adjacent QWERTY key substitution costs 0.5 ("facenook" -> "facebook" = 0.5)
+ * - adjacent transposition costs 0.8 ("gremnay" -> "germany" = 1.6)
+ * - other substitution / insertion / deletion costs 1.0
+ */
+function qwertyDamerauDistance(a: string, b: string): number {
   const m = a.length;
   const n = b.length;
   if (m === 0) return n;
   if (n === 0) return m;
+
+  // Quick lower-bound length-diff bailout for speed on large datasets
+  if (Math.abs(m - n) > 4) return Math.abs(m - n);
 
   const d: number[][] = Array.from({ length: m + 1 }, () =>
     new Array<number>(n + 1).fill(0),
@@ -72,11 +233,11 @@ function damerauLevenshtein(a: string, b: string): number {
 
   for (let i = 1; i <= m; i++) {
     for (let j = 1; j <= n; j++) {
-      const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+      const subCost = qwertySubCost(a[i - 1], b[j - 1]);
       let best = Math.min(
         d[i - 1][j] + 1,
         d[i][j - 1] + 1,
-        d[i - 1][j - 1] + cost,
+        d[i - 1][j - 1] + subCost,
       );
       if (
         i > 1 &&
@@ -84,7 +245,7 @@ function damerauLevenshtein(a: string, b: string): number {
         a[i - 1] === b[j - 2] &&
         a[i - 2] === b[j - 1]
       ) {
-        best = Math.min(best, d[i - 2][j - 2] + 1);
+        best = Math.min(best, d[i - 2][j - 2] + 0.8);
       }
       d[i][j] = best;
     }
@@ -92,65 +253,386 @@ function damerauLevenshtein(a: string, b: string): number {
   return d[m][n];
 }
 
-function scoreStringMatch(
-  normQuery: string,
-  compactQuery: string,
-  candidate: string,
-  isAlias: boolean,
-): number {
-  const normCand = normalizeSearchToken(candidate);
-  const compactCand = compactSearchToken(candidate);
-  if (!normCand || !compactQuery) return 0;
+interface PreparedLabel {
+  label: string;
+  norm: string;
+  compact: string;
+  singularCompact: string;
+  phonetic: string;
+  skeleton: string;
+  words: string[];
+  acronyms: string[];
+  isAlias: boolean;
+}
 
-  const aliasPenalty = isAlias ? 25 : 0;
+interface PreparedEntity {
+  entity: AnyEntity;
+  familiarity: number;
+  labels: PreparedLabel[];
+}
 
-  if (normCand === normQuery || compactCand === compactQuery) {
-    return 1000 - aliasPenalty;
-  }
-  if (normCand.startsWith(normQuery) || compactCand.startsWith(compactQuery)) {
-    return 860 - Math.min(80, normCand.length - normQuery.length) - aliasPenalty;
-  }
+const preparedCache = new WeakMap<AnyEntity[], PreparedEntity[]>();
 
-  const words = normCand.split(' ');
-  for (let i = 0; i < words.length; i++) {
-    if (words[i].startsWith(normQuery)) {
-      return 760 - i * 15 - aliasPenalty;
-    }
-  }
+function getPreparedDataset(dataset: AnyEntity[]): PreparedEntity[] {
+  const cached = preparedCache.get(dataset);
+  if (cached) return cached;
 
-  const subIdx = compactCand.indexOf(compactQuery);
-  if (subIdx !== -1) {
-    return 640 - Math.min(100, subIdx * 8) - aliasPenalty;
-  }
+  const prepared: PreparedEntity[] = dataset.map((entity) => {
+    const rawLabels: Array<{ text: string; isAlias: boolean }> = [
+      { text: entity.name, isAlias: false },
+      ...(entity.aliases ?? []).map((a) => ({ text: a, isAlias: true })),
+    ];
+    const labels: PreparedLabel[] = rawLabels.map(({ text, isAlias }) => {
+      const norm = stripLeadingArticle(normalizeSearchToken(text));
+      const compact = norm.replace(/\s+/g, '');
+      const words = toMeaningfulWords(text);
+      return {
+        label: text,
+        norm,
+        compact,
+        singularCompact: words.join(''),
+        phonetic: toPhoneticKey(text),
+        skeleton: toConsonantSkeleton(text),
+        words,
+        acronyms: buildAcronyms(text),
+        isAlias,
+      };
+    });
+    return {
+      entity,
+      familiarity: entity.familiarity ?? 100,
+      labels,
+    };
+  });
 
-  if (compactQuery.length >= 2) {
-    let qIdx = 0;
-    let firstMatch = -1;
-    let lastMatch = -1;
-    let consecutiveBonus = 0;
+  preparedCache.set(dataset, prepared);
+  return prepared;
+}
 
-    for (let cIdx = 0; cIdx < compactCand.length && qIdx < compactQuery.length; cIdx++) {
-      if (compactCand[cIdx] === compactQuery[qIdx]) {
-        if (firstMatch === -1) firstMatch = cIdx;
-        if (lastMatch === cIdx - 1) consecutiveBonus += 18;
-        lastMatch = cIdx;
-        qIdx++;
+function familiarityBonus(familiarity: number): number {
+  return Math.min(0.24, (Math.max(0, familiarity) / 220) * 0.24);
+}
+
+function maxAllowedDistance(maxLen: number): number {
+  if (maxLen <= 4) return 0.95;
+  if (maxLen <= 6) return 1.55;
+  if (maxLen <= 10) return 2.25;
+  return Math.min(3.5, maxLen * 0.31);
+}
+
+interface ScoredCandidate {
+  entity: AnyEntity;
+  matchedLabel: string;
+  score: number; // lower is better
+  familiarity: number;
+  isBroadMatch: boolean;
+}
+
+function scoreCandidatesPass(
+  prepared: PreparedEntity[],
+  rawQuery: string,
+  extraPenalty: number,
+): ScoredCandidate[] {
+  const compactQuery = compactSearchToken(rawQuery);
+  if (compactQuery.length < 2) return [];
+
+  const queryPhonetic = toPhoneticKey(rawQuery);
+  const querySkeleton = toConsonantSkeleton(rawQuery);
+  const queryWords = toMeaningfulWords(rawQuery);
+
+  const results: ScoredCandidate[] = [];
+
+  for (const item of prepared) {
+    let bestScore = Infinity;
+    let bestLabel = item.entity.name;
+    let bestIsBroad = false;
+
+    for (const lbl of item.labels) {
+      // Exact acronym match (e.g. "ww2", "lotr", "botw", "gta5")
+      if (lbl.acronyms.includes(compactQuery)) {
+        const s = 0.12 + (lbl.isAlias ? 0.05 : 0);
+        if (s < bestScore) {
+          bestScore = s;
+          bestLabel = lbl.label;
+          bestIsBroad = false;
+        }
+        continue;
+      }
+
+      if (compactQuery.length < 3 || lbl.compact.length < 3) continue;
+
+      // A. Exact phonetic match ("crypton" -> "Krypton", "elefant" -> "Elephant")
+      if (queryPhonetic.length >= 3 && queryPhonetic === lbl.phonetic) {
+        const s = 0.06 + (lbl.isAlias ? 0.04 : 0);
+        if (s < bestScore) {
+          bestScore = s;
+          bestLabel = lbl.label;
+          bestIsBroad = false;
+        }
+        continue;
+      }
+
+      // B. Exact consonant skeleton match for >= 5 chars ("avacado" -> "Avocado", "brocoli" -> "Broccoli")
+      if (
+        compactQuery.length >= 5 &&
+        querySkeleton.length >= 4 &&
+        querySkeleton === lbl.skeleton &&
+        Math.abs(compactQuery.length - lbl.compact.length) <= 2
+      ) {
+        const s = 0.22 + (lbl.isAlias ? 0.04 : 0);
+        if (s < bestScore) {
+          bestScore = s;
+          bestLabel = lbl.label;
+          bestIsBroad = false;
+        }
+      }
+
+      // C. QWERTY-weighted Damerau-Levenshtein on compact string
+      const maxLen = Math.max(compactQuery.length, lbl.compact.length);
+      const allowed = maxAllowedDistance(maxLen);
+      const qDist = qwertyDamerauDistance(compactQuery, lbl.compact);
+      if (qDist <= allowed) {
+        const s = qDist + (lbl.isAlias ? 0.06 : 0);
+        if (s < bestScore) {
+          bestScore = s;
+          bestLabel = lbl.label;
+          bestIsBroad = false;
+        }
+      }
+
+      // D. Phonetic QWERTY-weighted Damerau-Levenshtein
+      const pMaxLen = Math.max(queryPhonetic.length, lbl.phonetic.length);
+      const pAllowed = maxAllowedDistance(pMaxLen);
+      const pDist = qwertyDamerauDistance(queryPhonetic, lbl.phonetic);
+      if (pDist <= pAllowed) {
+        const s =
+          pDist * 0.92 +
+          Math.abs(compactQuery.length - lbl.compact.length) * 0.08 +
+          (lbl.isAlias ? 0.06 : 0);
+        if (s < bestScore) {
+          bestScore = s;
+          bestLabel = lbl.label;
+          bestIsBroad = false;
+        }
+      }
+
+      // E. Strong prefix match ("argentin" -> "Argentina", "eifel" -> "Eiffel Tower")
+      if (
+        compactQuery.length >= 4 &&
+        (lbl.compact.startsWith(compactQuery) ||
+          lbl.phonetic.startsWith(queryPhonetic))
+      ) {
+        const extraRatio =
+          (lbl.compact.length - compactQuery.length) / Math.max(1, lbl.compact.length);
+        if (extraRatio <= 0.62) {
+          const s = 0.38 + extraRatio * 0.8 + (lbl.isAlias ? 0.05 : 0);
+          if (s < bestScore) {
+            bestScore = s;
+            bestLabel = lbl.label;
+            bestIsBroad = extraRatio > 0.35;
+          }
+        }
+      }
+
+      // F. Multi-word token fuzzy match (every typed word matches a word in the label)
+      if (queryWords.length >= 1 && lbl.words.length >= queryWords.length) {
+        let allWordsMatched = true;
+        let totalWordErr = 0;
+
+        for (const qw of queryWords) {
+          if (qw.length < 3 && queryWords.length === 1) {
+            allWordsMatched = false;
+            break;
+          }
+          const qwp = toPhoneticKey(qw);
+          const qws = toConsonantSkeleton(qw);
+          let bestWordErr = Infinity;
+
+          for (const lw of lbl.words) {
+            const lwp = toPhoneticKey(lw);
+            const lws = toConsonantSkeleton(lw);
+            if (qw === lw || qwp === lwp) {
+              bestWordErr = 0;
+              break;
+            }
+            if (qw.length >= 5 && qws.length >= 4 && qws === lws && Math.abs(qw.length - lw.length) <= 2) {
+              bestWordErr = Math.min(bestWordErr, 0.25);
+              continue;
+            }
+            const wd = Math.min(
+              qwertyDamerauDistance(qw, lw),
+              qwertyDamerauDistance(qwp, lwp),
+            );
+            const wMax = Math.max(qw.length, lw.length);
+            const wLimit = wMax <= 4 ? 0.85 : wMax <= 7 ? 1.55 : 2.1;
+            if (wd <= wLimit && wd < bestWordErr) {
+              bestWordErr = wd;
+            }
+          }
+
+          if (bestWordErr === Infinity) {
+            allWordsMatched = false;
+            break;
+          }
+          totalWordErr += bestWordErr;
+        }
+
+        if (allWordsMatched) {
+          const coverageGap = (lbl.words.length - queryWords.length) * 0.26;
+          const s = 0.28 + totalWordErr / queryWords.length + coverageGap + (lbl.isAlias ? 0.05 : 0);
+          if (s < bestScore) {
+            bestScore = s;
+            bestLabel = lbl.label;
+            bestIsBroad = lbl.words.length > queryWords.length;
+          }
+        }
       }
     }
 
-    if (qIdx === compactQuery.length) {
-      const span = lastMatch - firstMatch + 1;
-      const gapCount = span - compactQuery.length;
-      if (gapCount <= Math.max(2, Math.floor(compactQuery.length * 0.8))) {
-        return Math.max(
-          120,
-          420 + consecutiveBonus - gapCount * 28 - firstMatch * 10 - aliasPenalty,
-        );
+    if (bestScore < Infinity) {
+      results.push({
+        entity: item.entity,
+        matchedLabel: bestLabel,
+        score: bestScore + extraPenalty - familiarityBonus(item.familiarity),
+        familiarity: item.familiarity,
+        isBroadMatch: bestIsBroad,
+      });
+    }
+  }
+
+  results.sort((a, b) => {
+    if (Math.abs(a.score - b.score) > 0.02) return a.score - b.score;
+    if (b.familiarity !== a.familiarity) return b.familiarity - a.familiarity;
+    return a.entity.name.localeCompare(b.entity.name);
+  });
+
+  return results;
+}
+
+export type AutocorrectResolution =
+  | { status: 'empty' }
+  | { status: 'exact'; entity: AnyEntity }
+  | {
+      status: 'corrected';
+      entity: AnyEntity;
+      matchedLabel: string;
+      alternatives?: AnyEntity[];
+    }
+  | { status: 'excluded'; entity: AnyEntity }
+  | { status: 'none' };
+
+/**
+ * Super-helpful forgiving autocorrect matcher:
+ * - 'exact': exact name, alias, plural, Roman/Arabic numeral, or article-stripped match
+ * - 'corrected': QWERTY typo, phonetic, vowel-flex, acronym, wrapper-stripped, or
+ *   multi-word match — shown inline with optional disambiguation chips (never auto-submits mid-shot)
+ * - 'excluded': matches an already-guessed or prompt anchor entity
+ * - 'none': no confident match in dataset (triggers live encyclopedia fallback on Confirm)
+ */
+export function resolveAutocorrectEntity(
+  dataset: AnyEntity[],
+  rawQuery: string,
+  excludedIds: Set<string>,
+): AutocorrectResolution {
+  const normQuery = stripLeadingArticle(normalizeSearchToken(rawQuery));
+  const compactQuery = compactSearchToken(rawQuery);
+  if (!compactQuery) return { status: 'empty' };
+
+  const prepared = getPreparedDataset(dataset);
+  const queryWords = toMeaningfulWords(rawQuery);
+  const singularCompactQuery = queryWords.join('');
+
+  // 1. Exact match pass (preferring highest familiarity if multiple aliases collide)
+  let exactMatch: PreparedEntity | null = null;
+  for (const item of prepared) {
+    for (const lbl of item.labels) {
+      if (
+        lbl.norm === normQuery ||
+        lbl.compact === compactQuery ||
+        (singularCompactQuery.length >= 3 && lbl.singularCompact === singularCompactQuery)
+      ) {
+        if (!exactMatch || item.familiarity > exactMatch.familiarity) {
+          exactMatch = item;
+        }
+        break;
       }
     }
   }
 
-  return 0;
+  if (exactMatch) {
+    if (excludedIds.has(exactMatch.entity.id)) {
+      return { status: 'excluded', entity: exactMatch.entity };
+    }
+    return { status: 'exact', entity: exactMatch.entity };
+  }
+
+  // 2. Fuzzy / phonetic / QWERTY / acronym / token pass
+  let candidates = scoreCandidatesPass(prepared, rawQuery, 0);
+
+  // 3. Secondary wrapper-word stripping pass ("facebook invention" -> "facebook", "raw avocado" -> "avocado")
+  const stripped = stripWrapperWords(rawQuery);
+  if (stripped && (candidates.length === 0 || candidates[0].score > 0.6)) {
+    // Check if stripped query is an exact match
+    const strippedNorm = stripLeadingArticle(normalizeSearchToken(stripped));
+    const strippedCompact = compactSearchToken(stripped);
+    let strippedExact: PreparedEntity | null = null;
+    for (const item of prepared) {
+      for (const lbl of item.labels) {
+        if (lbl.norm === strippedNorm || lbl.compact === strippedCompact) {
+          if (!strippedExact || item.familiarity > strippedExact.familiarity) {
+            strippedExact = item;
+          }
+          break;
+        }
+      }
+    }
+    if (strippedExact) {
+      if (excludedIds.has(strippedExact.entity.id)) {
+        return { status: 'excluded', entity: strippedExact.entity };
+      }
+      return {
+        status: 'corrected',
+        entity: strippedExact.entity,
+        matchedLabel: strippedExact.entity.name,
+      };
+    }
+
+    const strippedCandidates = scoreCandidatesPass(prepared, stripped, 0.15);
+    if (
+      strippedCandidates.length > 0 &&
+      (candidates.length === 0 || strippedCandidates[0].score < candidates[0].score)
+    ) {
+      candidates = strippedCandidates;
+    }
+  }
+
+  if (candidates.length === 0) return { status: 'none' };
+
+  // Filter out excluded entities unless the only match is excluded
+  const available = candidates.filter((c) => !excludedIds.has(c.entity.id));
+  if (available.length === 0) {
+    return { status: 'excluded', entity: candidates[0].entity };
+  }
+
+  const top = available[0];
+
+  // Collect up to 3 close mainstream disambiguation alternatives when the query is broad or ambiguous
+  const closeAlts = available
+    .filter((c) => c.score - top.score <= 0.48)
+    .slice(0, 3)
+    .map((c) => c.entity);
+
+  const alternatives =
+    closeAlts.length >= 2 && (top.isBroadMatch || available[1].score - top.score <= 0.25)
+      ? closeAlts
+      : undefined;
+
+  return {
+    status: 'corrected',
+    entity: top.entity,
+    matchedLabel: top.matchedLabel,
+    alternatives,
+  };
 }
 
 export interface SearchMatchResult {
@@ -165,28 +647,39 @@ export function searchEntities(
   excludedIds: Set<string>,
   limit = 6,
 ): SearchMatchResult[] {
-  const normQuery = normalizeSearchToken(rawQuery);
+  const normQuery = stripLeadingArticle(normalizeSearchToken(rawQuery));
   const compactQuery = compactSearchToken(rawQuery);
   if (!compactQuery) return [];
 
+  const prepared = getPreparedDataset(dataset);
   const scored: SearchMatchResult[] = [];
 
-  for (const entity of dataset) {
-    let bestScore = scoreStringMatch(normQuery, compactQuery, entity.name, false);
-
-    if (entity.aliases) {
-      for (const alias of entity.aliases) {
-        if (alias.length === 1 && compactQuery.length > 1) continue;
-        const aliasScore = scoreStringMatch(normQuery, compactQuery, alias, true);
-        if (aliasScore > bestScore) bestScore = aliasScore;
+  for (const item of prepared) {
+    let bestScore = 0;
+    for (const lbl of item.labels) {
+      if (lbl.compact.length === 1 && compactQuery.length > 1) continue;
+      const aliasPenalty = lbl.isAlias ? 25 : 0;
+      let s = 0;
+      if (lbl.norm === normQuery || lbl.compact === compactQuery) {
+        s = 1000 - aliasPenalty;
+      } else if (lbl.norm.startsWith(normQuery) || lbl.compact.startsWith(compactQuery)) {
+        s = 860 - Math.min(80, lbl.norm.length - normQuery.length) - aliasPenalty;
+      } else if (lbl.compact.includes(compactQuery)) {
+        s = 640 - aliasPenalty;
+      } else if (compactQuery.length >= 3) {
+        const dist = qwertyDamerauDistance(compactQuery, lbl.compact);
+        if (dist <= maxAllowedDistance(Math.max(compactQuery.length, lbl.compact.length))) {
+          s = Math.max(150, 540 - dist * 120 - aliasPenalty);
+        }
       }
+      if (s > bestScore) bestScore = s;
     }
 
     if (bestScore > 0) {
       scored.push({
-        entity,
+        entity: item.entity,
         score: bestScore,
-        alreadyGuessed: excludedIds.has(entity.id),
+        alreadyGuessed: excludedIds.has(item.entity.id),
       });
     }
   }
@@ -207,194 +700,6 @@ export function findExactAvailableEntity(
   rawQuery: string,
   excludedIds: Set<string>,
 ): AnyEntity | null {
-  const normQuery = stripLeadingArticle(normalizeSearchToken(rawQuery));
-  const compactQuery = compactSearchToken(rawQuery);
-  if (!compactQuery) return null;
-
-  for (const entity of dataset) {
-    if (excludedIds.has(entity.id)) continue;
-    const labels = [entity.name, ...(entity.aliases ?? [])];
-    for (const label of labels) {
-      if (
-        stripLeadingArticle(normalizeSearchToken(label)) === normQuery ||
-        compactSearchToken(label) === compactQuery
-      ) {
-        return entity;
-      }
-    }
-  }
-  return null;
-}
-
-export type AutocorrectResolution =
-  | { status: 'empty' }
-  | { status: 'exact'; entity: AnyEntity }
-  | { status: 'corrected'; entity: AnyEntity; matchedLabel: string }
-  | { status: 'excluded'; entity: AnyEntity }
-  | { status: 'none' };
-
-/**
- * Forgiving autocorrect matcher (no dropdown):
- * - 'exact': exact name, alias, plural, or article-stripped match (ready to submit)
- * - 'corrected': phonetic, transposition, typo, prefix, or multi-word token match
- *   (shown inline; waits for user confirmation mid-shot)
- * - 'excluded': matches an already-guessed or prompt anchor entity
- * - 'none': no confident match in dataset
- */
-export function resolveAutocorrectEntity(
-  dataset: AnyEntity[],
-  rawQuery: string,
-  excludedIds: Set<string>,
-): AutocorrectResolution {
-  const normQuery = stripLeadingArticle(normalizeSearchToken(rawQuery));
-  const compactQuery = compactSearchToken(rawQuery);
-  if (!compactQuery) return { status: 'empty' };
-
-  const queryWords = toMeaningfulWords(rawQuery);
-  const singularCompactQuery = queryWords.join('');
-
-  // 1. Exact match (name, alias, article-stripped, or simple plural)
-  for (const entity of dataset) {
-    const labels = [entity.name, ...(entity.aliases ?? [])];
-    for (const label of labels) {
-      const normLabel = stripLeadingArticle(normalizeSearchToken(label));
-      const compactLabel = compactSearchToken(label);
-      const singularCompactLabel = toMeaningfulWords(label).join('');
-
-      if (
-        normLabel === normQuery ||
-        compactLabel === compactQuery ||
-        (singularCompactQuery.length >= 3 && singularCompactLabel === singularCompactQuery)
-      ) {
-        if (excludedIds.has(entity.id)) {
-          return { status: 'excluded', entity };
-        }
-        return { status: 'exact', entity };
-      }
-    }
-  }
-
-  // Require at least 3 chars for typo/phonetic autocorrect
-  if (compactQuery.length < 3) return { status: 'none' };
-
-  const queryPhonetic = toPhoneticKey(rawQuery);
-
-  let bestEntity: AnyEntity | null = null;
-  let bestLabel = '';
-  let bestScore = Infinity; // lower is better
-
-  for (const entity of dataset) {
-    const labels = [entity.name, ...(entity.aliases ?? [])];
-    for (const label of labels) {
-      const compactLabel = compactSearchToken(label);
-      if (compactLabel.length < 3) continue;
-
-      const labelPhonetic = toPhoneticKey(label);
-      const labelWords = toMeaningfulWords(label);
-
-      // A. Exact phonetic match (e.g. "crypton" -> "Krypton", "monk parraket" -> "Monk Parakeet", "elefant" -> "Elephant")
-      if (queryPhonetic.length >= 3 && queryPhonetic === labelPhonetic) {
-        const s = 0.05;
-        if (s < bestScore) {
-          bestScore = s;
-          bestEntity = entity;
-          bestLabel = label;
-        }
-        continue;
-      }
-
-      // B. Phonetic Damerau-Levenshtein (catches double letters + c/k + ph/f + vowel typos simultaneously)
-      const pDist = damerauLevenshtein(queryPhonetic, labelPhonetic);
-      const pMaxLen = Math.max(queryPhonetic.length, labelPhonetic.length);
-      const pAllowed =
-        pMaxLen <= 5 ? 1 : pMaxLen <= 9 ? 2 : Math.min(4, Math.floor(pMaxLen * 0.34));
-      if (pDist <= pAllowed) {
-        const s = pDist * 0.9 + Math.abs(compactQuery.length - compactLabel.length) * 0.08;
-        if (s < bestScore) {
-          bestScore = s;
-          bestEntity = entity;
-          bestLabel = label;
-        }
-      }
-
-      // C. Standard Damerau-Levenshtein on compact string
-      const dist = damerauLevenshtein(compactQuery, compactLabel);
-      const maxLen = Math.max(compactQuery.length, compactLabel.length);
-      const maxAllowed =
-        maxLen <= 5 ? 1 : maxLen <= 9 ? 2 : Math.min(4, Math.floor(maxLen * 0.32));
-      if (dist <= maxAllowed && dist < bestScore) {
-        bestScore = dist;
-        bestEntity = entity;
-        bestLabel = label;
-      }
-
-      // D. Strong prefix match (e.g. "argentin" -> "Argentina", "eifel" -> "Eiffel Tower")
-      if (
-        compactQuery.length >= 4 &&
-        (compactLabel.startsWith(compactQuery) ||
-          labelPhonetic.startsWith(queryPhonetic))
-      ) {
-        const extraRatio =
-          (compactLabel.length - compactQuery.length) / Math.max(1, compactLabel.length);
-        if (extraRatio <= 0.55) {
-          const s = 0.4 + extraRatio;
-          if (s < bestScore) {
-            bestScore = s;
-            bestEntity = entity;
-            bestLabel = label;
-          }
-        }
-      }
-
-      // E. Multi-word token fuzzy match (every typed word closely matches a word in the label, e.g. "quaker parot", "statue liberty")
-      if (queryWords.length >= 1 && labelWords.length >= queryWords.length) {
-        let allWordsMatched = true;
-        let totalWordErr = 0;
-
-        for (const qw of queryWords) {
-          if (qw.length < 3 && queryWords.length === 1) {
-            allWordsMatched = false;
-            break;
-          }
-          const qwp = toPhoneticKey(qw);
-          let bestWordErr = Infinity;
-          for (const lw of labelWords) {
-            const lwp = toPhoneticKey(lw);
-            const wd = Math.min(
-              damerauLevenshtein(qw, lw),
-              damerauLevenshtein(qwp, lwp),
-            );
-            const wLimit =
-              Math.max(qw.length, lw.length) <= 4
-                ? 1
-                : Math.min(2, Math.floor(Math.max(qw.length, lw.length) * 0.34));
-            if (wd <= wLimit && wd < bestWordErr) {
-              bestWordErr = wd;
-            }
-          }
-          if (bestWordErr === Infinity) {
-            allWordsMatched = false;
-            break;
-          }
-          totalWordErr += bestWordErr;
-        }
-
-        if (allWordsMatched) {
-          const coverageGap = (labelWords.length - queryWords.length) * 0.35;
-          const s = 0.3 + totalWordErr / queryWords.length + coverageGap;
-          if (s < bestScore) {
-            bestScore = s;
-            bestEntity = entity;
-            bestLabel = label;
-          }
-        }
-      }
-    }
-  }
-
-  if (!bestEntity) return { status: 'none' };
-  if (excludedIds.has(bestEntity.id)) {
-    return { status: 'excluded', entity: bestEntity };
-  }
-  return { status: 'corrected', entity: bestEntity, matchedLabel: bestLabel };
+  const res = resolveAutocorrectEntity(dataset, rawQuery, excludedIds);
+  return res.status === 'exact' ? res.entity : null;
 }

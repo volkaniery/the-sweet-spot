@@ -2,571 +2,1386 @@
   "2026-12-01": [
     {
       "roundIndex": 0,
-      "promptId": "geography:landArea:classic:japan",
+      "promptId": "geography:highestPeak:direct:tanzania",
       "category": "geography",
-      "metricId": "landArea",
-      "target": 364555,
-      "promptStyle": "classic",
-      "promptText": "Name a country with a land area closest to 364,555 km2",
-      "optimalToken": "99c51fdd01"
+      "metricId": "highestPeak",
+      "target": 5895,
+      "promptStyle": "direct",
+      "promptText": "Name a country whose highest peak is near 5,895 m",
+      "optimalToken": "6546efb1ecd56c2e"
     },
     {
       "roundIndex": 1,
-      "promptId": "landmarks:yearOpened:mystery:tower-bridge",
+      "promptId": "landmarks:yearOpened:question:flatiron-building",
       "category": "landmarks",
       "metricId": "yearOpened",
-      "target": 1894,
-      "promptStyle": "mystery_stat",
-      "promptText": "Which landmark belongs to the exact year 1894?",
-      "styleBadge": "EXACT STAT",
-      "optimalToken": "9d67429d07b9d30e98745a95"
+      "target": 1902,
+      "promptStyle": "question",
+      "promptText": "Which famous landmark opened in 1902?",
+      "optimalToken": "0d08d1fc9e8a5b625e1ecde99394556a1c"
     },
     {
       "roundIndex": 2,
-      "promptId": "history:eventYear:offset:world-war-i-begins:first-television",
+      "promptId": "history:eventYear:direct:russian-revolution",
       "category": "history",
       "metricId": "eventYear",
-      "target": 1926,
-      "promptStyle": "gap_offset",
-      "promptText": "Name a milestone 12 years AFTER World War I Begins (1914)",
-      "styleBadge": "OFFSET +",
-      "excludedEntityIds": [
-        "world-war-i-begins"
-      ],
-      "optimalToken": "608a6449ee52e6db729e685be11ef5d8"
+      "target": 1917,
+      "promptStyle": "direct",
+      "promptText": "Name a historical event or invention near 1917",
+      "optimalToken": "323cde24b5b447fe2a34d330b8a855b23f37"
     },
     {
       "roundIndex": 3,
-      "promptId": "food:carbs:ratio2:banana:croissant",
+      "promptId": "food:protein:ratio0.5:cashews:chickpeas",
       "category": "food",
-      "metricId": "carbs",
-      "target": 46,
-      "promptStyle": "anchor_ratio",
-      "promptText": "Name a food with roughly DOUBLE the carbs of Banana (23 g)",
-      "styleBadge": "DOUBLE ANCHOR",
+      "metricId": "protein",
+      "target": 8.9,
+      "promptStyle": "twice_half",
+      "promptText": "Name a food with half the protein of Cashews",
       "excludedEntityIds": [
-        "banana"
+        "cashews"
       ],
-      "optimalToken": "b5c7a587395a2f04ba"
+      "optimalToken": "e2d12db6770caa34f9cb37"
     },
     {
       "roundIndex": 4,
-      "promptId": "gaming:storyHours:mid:celeste:super-mario-64:wii-sports",
+      "promptId": "gaming:storyHours:direct:subnautica",
       "category": "gaming",
       "metricId": "storyHours",
-      "target": 10,
-      "promptStyle": "midpoint",
-      "promptText": "Name a video game halfway in story length between Celeste (8h) and Super Mario 64 (12h)",
-      "styleBadge": "MIDPOINT",
-      "excludedEntityIds": [
-        "celeste",
-        "super-mario-64"
-      ],
-      "optimalToken": "92d90111085191"
+      "target": 30,
+      "promptStyle": "direct",
+      "promptText": "Name a video game taking about 30 hours to beat",
+      "optimalToken": "bed8bd223a5328b7a1"
     }
   ],
   "2026-12-02": [
     {
       "roundIndex": 0,
-      "promptId": "science:atomicNumber:offset:sulfur:scandium",
+      "promptId": "science:atomicMass:direct:rhodium",
       "category": "science",
-      "metricId": "atomicNumber",
-      "target": 21,
-      "promptStyle": "gap_offset",
-      "promptText": "Name a element with 5 MORE than Sulfur (#16)",
-      "styleBadge": "OFFSET +",
-      "excludedEntityIds": [
-        "sulfur"
-      ],
-      "optimalToken": "55cddc9bde5b4c1c"
+      "metricId": "atomicMass",
+      "target": 102.91,
+      "promptStyle": "direct",
+      "promptText": "Name an element with atomic mass near 103 u",
+      "optimalToken": "41a66cf5c627ea"
     },
     {
       "roundIndex": 1,
-      "promptId": "cinema:releaseYear:mystery:saving-private-ryan",
+      "promptId": "cinema:boxOffice:question:empire-strikes-back",
       "category": "cinema",
-      "metricId": "releaseYear",
-      "target": 1998,
-      "promptStyle": "mystery_stat",
-      "promptText": "Which movie belongs to the exact year 1998?",
-      "styleBadge": "EXACT STAT",
-      "optimalToken": "f338892172a256bcea28812160a85eb6e928e1"
+      "metricId": "boxOffice",
+      "target": 538,
+      "promptStyle": "question",
+      "promptText": "Which movie made around $538M worldwide?",
+      "optimalToken": "99f0d68012640f1e90f7c78a0d7a07078deebd"
     },
     {
       "roundIndex": 2,
-      "promptId": "wildlife:lifespan:ratio2:red-fox:golden-retriever",
+      "promptId": "wildlife:lifespan:ratio2:rabbit:sea-otter",
       "category": "wildlife",
       "metricId": "lifespan",
-      "target": 12,
-      "promptStyle": "anchor_ratio",
-      "promptText": "Name an animal that lives roughly DOUBLE as long as a Red Fox (6 yrs)",
-      "styleBadge": "DOUBLE ANCHOR",
+      "target": 18,
+      "promptStyle": "twice_half",
+      "promptText": "Name an animal that lives twice as long as a Rabbit",
       "excludedEntityIds": [
-        "red-fox"
+        "rabbit"
       ],
-      "optimalToken": "abd6fe3f204377"
+      "optimalToken": "bf9935a4211ebb2ea8"
     },
     {
       "roundIndex": 3,
-      "promptId": "landmarks:annualVisitors:mid:christ-the-redeemer:shanghai-tower:angkor-wat",
+      "promptId": "landmarks:height:ratio2:st-pauls-cathedral:hoover-dam",
       "category": "landmarks",
-      "metricId": "annualVisitors",
-      "target": 2.6,
-      "promptStyle": "midpoint",
-      "promptText": "Name a landmark halfway in annual visitors between Christ the Redeemer (2.2M) and Shanghai Tower (3M)",
-      "styleBadge": "MIDPOINT",
+      "metricId": "height",
+      "target": 221,
+      "promptStyle": "twice_half",
+      "promptText": "Name a landmark twice as tall as St. Paul's Cathedral",
       "excludedEntityIds": [
-        "christ-the-redeemer",
-        "shanghai-tower"
+        "st-pauls-cathedral"
       ],
-      "optimalToken": "7d2bfdccefab33546529"
+      "optimalToken": "14ad2eaf852ce83905b7"
     },
     {
       "roundIndex": 4,
-      "promptId": "gaming:gameReleaseYear:classic:dark-souls-3",
+      "promptId": "gaming:gameReleaseYear:direct:pubg",
       "category": "gaming",
       "metricId": "gameReleaseYear",
-      "target": 2016,
-      "promptStyle": "classic",
-      "promptText": "Name a video game released closest to 2016",
-      "optimalToken": "33786a96e6f6f30c23723dc6"
+      "target": 2017,
+      "promptStyle": "direct",
+      "promptText": "Name a video game released around 2017",
+      "optimalToken": "f59ff1ff6f1761"
     }
   ],
   "2026-12-03": [
     {
       "roundIndex": 0,
-      "promptId": "history:eventYear:offset:united-nations-founded:dna-double-helix",
+      "promptId": "history:eventYear:direct:sputnik-launch",
       "category": "history",
       "metricId": "eventYear",
-      "target": 1953,
-      "promptStyle": "gap_offset",
-      "promptText": "Name a milestone 8 years AFTER United Nations Founded (1945)",
-      "styleBadge": "OFFSET +",
-      "excludedEntityIds": [
-        "united-nations-founded"
-      ],
-      "optimalToken": "ef8cef8673117f4dff9fabcb7a1a6b5f"
+      "target": 1957,
+      "promptStyle": "direct",
+      "promptText": "Name a historical event or invention near 1957",
+      "optimalToken": "166decb197e8766c1164e4a392e1"
     },
     {
       "roundIndex": 1,
-      "promptId": "geography:landArea:mystery:greece",
+      "promptId": "geography:highestPeak:ratio0.5:taiwan:cuba",
       "category": "geography",
-      "metricId": "landArea",
-      "target": 128900,
-      "promptStyle": "mystery_stat",
-      "promptText": "Pinpoint the exact country with land area of 128,900 km2",
-      "styleBadge": "EXACT STAT",
-      "optimalToken": "fe2fe41466a4"
+      "metricId": "highestPeak",
+      "target": 1974,
+      "promptStyle": "twice_half",
+      "promptText": "Name a country with a peak half as tall as Taiwan's",
+      "excludedEntityIds": [
+        "taiwan"
+      ],
+      "optimalToken": "c181c823"
     },
     {
       "roundIndex": 2,
-      "promptId": "food:protein:ratio0.5:granola:dark-chocolate",
+      "promptId": "food:carbs:question:bagel",
       "category": "food",
-      "metricId": "protein",
-      "target": 5,
-      "promptStyle": "anchor_ratio",
-      "promptText": "Name a food with roughly HALF the protein of Granola (10 g)",
-      "styleBadge": "HALF ANCHOR",
-      "excludedEntityIds": [
-        "granola"
-      ],
-      "optimalToken": "ec928aee6c"
+      "metricId": "carbs",
+      "target": 50,
+      "promptStyle": "question",
+      "promptText": "Which food has about 50 g carbs per 100g?",
+      "optimalToken": "2d2a5024bdadde"
     },
     {
       "roundIndex": 3,
-      "promptId": "cinema:runtime:mid:avengers-infinity-war:dune:harry-potter-sorcerers-stone",
+      "promptId": "cinema:releaseYear:direct:monsters-inc",
       "category": "cinema",
-      "metricId": "runtime",
-      "target": 152,
-      "promptStyle": "midpoint",
-      "promptText": "Name a movie halfway in runtime between Avengers: Infinity War (149m) and Dune (155m)",
-      "styleBadge": "MIDPOINT",
-      "excludedEntityIds": [
-        "avengers-infinity-war",
-        "dune"
-      ],
-      "optimalToken": "9a3938c117e9be589e3427c94bbfa94d812d48e6ec8793746e1f5cee"
+      "metricId": "releaseYear",
+      "target": 2001,
+      "promptStyle": "direct",
+      "promptText": "Name a movie released around 2001",
+      "optimalToken": "9ad8af6c170829f59ed5b0644b5e3ee081ccdf4bec6604d96efecb43"
     },
     {
       "roundIndex": 4,
-      "promptId": "gaming:copiesSold:classic:cyberpunk-2077",
+      "promptId": "gaming:storyHours:direct:pubg",
       "category": "gaming",
-      "metricId": "copiesSold",
-      "target": 30,
-      "promptStyle": "classic",
-      "promptText": "Name a video game with lifetime sales closest to 30M copies",
-      "optimalToken": "8571597008e4caff953d012d45ab"
+      "metricId": "storyHours",
+      "target": 40,
+      "promptStyle": "direct",
+      "promptText": "Name a video game taking about 40 hours to beat",
+      "optimalToken": "afc5dee8"
     }
   ],
   "2026-12-04": [
     {
       "roundIndex": 0,
-      "promptId": "science:atomicNumber:mid:osmium:lead:gold",
+      "promptId": "science:atomicNumber:direct:platinum",
       "category": "science",
       "metricId": "atomicNumber",
-      "target": 79,
-      "promptStyle": "midpoint",
-      "promptText": "Name a element halfway in atomic number between Osmium (#76) and Lead (#82)",
-      "styleBadge": "MIDPOINT",
-      "excludedEntityIds": [
-        "osmium",
-        "lead"
-      ],
-      "optimalToken": "9acde663"
+      "target": 78,
+      "promptStyle": "direct",
+      "promptText": "Name an element near atomic number #78",
+      "optimalToken": "2bd842c5ae46d258"
     },
     {
       "roundIndex": 1,
-      "promptId": "wildlife:topSpeed:ratio2:hippopotamus:gray-wolf",
+      "promptId": "wildlife:weight:question:cow",
       "category": "wildlife",
-      "metricId": "topSpeed",
-      "target": 60,
-      "promptStyle": "anchor_ratio",
-      "promptText": "Name an animal roughly DOUBLE as fast as a Hippopotamus (30 km/h)",
-      "styleBadge": "DOUBLE ANCHOR",
-      "excludedEntityIds": [
-        "hippopotamus"
-      ],
-      "optimalToken": "7ed75fb9a84ed52867"
+      "metricId": "weight",
+      "target": 720,
+      "promptStyle": "question",
+      "promptText": "Which animal weighs about 720kg?",
+      "optimalToken": "046c1d"
     },
     {
       "roundIndex": 2,
-      "promptId": "landmarks:height:mystery:golden-gate-bridge",
+      "promptId": "landmarks:annualVisitors:ratio0.5:shanghai-tower:burj-al-arab",
       "category": "landmarks",
-      "metricId": "height",
-      "target": 227,
-      "promptStyle": "mystery_stat",
-      "promptText": "Which landmark stands exactly 227 m tall?",
-      "styleBadge": "EXACT STAT",
-      "optimalToken": "c40429b65a99ec31da0728f7558da03ad41e"
+      "metricId": "annualVisitors",
+      "target": 1.5,
+      "promptStyle": "twice_half",
+      "promptText": "Name a landmark with half the visitors of Shanghai Tower",
+      "excludedEntityIds": [
+        "shanghai-tower"
+      ],
+      "optimalToken": "a3c663213441e3a6b8c62532344beda5b4"
     },
     {
       "roundIndex": 3,
-      "promptId": "cinema:boxOffice:offset:saving-private-ryan:iron-man",
+      "promptId": "cinema:runtime:direct:gladiator",
       "category": "cinema",
-      "metricId": "boxOffice",
-      "target": 585,
-      "promptStyle": "gap_offset",
-      "promptText": "Name a movie with $103M MORE than Saving Private Ryan ($482M)",
-      "styleBadge": "OFFSET +",
-      "excludedEntityIds": [
-        "saving-private-ryan"
-      ],
-      "optimalToken": "e8108b6b309301ef"
+      "metricId": "runtime",
+      "target": 155,
+      "promptStyle": "direct",
+      "promptText": "Name a movie around 2h 35m long",
+      "optimalToken": "2b8f8c70"
     },
     {
       "roundIndex": 4,
-      "promptId": "food:carbs:classic:glazed-donut",
+      "promptId": "food:carbs:question:pistachios",
       "category": "food",
       "metricId": "carbs",
-      "target": 51,
-      "promptStyle": "classic",
-      "promptText": "Name a food with closest to 51 g of carbs per 100g",
-      "optimalToken": "710c4304ef988b9e61165f02"
+      "target": 28,
+      "promptStyle": "question",
+      "promptText": "Which food has about 28 g carbs per 100g?",
+      "optimalToken": "b573b5c13baa2a58b966"
     }
   ],
   "2026-12-05": [
     {
       "roundIndex": 0,
-      "promptId": "history:eventYear:offset:modern-olympics:first-world-cup",
+      "promptId": "history:eventYear:question:smallpox-vaccine",
       "category": "history",
       "metricId": "eventYear",
-      "target": 1930,
-      "promptStyle": "gap_offset",
-      "promptText": "Name a milestone 34 years AFTER First Modern Olympic Games (1896)",
-      "styleBadge": "OFFSET +",
-      "excludedEntityIds": [
-        "modern-olympics"
-      ],
-      "optimalToken": "b9612cfa37b9ad62b57c32ac28e9a2"
+      "target": 1796,
+      "promptStyle": "question",
+      "promptText": "What major event or invention happened in 1796?",
+      "optimalToken": "6aa7a0efe9262a7f2ca4a8e8ee37236a"
     },
     {
       "roundIndex": 1,
-      "promptId": "geography:landArea:ratio2:bangladesh:new-zealand",
+      "promptId": "geography:landArea:ratio2:spain:ethiopia",
       "category": "geography",
       "metricId": "landArea",
-      "target": 263310,
-      "promptStyle": "anchor_ratio",
-      "promptText": "Name a country with roughly DOUBLE the land area of Bangladesh (130,170 km2)",
-      "styleBadge": "DOUBLE ANCHOR",
+      "target": 1000000,
+      "promptStyle": "twice_half",
+      "promptText": "Name a country twice the size of Spain",
       "excludedEntityIds": [
-        "bangladesh"
+        "spain"
       ],
-      "optimalToken": "fbd421f07348b335ecc73a"
+      "optimalToken": "aea62344383ea6c8"
     },
     {
       "roundIndex": 2,
-      "promptId": "gaming:gameReleaseYear:mystery:undertale",
+      "promptId": "gaming:copiesSold:direct:final-fantasy-vii",
       "category": "gaming",
-      "metricId": "gameReleaseYear",
-      "target": 2015,
-      "promptStyle": "mystery_stat",
-      "promptText": "Which video game belongs to the exact year 2015?",
-      "styleBadge": "EXACT STAT",
-      "optimalToken": "e2aacbe177225724a8"
+      "metricId": "copiesSold",
+      "target": 14.4,
+      "promptStyle": "direct",
+      "promptText": "Name a video game with sales near 14.4M copies",
+      "optimalToken": "6840eae4fe9866607845edfee3907e6077"
     },
     {
       "roundIndex": 3,
-      "promptId": "food:carbs:mid:lentils:ice-cream:almonds",
+      "promptId": "food:calories:direct:dark-chocolate",
       "category": "food",
-      "metricId": "carbs",
-      "target": 22,
-      "promptStyle": "midpoint",
-      "promptText": "Name a food halfway in carbs (per 100g) between Cooked Lentils (20g) and Vanilla Ice Cream (24g)",
-      "styleBadge": "MIDPOINT",
-      "excludedEntityIds": [
-        "lentils",
-        "ice-cream"
-      ],
-      "optimalToken": "4301f978d09563"
+      "metricId": "calories",
+      "target": 546,
+      "promptStyle": "direct",
+      "promptText": "Name a food with about 546 kcal per 100g",
+      "optimalToken": "fdd3de08284d4088e2c5c80a7943"
     },
     {
       "roundIndex": 4,
-      "promptId": "science:meltingPoint:classic:lanthanum",
+      "promptId": "science:meltingPoint:question:germanium",
       "category": "science",
       "metricId": "meltingPoint",
-      "target": 920,
-      "promptStyle": "classic",
-      "promptText": "Name an element with a melting point closest to 920 C",
-      "optimalToken": "7d147150e588f5d564"
+      "target": 938.3,
+      "promptStyle": "question",
+      "promptText": "Which element melts around 938 C?",
+      "optimalToken": "ad100a35378795a9bf"
     }
   ],
   "2026-12-06": [
     {
       "roundIndex": 0,
-      "promptId": "cinema:releaseYear:mid:toy-story-3:iron-man-3:the-avengers",
+      "promptId": "cinema:boxOffice:ratio2:parasite:terminator-2",
       "category": "cinema",
-      "metricId": "releaseYear",
-      "target": 2012,
-      "promptStyle": "midpoint",
-      "promptText": "Name a movie halfway in release year between Toy Story 3 (2010) and Iron Man 3 (2013)",
-      "styleBadge": "MIDPOINT",
+      "metricId": "boxOffice",
+      "target": 520,
+      "promptStyle": "twice_half",
+      "promptText": "Name a movie that earned twice as much as Parasite",
       "excludedEntityIds": [
-        "toy-story-3",
-        "iron-man-3"
+        "parasite"
       ],
-      "optimalToken": "f702c378799952"
+      "optimalToken": "5fd2db2bde454cb65cdd8c7c"
     },
     {
       "roundIndex": 1,
-      "promptId": "landmarks:height:ratio2:pantheon:brooklyn-bridge",
+      "promptId": "landmarks:yearOpened:direct:statue-of-liberty",
       "category": "landmarks",
-      "metricId": "height",
-      "target": 84,
-      "promptStyle": "anchor_ratio",
-      "promptText": "Name a landmark roughly DOUBLE the height of Pantheon (43 m)",
-      "styleBadge": "DOUBLE ANCHOR",
-      "excludedEntityIds": [
-        "pantheon"
-      ],
-      "optimalToken": "b97822fe2cfab07bee7037f02bf9a4"
+      "metricId": "yearOpened",
+      "target": 1886,
+      "promptStyle": "direct",
+      "promptText": "Name a famous landmark built around 1886",
+      "optimalToken": "8440429215d1c4049c4e4b8c17df"
     },
     {
       "roundIndex": 2,
-      "promptId": "wildlife:weight:mystery:cheetah",
+      "promptId": "wildlife:topSpeed:question:pig",
       "category": "wildlife",
-      "metricId": "weight",
-      "target": 55,
-      "promptStyle": "mystery_stat",
-      "promptText": "Pinpoint the exact animal with body weight of 55 kg",
-      "styleBadge": "EXACT STAT",
-      "optimalToken": "bd16956036831c"
+      "metricId": "topSpeed",
+      "target": 17,
+      "promptStyle": "question",
+      "promptText": "Which animal tops out near 17 km/h?",
+      "optimalToken": "e6d3e3"
     },
     {
       "roundIndex": 3,
-      "promptId": "food:calories:offset:croissant:parmesan",
+      "promptId": "food:calories:question:tuna",
       "category": "food",
       "metricId": "calories",
-      "target": 431,
-      "promptStyle": "gap_offset",
-      "promptText": "Name a food with 25 kcal MORE than Croissant (406 kcal)",
-      "styleBadge": "OFFSET +",
-      "excludedEntityIds": [
-        "croissant"
-      ],
-      "optimalToken": "d58c90915c020716"
+      "target": 132,
+      "promptStyle": "question",
+      "promptText": "Which food has about 132 kcal per 100g?",
+      "optimalToken": "a6d63424330bb3a6bdcc2e"
     },
     {
       "roundIndex": 4,
-      "promptId": "geography:landArea:classic:new-zealand",
+      "promptId": "geography:highestPeak:ratio2:nigeria:italy",
       "category": "geography",
-      "metricId": "landArea",
-      "target": 263310,
-      "promptStyle": "classic",
-      "promptText": "Name a country with a land area closest to 263,310 km2",
-      "optimalToken": "b7dc110a3f4083cfa0cf0a"
+      "metricId": "highestPeak",
+      "target": 4808,
+      "promptStyle": "twice_half",
+      "promptText": "Name a country with a peak twice as tall as Nigeria's",
+      "excludedEntityIds": [
+        "nigeria"
+      ],
+      "optimalToken": "e0860629790d"
     }
   ],
   "2026-12-07": [
     {
       "roundIndex": 0,
-      "promptId": "science:atomicNumber:ratio2:sulfur:germanium",
+      "promptId": "science:atomicNumber:direct:nickel",
       "category": "science",
       "metricId": "atomicNumber",
-      "target": 32,
-      "promptStyle": "anchor_ratio",
-      "promptText": "Name an element with roughly DOUBLE the atomic number of Sulfur (#16)",
-      "styleBadge": "DOUBLE ANCHOR",
-      "excludedEntityIds": [
-        "sulfur"
-      ],
-      "optimalToken": "9de99fde077e00428f"
+      "target": 28,
+      "promptStyle": "direct",
+      "promptText": "Name an element near atomic number #28",
+      "optimalToken": "1ef36f35896a"
     },
     {
       "roundIndex": 1,
-      "promptId": "gaming:gameReleaseYear:mid:dark-souls-3:horizon-zero-dawn:mario-kart-8",
+      "promptId": "gaming:storyHours:ratio2:cyberpunk-2077:terraria",
       "category": "gaming",
-      "metricId": "gameReleaseYear",
-      "target": 2017,
-      "promptStyle": "midpoint",
-      "promptText": "Name a video game halfway in release year between Dark Souls III (2016) and Horizon Zero Dawn (2017)",
-      "styleBadge": "MIDPOINT",
+      "metricId": "storyHours",
+      "target": 51,
+      "promptStyle": "twice_half",
+      "promptText": "Name a game twice as long as Cyberpunk 2077",
       "excludedEntityIds": [
-        "dark-souls-3",
-        "horizon-zero-dawn"
+        "cyberpunk-2077"
       ],
-      "optimalToken": "bd0be445278374"
+      "optimalToken": "e7a38e1a6e28118d"
     },
     {
       "roundIndex": 2,
-      "promptId": "history:eventYear:offset:newton-principia:us-declaration",
+      "promptId": "history:eventYear:question:everest-summit",
       "category": "history",
       "metricId": "eventYear",
-      "target": 1776,
-      "promptStyle": "gap_offset",
-      "promptText": "Name a milestone 89 years AFTER Newton Publishes Principia (1687)",
-      "styleBadge": "OFFSET +",
-      "excludedEntityIds": [
-        "newton-principia"
-      ],
-      "optimalToken": "44a80b63c824cee25ba25a66ca21"
+      "target": 1953,
+      "promptStyle": "question",
+      "promptText": "What major event or invention happened in 1953?",
+      "optimalToken": "5d2547adc1b8d7664d3603e0c8b3c374"
     },
     {
       "roundIndex": 3,
-      "promptId": "geography:population:mystery:iran",
+      "promptId": "geography:highestPeak:question:iraq",
       "category": "geography",
-      "metricId": "population",
-      "target": 89809000,
-      "promptStyle": "mystery_stat",
-      "promptText": "Pinpoint the exact country with population of 89,809,000",
-      "styleBadge": "EXACT STAT",
-      "optimalToken": "cc6312d4"
+      "metricId": "highestPeak",
+      "target": 3611,
+      "promptStyle": "question",
+      "promptText": "Which country's tallest peak is near 3,611 m?",
+      "optimalToken": "cb910f8a"
     },
     {
       "roundIndex": 4,
-      "promptId": "cinema:boxOffice:classic:saving-private-ryan",
+      "promptId": "cinema:boxOffice:direct:lotr-fellowship",
       "category": "cinema",
       "metricId": "boxOffice",
-      "target": 482,
-      "promptStyle": "classic",
-      "promptText": "Name a movie with worldwide box office closest to $482M",
-      "optimalToken": "ad5c75ab2cc6aa36b44c7dab3ecca23cb74c1d"
+      "target": 898,
+      "promptStyle": "direct",
+      "promptText": "Name a movie that grossed near $898M",
+      "optimalToken": "d98bd4c4041e415ec193dfcd49195c"
     }
   ],
   "2026-12-08": [
     {
       "roundIndex": 0,
-      "promptId": "food:calories:mystery:sweet-corn",
+      "promptId": "food:carbs:direct:bagel",
       "category": "food",
-      "metricId": "calories",
-      "target": 86,
-      "promptStyle": "mystery_stat",
-      "promptText": "Which food has exactly 86 kcal per 100g?",
-      "styleBadge": "EXACT STAT",
-      "optimalToken": "d48a45474f4cc7c9cd8b"
+      "metricId": "carbs",
+      "target": 50,
+      "promptStyle": "direct",
+      "promptText": "Name a food with about 50 g carbs per 100g",
+      "optimalToken": "7651c8b7e6d646"
     },
     {
       "roundIndex": 1,
-      "promptId": "wildlife:topSpeed:ratio0.5:coyote:blue-whale",
+      "promptId": "wildlife:topSpeed:question:humpback-whale",
       "category": "wildlife",
       "metricId": "topSpeed",
-      "target": 32,
-      "promptStyle": "anchor_ratio",
-      "promptText": "Name an animal roughly HALF as fast as a Coyote (64 km/h)",
-      "styleBadge": "HALF ANCHOR",
-      "excludedEntityIds": [
-        "coyote"
-      ],
-      "optimalToken": "3790eb27ad0177a53c"
+      "target": 27,
+      "promptStyle": "question",
+      "promptText": "Which animal tops out near 27 km/h?",
+      "optimalToken": "622d73bdf4a5f9223f377ea4f2a9"
     },
     {
       "roundIndex": 2,
-      "promptId": "landmarks:height:mid:christ-the-redeemer:leaning-tower-pisa:st-basils-cathedral",
+      "promptId": "landmarks:annualVisitors:ratio0.5:parthenon:gateway-arch",
       "category": "landmarks",
-      "metricId": "height",
-      "target": 48,
-      "promptStyle": "midpoint",
-      "promptText": "Name a landmark halfway in height between Christ the Redeemer (38m) and Leaning Tower of Pisa (57m)",
-      "styleBadge": "MIDPOINT",
+      "metricId": "annualVisitors",
+      "target": 2.2,
+      "promptStyle": "twice_half",
+      "promptText": "Name a landmark with half the visitors of Parthenon",
       "excludedEntityIds": [
-        "christ-the-redeemer",
-        "leaning-tower-pisa"
+        "parthenon"
       ],
-      "optimalToken": "2b5f7797a7dffa093d"
+      "optimalToken": "bb43779337c3ac0aa856208029dbec13a55e07"
     },
     {
       "roundIndex": 3,
-      "promptId": "cinema:releaseYear:offset:up:skyfall",
+      "promptId": "cinema:runtime:question:barbie",
       "category": "cinema",
-      "metricId": "releaseYear",
-      "target": 2012,
-      "promptStyle": "gap_offset",
-      "promptText": "Name a movie 3 years AFTER Up (2009)",
-      "styleBadge": "OFFSET +",
-      "excludedEntityIds": [
-        "up"
-      ],
-      "optimalToken": "73bc4b44fd27da"
+      "metricId": "runtime",
+      "target": 114,
+      "promptStyle": "question",
+      "promptText": "Which movie runs for about 1h 54m?",
+      "optimalToken": "8b0946581c91"
     },
     {
       "roundIndex": 4,
-      "promptId": "geography:highestPeak:classic:thailand",
+      "promptId": "geography:landArea:question:philippines",
       "category": "geography",
-      "metricId": "highestPeak",
-      "target": 2565,
-      "promptStyle": "classic",
-      "promptText": "Name a country whose highest peak is closest to 2,565 m",
-      "optimalToken": "85c23acc0157b145"
+      "metricId": "landArea",
+      "target": 298170,
+      "promptStyle": "question",
+      "promptText": "Which country covers about 298K km2?",
+      "optimalToken": "16d9cea9935d532810ccdc"
     }
   ],
   "2026-12-09": [
     {
       "roundIndex": 0,
-      "promptId": "gaming:gameReleaseYear:mid:red-dead-2:subnautica:god-of-war-2018",
+      "promptId": "gaming:copiesSold:question:hollow-knight",
       "category": "gaming",
-      "metricId": "gameReleaseYear",
-      "target": 2018,
-      "promptStyle": "midpoint",
-      "promptText": "Name a video game halfway in release year between Red Dead Redemption 2 (2018) and Subnautica (2018)",
-      "styleBadge": "MIDPOINT",
-      "excludedEntityIds": [
-        "red-dead-2",
-        "subnautica"
-      ],
-      "optimalToken": "bd89820731040f"
+      "metricId": "copiesSold",
+      "target": 15,
+      "promptStyle": "question",
+      "promptText": "Which game sold around 15M copies?",
+      "optimalToken": "2d41cbbfa6ce50723059dbb6f687"
     },
     {
       "roundIndex": 1,
-      "promptId": "history:eventYear:mystery:apollo-11-moon",
+      "promptId": "history:eventYear:direct:tesla-founded",
       "category": "history",
       "metricId": "eventYear",
-      "target": 1969,
-      "promptStyle": "mystery_stat",
-      "promptText": "Which milestone belongs to the exact year 1969?",
-      "styleBadge": "EXACT STAT",
-      "optimalToken": "0c8ff8209d0c3ef944caf22b9605"
+      "target": 2003,
+      "promptStyle": "direct",
+      "promptText": "Name a historical event or invention near 2003",
+      "optimalToken": "9c43a21906872c998241aa154dc12c99944ada3cfd"
     },
     {
       "roundIndex": 2,
-      "promptId": "science:atomicMass:offset:germanium:rubidium",
+      "promptId": "science:atomicMass:ratio2:scandium:zirconium",
       "category": "science",
       "metricId": "atomicMass",
-      "target": 85.468,
-      "promptStyle": "gap_offset",
-      "promptText": "Name a element with 12.84 u MORE than Germanium (72.63 u)",
-      "styleBadge": "OFFSET +",
+      "target": 91.224,
+      "promptStyle": "twice_half",
+      "promptText": "Name an element with twice the atomic mass of Scandium",
       "excludedEntityIds": [
-        "germanium"
+        "scandium"
       ],
-      "optimalToken": "fa08b42a708827aa"
+      "optimalToken": "a0e3d47629784be4af"
+    },
+    {
+      "roundIndex": 3,
+      "promptId": "landmarks:annualVisitors:question:shanghai-tower",
+      "category": "landmarks",
+      "metricId": "annualVisitors",
+      "target": 3,
+      "promptStyle": "question",
+      "promptText": "Which landmark draws about 3M visitors/yr?",
+      "optimalToken": "edb7819b652b0518abb3878a6f39"
+    },
+    {
+      "roundIndex": 4,
+      "promptId": "wildlife:lifespan:direct:goldfish",
+      "category": "wildlife",
+      "metricId": "lifespan",
+      "target": 12,
+      "promptStyle": "direct",
+      "promptText": "Name an animal that lives about 12 years",
+      "optimalToken": "d93f677352aaee"
+    }
+  ],
+  "2026-12-10": [
+    {
+      "roundIndex": 0,
+      "promptId": "cinema:boxOffice:ratio2:the-sixth-sense:harry-potter-deathly-hallows-2",
+      "category": "cinema",
+      "metricId": "boxOffice",
+      "target": 1342,
+      "promptStyle": "twice_half",
+      "promptText": "Name a movie that earned twice as much as The Sixth Sense",
+      "excludedEntityIds": [
+        "the-sixth-sense"
+      ],
+      "optimalToken": "c288ddd24f585b4bc685c2da1319464dce91b3e9eb2d3a782eaea0ebe37f"
+    },
+    {
+      "roundIndex": 1,
+      "promptId": "food:carbs:direct:brownie",
+      "category": "food",
+      "metricId": "carbs",
+      "target": 50,
+      "promptStyle": "direct",
+      "promptText": "Name a food with about 50 g carbs per 100g",
+      "optimalToken": "70b8d8e6e03f56"
+    },
+    {
+      "roundIndex": 2,
+      "promptId": "geography:population:question:mexico",
+      "category": "geography",
+      "metricId": "population",
+      "target": 129388000,
+      "promptStyle": "question",
+      "promptText": "Which country has about 129.4M people?",
+      "optimalToken": "3000ec2da296"
+    },
+    {
+      "roundIndex": 3,
+      "promptId": "landmarks:annualVisitors:question:ulm-minster",
+      "category": "landmarks",
+      "metricId": "annualVisitors",
+      "target": 6,
+      "promptStyle": "question",
+      "promptText": "Which landmark draws about 6M visitors/yr?",
+      "optimalToken": "dafedef34f7c4c768df6cbfd487f58"
+    },
+    {
+      "roundIndex": 4,
+      "promptId": "wildlife:weight:ratio2:emperor-penguin:leopard",
+      "category": "wildlife",
+      "metricId": "weight",
+      "target": 60,
+      "promptStyle": "twice_half",
+      "promptText": "Name an animal twice the weight of a Emperor Penguin",
+      "excludedEntityIds": [
+        "emperor-penguin"
+      ],
+      "optimalToken": "5c2198e3cdaa17"
+    }
+  ],
+  "2026-12-11": [
+    {
+      "roundIndex": 0,
+      "promptId": "history:eventYear:question:hubble-telescope",
+      "category": "history",
+      "metricId": "eventYear",
+      "target": 1990,
+      "promptStyle": "question",
+      "promptText": "What major event or invention happened in 1990?",
+      "optimalToken": "288e6fbab002a4283d8f60a3b700f131"
+    },
+    {
+      "roundIndex": 1,
+      "promptId": "science:atomicNumber:direct:antimony",
+      "category": "science",
+      "metricId": "atomicNumber",
+      "target": 51,
+      "promptStyle": "direct",
+      "promptText": "Name an element near atomic number #51",
+      "optimalToken": "8046ba1810db248c"
+    },
+    {
+      "roundIndex": 2,
+      "promptId": "gaming:storyHours:ratio0.5:stardew-valley:god-of-war-ragnarok",
+      "category": "gaming",
+      "metricId": "storyHours",
+      "target": 27,
+      "promptStyle": "twice_half",
+      "promptText": "Name a game half as long as Stardew Valley",
+      "excludedEntityIds": [
+        "stardew-valley"
+      ],
+      "optimalToken": "fef808376b7094f2b4"
+    },
+    {
+      "roundIndex": 3,
+      "promptId": "landmarks:annualVisitors:question:one-world-trade",
+      "category": "landmarks",
+      "metricId": "annualVisitors",
+      "target": 3.5,
+      "promptStyle": "question",
+      "promptText": "Which landmark draws about 3.5M visitors/yr?",
+      "optimalToken": "4fda5993d0479e1642c8"
+    },
+    {
+      "roundIndex": 4,
+      "promptId": "cinema:runtime:direct:terminator-2",
+      "category": "cinema",
+      "metricId": "runtime",
+      "target": 137,
+      "promptStyle": "direct",
+      "promptText": "Name a movie around 2h 17m long",
+      "optimalToken": "f24bb3ad73dc2430f144e4fa"
+    }
+  ],
+  "2026-12-12": [
+    {
+      "roundIndex": 0,
+      "promptId": "food:calories:direct:cheddar-cheese",
+      "category": "food",
+      "metricId": "calories",
+      "target": 403,
+      "promptStyle": "direct",
+      "promptText": "Name a food with about 403 kcal per 100g",
+      "optimalToken": "ae0cb433359927feb614bc3a2a95"
+    },
+    {
+      "roundIndex": 1,
+      "promptId": "wildlife:lifespan:ratio2:budgerigar:domestic-cat",
+      "category": "wildlife",
+      "metricId": "lifespan",
+      "target": 16,
+      "promptStyle": "twice_half",
+      "promptText": "Name an animal that lives twice as long as a Budgerigar",
+      "excludedEntityIds": [
+        "budgerigar"
+      ],
+      "optimalToken": "d88c56e3530bd661899852fa"
+    },
+    {
+      "roundIndex": 2,
+      "promptId": "geography:highestPeak:question:iran",
+      "category": "geography",
+      "metricId": "highestPeak",
+      "target": 5610,
+      "promptStyle": "question",
+      "promptText": "Which country's tallest peak is near 5,610 m?",
+      "optimalToken": "4d74d613"
+    },
+    {
+      "roundIndex": 3,
+      "promptId": "science:meltingPoint:direct:scandium",
+      "category": "science",
+      "metricId": "meltingPoint",
+      "target": 1541,
+      "promptStyle": "direct",
+      "promptText": "Name an element that melts near 1541 C",
+      "optimalToken": "1dd0675d9646f7da"
+    },
+    {
+      "roundIndex": 4,
+      "promptId": "cinema:boxOffice:ratio0.5:dune-part-two:spirited-away",
+      "category": "cinema",
+      "metricId": "boxOffice",
+      "target": 357,
+      "promptStyle": "twice_half",
+      "promptText": "Name a movie that earned half as much as Dune: Part Two",
+      "excludedEntityIds": [
+        "dune-part-two"
+      ],
+      "optimalToken": "3c2fcb61bab743f37a26dd7aa2"
+    }
+  ],
+  "2026-12-13": [
+    {
+      "roundIndex": 0,
+      "promptId": "history:eventYear:direct:einstein-relativity",
+      "category": "history",
+      "metricId": "eventYear",
+      "target": 1905,
+      "promptStyle": "direct",
+      "promptText": "Name a historical event or invention near 1905",
+      "optimalToken": "5c405084d1d0d31d0c435393ccc9db0d404d37"
+    },
+    {
+      "roundIndex": 1,
+      "promptId": "landmarks:annualVisitors:question:taipei-101",
+      "category": "landmarks",
+      "metricId": "annualVisitors",
+      "target": 2.8,
+      "promptStyle": "question",
+      "promptText": "Which landmark draws about 2.8M visitors/yr?",
+      "optimalToken": "fd79d20670ed12c3a131"
+    },
+    {
+      "roundIndex": 2,
+      "promptId": "gaming:copiesSold:ratio2:zelda-oot:god-of-war-ragnarok",
+      "category": "gaming",
+      "metricId": "copiesSold",
+      "target": 15,
+      "promptStyle": "twice_half",
+      "promptText": "Name a game with twice the sales of The Legend of Zelda: Ocarina of Time",
+      "excludedEntityIds": [
+        "zelda-oot"
+      ],
+      "optimalToken": "384d00e4b3c29b29255510ede38b"
+    },
+    {
+      "roundIndex": 3,
+      "promptId": "geography:highestPeak:question:taiwan",
+      "category": "geography",
+      "metricId": "highestPeak",
+      "target": 3952,
+      "promptStyle": "question",
+      "promptText": "Which country's tallest peak is near 3,952 m?",
+      "optimalToken": "45dba5ddcc48"
+    },
+    {
+      "roundIndex": 4,
+      "promptId": "science:atomicNumber:ratio2:rubidium:tungsten",
+      "category": "science",
+      "metricId": "atomicNumber",
+      "target": 74,
+      "promptStyle": "twice_half",
+      "promptText": "Name an element with twice the atomic number of Rubidium",
+      "excludedEntityIds": [
+        "rubidium"
+      ],
+      "optimalToken": "f45756dc6fcad951"
+    }
+  ],
+  "2026-12-14": [
+    {
+      "roundIndex": 0,
+      "promptId": "wildlife:weight:question:gorilla",
+      "category": "wildlife",
+      "metricId": "weight",
+      "target": 160,
+      "promptStyle": "question",
+      "promptText": "Which animal weighs about 160kg?",
+      "optimalToken": "d1be91a0462106"
+    },
+    {
+      "roundIndex": 1,
+      "promptId": "cinema:releaseYear:direct:jurassic-world",
+      "category": "cinema",
+      "metricId": "releaseYear",
+      "target": 2015,
+      "promptStyle": "direct",
+      "promptText": "Name a movie released around 2015",
+      "optimalToken": "338858c0b612c7466c924ddba10d"
+    },
+    {
+      "roundIndex": 2,
+      "promptId": "food:calories:ratio0.5:white-bread:tuna",
+      "category": "food",
+      "metricId": "calories",
+      "target": 132,
+      "promptStyle": "twice_half",
+      "promptText": "Name a food with half the calories of White Bread",
+      "excludedEntityIds": [
+        "white-bread"
+      ],
+      "optimalToken": "63313c0bf6ecbb89782b26"
+    },
+    {
+      "roundIndex": 3,
+      "promptId": "gaming:copiesSold:ratio0.5:baldurs-gate-3:zelda-oot",
+      "category": "gaming",
+      "metricId": "copiesSold",
+      "target": 7.6,
+      "promptStyle": "twice_half",
+      "promptText": "Name a game with half the sales of Baldur's Gate 3",
+      "excludedEntityIds": [
+        "baldurs-gate-3"
+      ],
+      "optimalToken": "dabfc2f95d6b4576cc"
+    },
+    {
+      "roundIndex": 4,
+      "promptId": "landmarks:yearOpened:question:white-house",
+      "category": "landmarks",
+      "metricId": "yearOpened",
+      "target": 1800,
+      "promptStyle": "question",
+      "promptText": "Which famous landmark opened in 1800?",
+      "optimalToken": "dab091bf55730023d7bb91bf4d"
+    }
+  ],
+  "2026-12-15": [
+    {
+      "roundIndex": 0,
+      "promptId": "geography:highestPeak:ratio2:portugal:uzbekistan",
+      "category": "geography",
+      "metricId": "highestPeak",
+      "target": 4643,
+      "promptStyle": "twice_half",
+      "promptText": "Name a country with a peak twice as tall as Portugal's",
+      "excludedEntityIds": [
+        "portugal"
+      ],
+      "optimalToken": "bed460733c5bf5e6b2d8"
+    },
+    {
+      "roundIndex": 1,
+      "promptId": "history:eventYear:question:human-genome-complete",
+      "category": "history",
+      "metricId": "eventYear",
+      "target": 2003,
+      "promptStyle": "question",
+      "promptText": "What major event or invention happened in 2003?",
+      "optimalToken": "19b5c8a08371462007b7c0acc837462011bcb08578"
+    },
+    {
+      "roundIndex": 2,
+      "promptId": "science:atomicNumber:direct:scandium",
+      "category": "science",
+      "metricId": "atomicNumber",
+      "target": 21,
+      "promptStyle": "direct",
+      "promptText": "Name an element near atomic number #21",
+      "optimalToken": "9afdba21116b2aa6"
+    },
+    {
+      "roundIndex": 3,
+      "promptId": "cinema:boxOffice:direct:gladiator",
+      "category": "cinema",
+      "metricId": "boxOffice",
+      "target": 465,
+      "promptStyle": "direct",
+      "promptText": "Name a movie that grossed near $465M",
+      "optimalToken": "0ce6aeee9e773f6101"
+    },
+    {
+      "roundIndex": 4,
+      "promptId": "wildlife:lifespan:ratio2:hummingbird:springbok",
+      "category": "wildlife",
+      "metricId": "lifespan",
+      "target": 10,
+      "promptStyle": "twice_half",
+      "promptText": "Name an animal that lives twice as long as a Hummingbird",
+      "excludedEntityIds": [
+        "hummingbird"
+      ],
+      "optimalToken": "b88f8d0c280001c9a9838a03"
+    }
+  ],
+  "2026-12-16": [
+    {
+      "roundIndex": 0,
+      "promptId": "landmarks:height:direct:leaning-tower-pisa",
+      "category": "landmarks",
+      "metricId": "height",
+      "target": 57,
+      "promptStyle": "direct",
+      "promptText": "Name a famous landmark about 57 m tall",
+      "optimalToken": "c9e8e0f0507f6237c9fafef343347d7bc6fc"
+    },
+    {
+      "roundIndex": 1,
+      "promptId": "gaming:storyHours:ratio0.5:animal-crossing-nh:pokemon-scarlet-violet",
+      "category": "gaming",
+      "metricId": "storyHours",
+      "target": 32,
+      "promptStyle": "twice_half",
+      "promptText": "Name a game half as long as Animal Crossing: New Horizons",
+      "excludedEntityIds": [
+        "animal-crossing-nh"
+      ],
+      "optimalToken": "b2d2a1bb675c3821a2d8f6eb"
+    },
+    {
+      "roundIndex": 2,
+      "promptId": "food:calories:question:honey",
+      "category": "food",
+      "metricId": "calories",
+      "target": 304,
+      "promptStyle": "question",
+      "promptText": "Which food has about 304 kcal per 100g?",
+      "optimalToken": "c129f63a4c"
+    },
+    {
+      "roundIndex": 3,
+      "promptId": "cinema:releaseYear:question:spider-man",
+      "category": "cinema",
+      "metricId": "releaseYear",
+      "target": 2002,
+      "promptStyle": "question",
+      "promptText": "Which movie came out in 2002?",
+      "optimalToken": "804d324d0ad3f2c08a4b"
+    },
+    {
+      "roundIndex": 4,
+      "promptId": "history:eventYear:direct:chernobyl-disaster",
+      "category": "history",
+      "metricId": "eventYear",
+      "target": 1986,
+      "promptStyle": "direct",
+      "promptText": "Name a historical event or invention near 1986",
+      "optimalToken": "d6c7b48e475c3701c19abd9d525a2e04c0cd"
+    }
+  ],
+  "2026-12-17": [
+    {
+      "roundIndex": 0,
+      "promptId": "science:atomicMass:ratio0.5:rhodium:vanadium",
+      "category": "science",
+      "metricId": "atomicMass",
+      "target": 50.942,
+      "promptStyle": "twice_half",
+      "promptText": "Name an element with half the atomic mass of Rhodium",
+      "excludedEntityIds": [
+        "rhodium"
+      ],
+      "optimalToken": "91c480f91f501f71"
+    },
+    {
+      "roundIndex": 1,
+      "promptId": "geography:highestPeak:question:ukraine",
+      "category": "geography",
+      "metricId": "highestPeak",
+      "target": 2061,
+      "promptStyle": "question",
+      "promptText": "Which country's tallest peak is near 2,061 m?",
+      "optimalToken": "3f6e8217bff711"
+    },
+    {
+      "roundIndex": 2,
+      "promptId": "wildlife:topSpeed:direct:bison",
+      "category": "wildlife",
+      "metricId": "topSpeed",
+      "target": 56,
+      "promptStyle": "direct",
+      "promptText": "Name an animal with a top speed near 56 km/h",
+      "optimalToken": "2fa69d93bf"
+    },
+    {
+      "roundIndex": 3,
+      "promptId": "landmarks:annualVisitors:ratio2:big-ben:eiffel-tower",
+      "category": "landmarks",
+      "metricId": "annualVisitors",
+      "target": 6.3,
+      "promptStyle": "twice_half",
+      "promptText": "Name a landmark with twice the visitors of Big Ben",
+      "excludedEntityIds": [
+        "big-ben"
+      ],
+      "optimalToken": "f18b2dbd6d12e22be38d26a1"
+    },
+    {
+      "roundIndex": 4,
+      "promptId": "gaming:copiesSold:ratio0.5:pokemon-sword-shield:ghost-of-tsushima",
+      "category": "gaming",
+      "metricId": "copiesSold",
+      "target": 13,
+      "promptStyle": "twice_half",
+      "promptText": "Name a game with half the sales of Pokemon Sword & Shield",
+      "excludedEntityIds": [
+        "pokemon-sword-shield"
+      ],
+      "optimalToken": "882fb28507f63614da2ba68b08bb38179e"
+    }
+  ],
+  "2026-12-18": [
+    {
+      "roundIndex": 0,
+      "promptId": "food:calories:direct:whole-milk",
+      "category": "food",
+      "metricId": "calories",
+      "target": 61,
+      "promptStyle": "direct",
+      "promptText": "Name a food with about 61 kcal per 100g",
+      "optimalToken": "1190e40e9f49628f128b"
+    },
+    {
+      "roundIndex": 1,
+      "promptId": "cinema:releaseYear:question:no-country-for-old-men",
+      "category": "cinema",
+      "metricId": "releaseYear",
+      "target": 2007,
+      "promptStyle": "question",
+      "promptText": "Which movie came out in 2007?",
+      "optimalToken": "2fdd2834b25befa72bd32039ba54a4b43dc6580a4870"
+    },
+    {
+      "roundIndex": 2,
+      "promptId": "history:eventYear:question:bicycle-invented",
+      "category": "history",
+      "metricId": "eventYear",
+      "target": 1817,
+      "promptStyle": "question",
+      "promptText": "What major event or invention happened in 1817?",
+      "optimalToken": "f993d45a640a568aea8cc94e611a5ecb"
+    },
+    {
+      "roundIndex": 3,
+      "promptId": "science:atomicMass:ratio2:gallium:barium",
+      "category": "science",
+      "metricId": "atomicMass",
+      "target": 137.33,
+      "promptStyle": "twice_half",
+      "promptText": "Name an element with twice the atomic mass of Gallium",
+      "excludedEntityIds": [
+        "gallium"
+      ],
+      "optimalToken": "1d64b7ef96f4"
+    },
+    {
+      "roundIndex": 4,
+      "promptId": "wildlife:weight:direct:sheep",
+      "category": "wildlife",
+      "metricId": "weight",
+      "target": 80,
+      "promptStyle": "direct",
+      "promptText": "Name an animal weighing around 80kg",
+      "optimalToken": "1c85b07183"
+    }
+  ],
+  "2026-12-19": [
+    {
+      "roundIndex": 0,
+      "promptId": "gaming:copiesSold:ratio0.5:animal-crossing-nh:god-of-war-2018",
+      "category": "gaming",
+      "metricId": "copiesSold",
+      "target": 23,
+      "promptStyle": "twice_half",
+      "promptText": "Name a game with half the sales of Animal Crossing: New Horizons",
+      "excludedEntityIds": [
+        "animal-crossing-nh"
+      ],
+      "optimalToken": "af4d67913bd8aa4fb14826866c87b7"
+    },
+    {
+      "roundIndex": 1,
+      "promptId": "landmarks:yearOpened:direct:golden-gate-bridge",
+      "category": "landmarks",
+      "metricId": "yearOpened",
+      "target": 1937,
+      "promptStyle": "direct",
+      "promptText": "Name a famous landmark built around 1937",
+      "optimalToken": "563599e3c8a85c64483698a2c7bc106f462f"
+    },
+    {
+      "roundIndex": 2,
+      "promptId": "geography:population:question:ukraine",
+      "category": "geography",
+      "metricId": "population",
+      "target": 37000000,
+      "promptStyle": "question",
+      "promptText": "Which country has about 37M people?",
+      "optimalToken": "607445d0e0edd6"
+    },
+    {
+      "roundIndex": 3,
+      "promptId": "cinema:boxOffice:question:star-wars-new-hope",
+      "category": "cinema",
+      "metricId": "boxOffice",
+      "target": 775,
+      "promptStyle": "question",
+      "promptText": "Which movie made around $775M worldwide?",
+      "optimalToken": "7ece47e1bc51c365668f40feee03c2706dcf"
+    },
+    {
+      "roundIndex": 4,
+      "promptId": "food:calories:direct:raisins",
+      "category": "food",
+      "metricId": "calories",
+      "target": 299,
+      "promptStyle": "direct",
+      "promptText": "Name a food with about 299 kcal per 100g",
+      "optimalToken": "3f333bb2b8a0a5"
+    }
+  ],
+  "2026-12-20": [
+    {
+      "roundIndex": 0,
+      "promptId": "wildlife:topSpeed:ratio2:komodo-dragon:chimpanzee",
+      "category": "wildlife",
+      "metricId": "topSpeed",
+      "target": 40,
+      "promptStyle": "twice_half",
+      "promptText": "Name an animal twice as fast as a Komodo Dragon",
+      "excludedEntityIds": [
+        "komodo-dragon"
+      ],
+      "optimalToken": "570d1e77c99686b74b1f0166ca9e8ee6"
+    },
+    {
+      "roundIndex": 1,
+      "promptId": "history:eventYear:direct:arpanet-message",
+      "category": "history",
+      "metricId": "eventYear",
+      "target": 1969,
+      "promptStyle": "direct",
+      "promptText": "Name a historical event or invention near 1969",
+      "optimalToken": "b0df56a6215c907ff89a5cad2a55"
+    },
+    {
+      "roundIndex": 2,
+      "promptId": "science:meltingPoint:question:titanium",
+      "category": "science",
+      "metricId": "meltingPoint",
+      "target": 1668,
+      "promptStyle": "question",
+      "promptText": "Which element melts around 1668 C?",
+      "optimalToken": "d1732c7857efa9f0"
+    },
+    {
+      "roundIndex": 3,
+      "promptId": "geography:highestPeak:question:ecuador",
+      "category": "geography",
+      "metricId": "highestPeak",
+      "target": 6263,
+      "promptStyle": "question",
+      "promptText": "Which country's tallest peak is near 6,263 m?",
+      "optimalToken": "fa39982c67a91b"
+    },
+    {
+      "roundIndex": 4,
+      "promptId": "gaming:gameReleaseYear:question:gta-v",
+      "category": "gaming",
+      "metricId": "gameReleaseYear",
+      "target": 2013,
+      "promptStyle": "question",
+      "promptText": "Which video game launched in 2013?",
+      "optimalToken": "2d8b912aa0"
+    }
+  ],
+  "2026-12-21": [
+    {
+      "roundIndex": 0,
+      "promptId": "landmarks:annualVisitors:question:sydney-opera-house",
+      "category": "landmarks",
+      "metricId": "annualVisitors",
+      "target": 10.9,
+      "promptStyle": "question",
+      "promptText": "Which landmark draws about 10.9M visitors/yr?",
+      "optimalToken": "5f2f3b0ad5b3f68f442b250d95aabc9d4f23"
+    },
+    {
+      "roundIndex": 1,
+      "promptId": "cinema:releaseYear:direct:the-lion-king",
+      "category": "cinema",
+      "metricId": "releaseYear",
+      "target": 1994,
+      "promptStyle": "direct",
+      "promptText": "Name a movie released around 1994",
+      "optimalToken": "1ca51b8a8325995105a70c80"
+    },
+    {
+      "roundIndex": 2,
+      "promptId": "food:calories:ratio0.5:glazed-donut:ice-cream",
+      "category": "food",
+      "metricId": "calories",
+      "target": 207,
+      "promptStyle": "twice_half",
+      "promptText": "Name a food with half the calories of Glazed Donut",
+      "excludedEntityIds": [
+        "glazed-donut"
+      ],
+      "optimalToken": "ba236b4a2caeef82a6"
+    },
+    {
+      "roundIndex": 3,
+      "promptId": "history:eventYear:question:first-mobile-phone",
+      "category": "history",
+      "metricId": "eventYear",
+      "target": 1973,
+      "promptStyle": "question",
+      "promptText": "What major event or invention happened in 1973?",
+      "optimalToken": "b64eeb943896700caa56fd8a69c37d04ae52"
+    },
+    {
+      "roundIndex": 4,
+      "promptId": "science:meltingPoint:direct:zinc",
+      "category": "science",
+      "metricId": "meltingPoint",
+      "target": 419.5,
+      "promptStyle": "direct",
+      "promptText": "Name an element that melts near 420 C",
+      "optimalToken": "301d8af9"
+    }
+  ],
+  "2026-12-22": [
+    {
+      "roundIndex": 0,
+      "promptId": "wildlife:weight:direct:red-kangaroo",
+      "category": "wildlife",
+      "metricId": "weight",
+      "target": 66,
+      "promptStyle": "direct",
+      "promptText": "Name an animal weighing around 66kg",
+      "optimalToken": "366c6176b3f4efb83d63623c"
+    },
+    {
+      "roundIndex": 1,
+      "promptId": "geography:landArea:question:tanzania",
+      "category": "geography",
+      "metricId": "landArea",
+      "target": 885800,
+      "promptStyle": "question",
+      "promptText": "Which country covers about 886K km2?",
+      "optimalToken": "a7192edd2e8aad42"
+    },
+    {
+      "roundIndex": 2,
+      "promptId": "gaming:copiesSold:ratio0.5:witcher-3:monster-hunter-world",
+      "category": "gaming",
+      "metricId": "copiesSold",
+      "target": 25,
+      "promptStyle": "twice_half",
+      "promptText": "Name a game with half the sales of The Witcher 3: Wild Hunt",
+      "excludedEntityIds": [
+        "witcher-3"
+      ],
+      "optimalToken": "70227b50e5aae7953a"
+    },
+    {
+      "roundIndex": 3,
+      "promptId": "science:atomicMass:question:osmium",
+      "category": "science",
+      "metricId": "atomicMass",
+      "target": 190.23,
+      "promptStyle": "question",
+      "promptText": "Which element has an atomic mass near 190 u?",
+      "optimalToken": "5aa38f1fdc21"
+    },
+    {
+      "roundIndex": 4,
+      "promptId": "landmarks:yearOpened:direct:space-needle",
+      "category": "landmarks",
+      "metricId": "yearOpened",
+      "target": 1962,
+      "promptStyle": "direct",
+      "promptText": "Name a famous landmark built around 1962",
+      "optimalToken": "41cdb936cb0c32b44fc1bc38"
+    }
+  ],
+  "2026-12-23": [
+    {
+      "roundIndex": 0,
+      "promptId": "history:eventYear:question:california-gold-rush",
+      "category": "history",
+      "metricId": "eventYear",
+      "target": 1848,
+      "promptStyle": "question",
+      "promptText": "What major event or invention happened in 1848?",
+      "optimalToken": "9a0ea0a3039c3a208816e9a50297246b9b0acf92"
+    },
+    {
+      "roundIndex": 1,
+      "promptId": "food:carbs:direct:sweet-potato",
+      "category": "food",
+      "metricId": "carbs",
+      "target": 20,
+      "promptStyle": "direct",
+      "promptText": "Name a food with about 20 g carbs per 100g",
+      "optimalToken": "9347ce720ad257"
+    },
+    {
+      "roundIndex": 2,
+      "promptId": "cinema:boxOffice:ratio0.5:shrek-2:the-matrix",
+      "category": "cinema",
+      "metricId": "boxOffice",
+      "target": 467,
+      "promptStyle": "twice_half",
+      "promptText": "Name a movie that earned half as much as Shrek 2",
+      "excludedEntityIds": [
+        "shrek-2"
+      ],
+      "optimalToken": "ad42184b28d78d90a84a"
+    },
+    {
+      "roundIndex": 3,
+      "promptId": "wildlife:topSpeed:ratio0.5:cheetah:giraffe",
+      "category": "wildlife",
+      "metricId": "topSpeed",
+      "target": 56,
+      "promptStyle": "twice_half",
+      "promptText": "Name an animal half as fast as a Cheetah",
+      "excludedEntityIds": [
+        "cheetah"
+      ],
+      "optimalToken": "055316c195"
+    },
+    {
+      "roundIndex": 4,
+      "promptId": "science:atomicNumber:direct:rhodium",
+      "category": "science",
+      "metricId": "atomicNumber",
+      "target": 45,
+      "promptStyle": "direct",
+      "promptText": "Name an element near atomic number #45",
+      "optimalToken": "7e63a557f9e223"
+    }
+  ],
+  "2026-12-24": [
+    {
+      "roundIndex": 0,
+      "promptId": "gaming:copiesSold:direct:fallout-4",
+      "category": "gaming",
+      "metricId": "copiesSold",
+      "target": 25,
+      "promptStyle": "direct",
+      "promptText": "Name a video game with sales near 25M copies",
+      "optimalToken": "6bb9802bfe311cee21"
+    },
+    {
+      "roundIndex": 1,
+      "promptId": "landmarks:yearOpened:question:great-pyramid",
+      "category": "landmarks",
+      "metricId": "yearOpened",
+      "target": 1800,
+      "promptStyle": "question",
+      "promptText": "Which famous landmark opened in 1800?",
+      "optimalToken": "c9c257da4601c646c4c957da5e"
+    },
+    {
+      "roundIndex": 2,
+      "promptId": "geography:highestPeak:ratio2:thailand:turkey",
+      "category": "geography",
+      "metricId": "highestPeak",
+      "target": 5137,
+      "promptStyle": "twice_half",
+      "promptText": "Name a country with a peak twice as tall as Thailand's",
+      "excludedEntityIds": [
+        "thailand"
+      ],
+      "optimalToken": "ede065d16070"
+    },
+    {
+      "roundIndex": 3,
+      "promptId": "science:meltingPoint:direct:neodymium",
+      "category": "science",
+      "metricId": "meltingPoint",
+      "target": 1024,
+      "promptStyle": "direct",
+      "promptText": "Name an element that melts near 1024 C",
+      "optimalToken": "73fb0291f86f800468"
+    },
+    {
+      "roundIndex": 4,
+      "promptId": "history:eventYear:question:tesla-founded",
+      "category": "history",
+      "metricId": "eventYear",
+      "target": 2003,
+      "promptStyle": "question",
+      "promptText": "What major event or invention happened in 2003?",
+      "optimalToken": "74246700eee0e9806a266f0ca5a6e9807c2d1f2515"
+    }
+  ],
+  "2026-12-25": [
+    {
+      "roundIndex": 0,
+      "promptId": "food:calories:ratio2:white-bread:nutella",
+      "category": "food",
+      "metricId": "calories",
+      "target": 539,
+      "promptStyle": "twice_half",
+      "promptText": "Name a food with twice the calories of White Bread",
+      "excludedEntityIds": [
+        "white-bread"
+      ],
+      "optimalToken": "90ef42f70e6ad3"
+    },
+    {
+      "roundIndex": 1,
+      "promptId": "wildlife:lifespan:direct:grizzly-bear",
+      "category": "wildlife",
+      "metricId": "lifespan",
+      "target": 25,
+      "promptStyle": "direct",
+      "promptText": "Name an animal that lives about 25 years",
+      "optimalToken": "5c4989adc1da1a"
+    },
+    {
+      "roundIndex": 2,
+      "promptId": "cinema:runtime:question:gladiator",
+      "category": "cinema",
+      "metricId": "runtime",
+      "target": 155,
+      "promptStyle": "question",
+      "promptText": "Which movie runs for about 2h 35m?",
+      "optimalToken": "b3627e74"
     },
     {
       "roundIndex": 3,
@@ -574,9 +1389,8 @@
       "category": "landmarks",
       "metricId": "annualVisitors",
       "target": 2,
-      "promptStyle": "anchor_ratio",
-      "promptText": "Name a landmark with roughly HALF the annual visitors of Empire State Building (4M / yr)",
-      "styleBadge": "HALF ANCHOR",
+      "promptStyle": "twice_half",
+      "promptText": "Name a landmark with half the visitors of Empire State Building",
       "excludedEntityIds": [
         "empire-state-building"
       ],
@@ -584,1096 +1398,206 @@
     },
     {
       "roundIndex": 4,
-      "promptId": "wildlife:lifespan:classic:sea-lion",
-      "category": "wildlife",
-      "metricId": "lifespan",
-      "target": 22,
-      "promptStyle": "classic",
-      "promptText": "Name an animal with an average lifespan closest to 22 yrs",
-      "optimalToken": "4bd87501c848ffc6"
-    }
-  ],
-  "2026-12-10": [
-    {
-      "roundIndex": 0,
-      "promptId": "cinema:boxOffice:mystery:iron-man-3",
-      "category": "cinema",
-      "metricId": "boxOffice",
-      "target": 1215,
-      "promptStyle": "mystery_stat",
-      "promptText": "Pinpoint the exact movie with box office of $1,215M",
-      "styleBadge": "EXACT STAT",
-      "optimalToken": "6d9fefe3b51c656731c6"
-    },
-    {
-      "roundIndex": 1,
-      "promptId": "food:carbs:ratio2:orange:black-beans",
-      "category": "food",
-      "metricId": "carbs",
-      "target": 24,
-      "promptStyle": "anchor_ratio",
-      "promptText": "Name a food with roughly DOUBLE the carbs of Orange (12 g)",
-      "styleBadge": "DOUBLE ANCHOR",
-      "excludedEntityIds": [
-        "orange"
-      ],
-      "optimalToken": "a4f9a21f3124259dbfe3b8"
-    },
-    {
-      "roundIndex": 2,
-      "promptId": "geography:landArea:mid:uruguay:philippines:united-kingdom",
+      "promptId": "geography:landArea:question:japan",
       "category": "geography",
       "metricId": "landArea",
-      "target": 241930,
-      "promptStyle": "midpoint",
-      "promptText": "Name a country halfway in land area between Uruguay (175K km2) and Philippines (298K km2)",
-      "styleBadge": "MIDPOINT",
-      "excludedEntityIds": [
-        "uruguay",
-        "philippines"
-      ],
-      "optimalToken": "2b5285d9a7c445422f4a83c1a5c5"
-    },
-    {
-      "roundIndex": 3,
-      "promptId": "landmarks:annualVisitors:offset:statue-of-liberty:sagrada-familia",
-      "category": "landmarks",
-      "metricId": "annualVisitors",
-      "target": 4.7,
-      "promptStyle": "gap_offset",
-      "promptText": "Name a landmark with 0.4M / yr MORE than Statue of Liberty (4.3M / yr)",
-      "styleBadge": "OFFSET +",
-      "excludedEntityIds": [
-        "statue-of-liberty"
-      ],
-      "optimalToken": "3fe5b9d4b17c3b0f32fdbbc7b47933"
-    },
-    {
-      "roundIndex": 4,
-      "promptId": "wildlife:lifespan:classic:komodo-dragon",
-      "category": "wildlife",
-      "metricId": "lifespan",
-      "target": 30,
-      "promptStyle": "classic",
-      "promptText": "Name an animal with an average lifespan closest to 30 yrs",
-      "optimalToken": "b54dcfdd26d10b52b45bcdd524"
-    }
-  ],
-  "2026-12-11": [
-    {
-      "roundIndex": 0,
-      "promptId": "history:eventYear:offset:first-email:voyager-launch",
-      "category": "history",
-      "metricId": "eventYear",
-      "target": 1977,
-      "promptStyle": "gap_offset",
-      "promptText": "Name a milestone 6 years AFTER First Email Sent (1971)",
-      "styleBadge": "OFFSET +",
-      "excludedEntityIds": [
-        "first-email"
-      ],
-      "optimalToken": "12dbaff49f4d203c10cdabf39348"
-    },
-    {
-      "roundIndex": 1,
-      "promptId": "science:atomicNumber:classic:molybdenum",
-      "category": "science",
-      "metricId": "atomicNumber",
-      "target": 42,
-      "promptStyle": "classic",
-      "promptText": "Name an element with an atomic number closest to #42",
-      "optimalToken": "64b810f5f72f9d6664a2"
-    },
-    {
-      "roundIndex": 2,
-      "promptId": "gaming:copiesSold:ratio2:zelda-oot:hollow-knight",
-      "category": "gaming",
-      "metricId": "copiesSold",
-      "target": 15,
-      "promptStyle": "anchor_ratio",
-      "promptText": "Name a video game that sold roughly DOUBLE as many copies as The Legend of Zelda: Ocarina of Time (7.6M copies)",
-      "styleBadge": "DOUBLE ANCHOR",
-      "excludedEntityIds": [
-        "zelda-oot"
-      ],
-      "optimalToken": "8d8bdf71060444bc9093cf78564d"
-    },
-    {
-      "roundIndex": 3,
-      "promptId": "landmarks:annualVisitors:mid:arc-de-triomphe:christ-the-redeemer:the-shard",
-      "category": "landmarks",
-      "metricId": "annualVisitors",
-      "target": 2,
-      "promptStyle": "midpoint",
-      "promptText": "Name a landmark halfway in annual visitors between Arc de Triomphe (1.8M) and Christ the Redeemer (2.2M)",
-      "styleBadge": "MIDPOINT",
-      "excludedEntityIds": [
-        "arc-de-triomphe",
-        "christ-the-redeemer"
-      ],
-      "optimalToken": "a31e2107309cab99f0083d123d82a591b2"
-    },
-    {
-      "roundIndex": 4,
-      "promptId": "cinema:boxOffice:mystery:home-alone",
-      "category": "cinema",
-      "metricId": "boxOffice",
-      "target": 476,
-      "promptStyle": "mystery_stat",
-      "promptText": "Pinpoint the exact movie with box office of $476M",
-      "styleBadge": "EXACT STAT",
-      "optimalToken": "dc45ab9705d72e19c257"
-    }
-  ],
-  "2026-12-12": [
-    {
-      "roundIndex": 0,
-      "promptId": "food:protein:mystery:glazed-donut",
-      "category": "food",
-      "metricId": "protein",
-      "target": 5,
-      "promptStyle": "mystery_stat",
-      "promptText": "Pinpoint the exact food with protein (per 100g) of 5 g",
-      "styleBadge": "EXACT STAT",
-      "optimalToken": "c266752642"
-    },
-    {
-      "roundIndex": 1,
-      "promptId": "wildlife:lifespan:ratio2:pronghorn:emperor-penguin",
-      "category": "wildlife",
-      "metricId": "lifespan",
-      "target": 20,
-      "promptStyle": "anchor_ratio",
-      "promptText": "Name an animal that lives roughly DOUBLE as long as a Pronghorn Antelope (10 yrs)",
-      "styleBadge": "DOUBLE ANCHOR",
-      "excludedEntityIds": [
-        "pronghorn"
-      ],
-      "optimalToken": "f91fc00669"
-    },
-    {
-      "roundIndex": 2,
-      "promptId": "geography:population:offset:morocco:spain",
-      "category": "geography",
-      "metricId": "population",
-      "target": 48373000,
-      "promptStyle": "gap_offset",
-      "promptText": "Name a country with 10,533,000 MORE than Morocco (37,840,000)",
-      "styleBadge": "OFFSET +",
-      "excludedEntityIds": [
-        "morocco"
-      ],
-      "optimalToken": "6dbf5a98ec"
-    },
-    {
-      "roundIndex": 3,
-      "promptId": "science:atomicMass:classic:cobalt",
-      "category": "science",
-      "metricId": "atomicMass",
-      "target": 58.933,
-      "promptStyle": "classic",
-      "promptText": "Name an element with an atomic mass closest to 58.93 u",
-      "optimalToken": "c6769f5e55f1"
-    },
-    {
-      "roundIndex": 4,
-      "promptId": "cinema:boxOffice:mid:spirited-away:terminator-2:la-la-land",
-      "category": "cinema",
-      "metricId": "boxOffice",
-      "target": 447,
-      "promptStyle": "midpoint",
-      "promptText": "Name a movie halfway in box office between Spirited Away ($357M) and Terminator 2: Judgment Day ($520M)",
-      "styleBadge": "MIDPOINT",
-      "excludedEntityIds": [
-        "spirited-away",
-        "terminator-2"
-      ],
-      "optimalToken": "45695203d4b9978a5f74"
-    }
-  ],
-  "2026-12-13": [
-    {
-      "roundIndex": 0,
-      "promptId": "history:eventYear:offset:everest-summit:yuri-gagarin-space",
-      "category": "history",
-      "metricId": "eventYear",
-      "target": 1961,
-      "promptStyle": "gap_offset",
-      "promptText": "Name a milestone 8 years AFTER First Mount Everest Summit (1953)",
-      "styleBadge": "OFFSET +",
-      "excludedEntityIds": [
-        "everest-summit"
-      ],
-      "optimalToken": "8d7da0e445f3376e8d62b3eb4def2e60877d"
-    },
-    {
-      "roundIndex": 1,
-      "promptId": "landmarks:annualVisitors:ratio2:shanghai-tower:ulm-minster",
-      "category": "landmarks",
-      "metricId": "annualVisitors",
-      "target": 6,
-      "promptStyle": "anchor_ratio",
-      "promptText": "Name a landmark with roughly DOUBLE the annual visitors of Shanghai Tower (3M / yr)",
-      "styleBadge": "DOUBLE ANCHOR",
-      "excludedEntityIds": [
-        "shanghai-tower"
-      ],
-      "optimalToken": "347c8321a1fe11a46374962fa6fd05"
-    },
-    {
-      "roundIndex": 2,
-      "promptId": "gaming:copiesSold:classic:horizon-zero-dawn",
-      "category": "gaming",
-      "metricId": "copiesSold",
-      "target": 24,
-      "promptStyle": "classic",
-      "promptText": "Name a video game with lifetime sales closest to 24M copies",
-      "optimalToken": "2e1ee206a0827ac6240cea08ff817d9438"
-    },
-    {
-      "roundIndex": 3,
-      "promptId": "geography:landArea:mid:peru:algeria:indonesia",
-      "category": "geography",
-      "metricId": "landArea",
-      "target": 1811570,
-      "promptStyle": "midpoint",
-      "promptText": "Name a country halfway in land area between Peru (1.28M km2) and Algeria (2.38M km2)",
-      "styleBadge": "MIDPOINT",
-      "excludedEntityIds": [
-        "peru",
-        "algeria"
-      ],
-      "optimalToken": "93885576081fc6f483"
-    },
-    {
-      "roundIndex": 4,
-      "promptId": "science:atomicMass:mystery:gallium",
-      "category": "science",
-      "metricId": "atomicMass",
-      "target": 69.723,
-      "promptStyle": "mystery_stat",
-      "promptText": "Pinpoint the exact element with atomic mass of 69.72 u",
-      "styleBadge": "EXACT STAT",
-      "optimalToken": "0b3afde799b278"
-    }
-  ],
-  "2026-12-14": [
-    {
-      "roundIndex": 0,
-      "promptId": "wildlife:lifespan:ratio0.5:quarter-horse:lion",
-      "category": "wildlife",
-      "metricId": "lifespan",
-      "target": 14,
-      "promptStyle": "anchor_ratio",
-      "promptText": "Name an animal that lives roughly HALF as long as a Horse (28 yrs)",
-      "styleBadge": "HALF ANCHOR",
-      "excludedEntityIds": [
-        "quarter-horse"
-      ],
-      "optimalToken": "be3a7474"
-    },
-    {
-      "roundIndex": 1,
-      "promptId": "cinema:runtime:mystery:toy-story-3",
-      "category": "cinema",
-      "metricId": "runtime",
-      "target": 103,
-      "promptStyle": "mystery_stat",
-      "promptText": "Which movie runs for exactly 103 min?",
-      "styleBadge": "EXACT STAT",
-      "optimalToken": "82c9aa0d5b5b2f839cdb"
-    },
-    {
-      "roundIndex": 2,
-      "promptId": "food:calories:offset:white-bread:pizza",
-      "category": "food",
-      "metricId": "calories",
-      "target": 280,
-      "promptStyle": "gap_offset",
-      "promptText": "Name a food with 15 kcal MORE than White Bread (265 kcal)",
-      "styleBadge": "OFFSET +",
-      "excludedEntityIds": [
-        "white-bread"
-      ],
-      "optimalToken": "d2fe9518427f0e8acbe8"
-    },
-    {
-      "roundIndex": 3,
-      "promptId": "gaming:copiesSold:classic:super-smash-ultimate",
-      "category": "gaming",
-      "metricId": "copiesSold",
-      "target": 35,
-      "promptStyle": "classic",
-      "promptText": "Name a video game with lifetime sales closest to 35M copies",
-      "optimalToken": "5eb38e4ec37709c254ad9e0ecc3e06ce50b7fa7e"
-    },
-    {
-      "roundIndex": 4,
-      "promptId": "landmarks:height:mid:leaning-tower-pisa:taj-mahal:angkor-wat",
-      "category": "landmarks",
-      "metricId": "height",
-      "target": 65,
-      "promptStyle": "midpoint",
-      "promptText": "Name a landmark halfway in height between Leaning Tower of Pisa (57m) and Taj Mahal (73m)",
-      "styleBadge": "MIDPOINT",
-      "excludedEntityIds": [
-        "leaning-tower-pisa",
-        "taj-mahal"
-      ],
-      "optimalToken": "a32f8a2e31af44b6bb2d"
-    }
-  ],
-  "2026-12-15": [
-    {
-      "roundIndex": 0,
-      "promptId": "geography:highestPeak:ratio2:nigeria:indonesia",
-      "category": "geography",
-      "metricId": "highestPeak",
-      "target": 4884,
-      "promptStyle": "anchor_ratio",
-      "promptText": "Name a country whose highest peak is roughly DOUBLE Nigeria's (2,419 m)",
-      "styleBadge": "DOUBLE ANCHOR",
-      "excludedEntityIds": [
-        "nigeria"
-      ],
-      "optimalToken": "ecf8e874776f7bf6fc"
-    },
-    {
-      "roundIndex": 1,
-      "promptId": "history:eventYear:offset:einstein-relativity:united-nations-founded",
-      "category": "history",
-      "metricId": "eventYear",
-      "target": 1945,
-      "promptStyle": "gap_offset",
-      "promptText": "Name a milestone 40 years AFTER Einstein Special Relativity (1905)",
-      "styleBadge": "OFFSET +",
-      "excludedEntityIds": [
-        "einstein-relativity"
-      ],
-      "optimalToken": "13857ef59f13be6b1f8776e69c0cb66b198e09d56f23"
-    },
-    {
-      "roundIndex": 2,
-      "promptId": "science:atomicMass:mystery:argon",
-      "category": "science",
-      "metricId": "atomicMass",
-      "target": 39.948,
-      "promptStyle": "mystery_stat",
-      "promptText": "Pinpoint the exact element with atomic mass of 39.95 u",
-      "styleBadge": "EXACT STAT",
-      "optimalToken": "9a19c6c809"
-    },
-    {
-      "roundIndex": 3,
-      "promptId": "cinema:boxOffice:mid:schindlers-list:gladiator:raiders-of-the-lost-ark",
-      "category": "cinema",
-      "metricId": "boxOffice",
-      "target": 389,
-      "promptStyle": "midpoint",
-      "promptText": "Name a movie halfway in box office between Schindler's List ($322M) and Gladiator ($465M)",
-      "styleBadge": "MIDPOINT",
-      "excludedEntityIds": [
-        "schindlers-list",
-        "gladiator"
-      ],
-      "optimalToken": "9978b70a12f729c79c67fb1217e87f8e947ada73e6c741"
-    },
-    {
-      "roundIndex": 4,
-      "promptId": "wildlife:lifespan:classic:orangutan",
-      "category": "wildlife",
-      "metricId": "lifespan",
-      "target": 45,
-      "promptStyle": "classic",
-      "promptText": "Name an animal with an average lifespan closest to 45 yrs",
-      "optimalToken": "d3e9c120417f5fbfdafb90384a7e49b0c8f8"
-    }
-  ],
-  "2026-12-16": [
-    {
-      "roundIndex": 0,
-      "promptId": "landmarks:annualVisitors:ratio0.5:empire-state-building:the-shard",
-      "category": "landmarks",
-      "metricId": "annualVisitors",
-      "target": 2,
-      "promptStyle": "anchor_ratio",
-      "promptText": "Name a landmark with roughly HALF the annual visitors of Empire State Building (4M / yr)",
-      "styleBadge": "HALF ANCHOR",
-      "excludedEntityIds": [
-        "empire-state-building"
-      ],
-      "optimalToken": "4a963240d914b8de19802e55d40ab6d65b"
-    },
-    {
-      "roundIndex": 1,
-      "promptId": "gaming:storyHours:mystery:super-mario-odyssey",
-      "category": "gaming",
-      "metricId": "storyHours",
-      "target": 13,
-      "promptStyle": "mystery_stat",
-      "promptText": "Pinpoint the exact video game with story length of 13 hrs",
-      "styleBadge": "EXACT STAT",
-      "optimalToken": "ed84640e3415e58af8d032"
-    },
-    {
-      "roundIndex": 2,
-      "promptId": "food:protein:mid:oats:cheddar-cheese:almonds",
-      "category": "food",
-      "metricId": "protein",
-      "target": 21,
-      "promptStyle": "midpoint",
-      "promptText": "Name a food halfway in protein (per 100g) between Rolled Oats (17g) and Cheddar Cheese (25g)",
-      "styleBadge": "MIDPOINT",
-      "excludedEntityIds": [
-        "oats",
-        "cheddar-cheese"
-      ],
-      "optimalToken": "812d410e12b9db"
-    },
-    {
-      "roundIndex": 3,
-      "promptId": "cinema:runtime:classic:top-gun-maverick",
-      "category": "cinema",
-      "metricId": "runtime",
-      "target": 130,
-      "promptStyle": "classic",
-      "promptText": "Name a movie with a runtime closest to 130 min",
-      "optimalToken": "841161b509c1e72c801c7ebd5580fa2a88080f8eadb4861f68371c8ca5e6"
-    },
-    {
-      "roundIndex": 4,
-      "promptId": "history:eventYear:offset:galileo-telescope:california-gold-rush",
-      "category": "history",
-      "metricId": "eventYear",
-      "target": 1848,
-      "promptStyle": "gap_offset",
-      "promptText": "Name a milestone 239 years AFTER Galileo Improves the Telescope (1609)",
-      "styleBadge": "OFFSET +",
-      "excludedEntityIds": [
-        "galileo-telescope"
-      ],
-      "optimalToken": "9b70ae8002e234038968e78603e92a489a74c1b1"
-    }
-  ],
-  "2026-12-17": [
-    {
-      "roundIndex": 0,
-      "promptId": "science:atomicNumber:mystery:copper",
-      "category": "science",
-      "metricId": "atomicNumber",
-      "target": 29,
-      "promptStyle": "mystery_stat",
-      "promptText": "Pinpoint the exact element with atomic number of #29",
-      "styleBadge": "EXACT STAT",
-      "optimalToken": "7bd259e0e153"
-    },
-    {
-      "roundIndex": 1,
-      "promptId": "geography:highestPeak:mid:switzerland:turkey:italy",
-      "category": "geography",
-      "metricId": "highestPeak",
-      "target": 4808,
-      "promptStyle": "midpoint",
-      "promptText": "Name a country halfway in highest peak between Switzerland (4,634m) and Turkey (5,137m)",
-      "styleBadge": "MIDPOINT",
-      "excludedEntityIds": [
-        "switzerland",
-        "turkey"
-      ],
-      "optimalToken": "7aac69b7e327"
-    },
-    {
-      "roundIndex": 2,
-      "promptId": "wildlife:topSpeed:ratio0.5:ostrich:walrus",
-      "category": "wildlife",
-      "metricId": "topSpeed",
-      "target": 35,
-      "promptStyle": "anchor_ratio",
-      "promptText": "Name an animal roughly HALF as fast as a Ostrich (70 km/h)",
-      "styleBadge": "HALF ANCHOR",
-      "excludedEntityIds": [
-        "ostrich"
-      ],
-      "optimalToken": "c45cce4d59c048d1"
-    },
-    {
-      "roundIndex": 3,
-      "promptId": "landmarks:annualVisitors:offset:hagia-sophia:statue-of-liberty",
-      "category": "landmarks",
-      "metricId": "annualVisitors",
-      "target": 4.3,
-      "promptStyle": "gap_offset",
-      "promptText": "Name a landmark with 0.6M / yr MORE than Hagia Sophia (3.7M / yr)",
-      "styleBadge": "OFFSET +",
-      "excludedEntityIds": [
-        "hagia-sophia"
-      ],
-      "optimalToken": "625e0553f8d3cdcc6f1f0046e7db9adf78"
-    },
-    {
-      "roundIndex": 4,
-      "promptId": "gaming:gameReleaseYear:classic:minecraft",
-      "category": "gaming",
-      "metricId": "gameReleaseYear",
-      "target": 2011,
-      "promptStyle": "classic",
-      "promptText": "Name a video game released closest to 2011",
-      "optimalToken": "fe3036726cb7bdf5ff"
-    }
-  ],
-  "2026-12-18": [
-    {
-      "roundIndex": 0,
-      "promptId": "food:calories:offset:raisins:french-fries",
-      "category": "food",
-      "metricId": "calories",
-      "target": 312,
-      "promptStyle": "gap_offset",
-      "promptText": "Name a food with 13 kcal MORE than Raisins (299 kcal)",
-      "styleBadge": "OFFSET +",
-      "excludedEntityIds": [
-        "raisins"
-      ],
-      "optimalToken": "20dc5013b95a9c9f2cdf5806"
-    },
-    {
-      "roundIndex": 1,
-      "promptId": "cinema:releaseYear:mid:the-avengers:interstellar:iron-man-3",
-      "category": "cinema",
-      "metricId": "releaseYear",
-      "target": 2013,
-      "promptStyle": "midpoint",
-      "promptText": "Name a movie halfway in release year between The Avengers (2012) and Interstellar (2014)",
-      "styleBadge": "MIDPOINT",
-      "excludedEntityIds": [
-        "the-avengers",
-        "interstellar"
-      ],
-      "optimalToken": "1db3da338233"
-    },
-    {
-      "roundIndex": 2,
-      "promptId": "history:eventYear:classic:penicillin-discovery",
-      "category": "history",
-      "metricId": "eventYear",
-      "target": 1928,
-      "promptStyle": "classic",
-      "promptText": "Name a historical milestone or invention closest to 1928",
-      "optimalToken": "31081773be9891f2301b5c76bc8a96f927187b53"
-    },
-    {
-      "roundIndex": 3,
-      "promptId": "science:atomicMass:ratio0.5:hafnium:strontium",
-      "category": "science",
-      "metricId": "atomicMass",
-      "target": 87.62,
-      "promptStyle": "anchor_ratio",
-      "promptText": "Name an element with roughly HALF the atomic mass of Hafnium (178.49 u)",
-      "styleBadge": "HALF ANCHOR",
-      "excludedEntityIds": [
-        "hafnium"
-      ],
-      "optimalToken": "e6c962726755fdece0"
-    },
-    {
-      "roundIndex": 4,
-      "promptId": "wildlife:lifespan:mystery:bald-eagle",
-      "category": "wildlife",
-      "metricId": "lifespan",
-      "target": 28,
-      "promptStyle": "mystery_stat",
-      "promptText": "Pinpoint the exact animal with lifespan of 28 yrs",
-      "styleBadge": "EXACT STAT",
-      "optimalToken": "11885347c210dac00794"
-    }
-  ],
-  "2026-12-19": [
-    {
-      "roundIndex": 0,
-      "promptId": "gaming:storyHours:mid:cyberpunk-2077:hogwarts-legacy:pokemon-red-blue",
-      "category": "gaming",
-      "metricId": "storyHours",
-      "target": 26,
-      "promptStyle": "midpoint",
-      "promptText": "Name a video game halfway in story length between Cyberpunk 2077 (25h) and Hogwarts Legacy (27h)",
-      "styleBadge": "MIDPOINT",
-      "excludedEntityIds": [
-        "cyberpunk-2077",
-        "hogwarts-legacy"
-      ],
-      "optimalToken": "34c3f8b0b55f797c2ed1fff0b2546a3c"
-    },
-    {
-      "roundIndex": 1,
-      "promptId": "landmarks:annualVisitors:offset:us-capitol:one-world-trade",
-      "category": "landmarks",
-      "metricId": "annualVisitors",
-      "target": 3.5,
-      "promptStyle": "gap_offset",
-      "promptText": "Name a landmark with 0.5M / yr MORE than U.S. Capitol (3M / yr)",
-      "styleBadge": "OFFSET +",
-      "excludedEntityIds": [
-        "us-capitol"
-      ],
-      "optimalToken": "c6ec94a259715327cbfe"
-    },
-    {
-      "roundIndex": 2,
-      "promptId": "geography:landArea:ratio2:spain:egypt",
-      "category": "geography",
-      "metricId": "landArea",
-      "target": 995450,
-      "promptStyle": "anchor_ratio",
-      "promptText": "Name a country with roughly DOUBLE the land area of Spain (498,800 km2)",
-      "styleBadge": "DOUBLE ANCHOR",
-      "excludedEntityIds": [
-        "spain"
-      ],
-      "optimalToken": "1d90bf8890"
-    },
-    {
-      "roundIndex": 3,
-      "promptId": "cinema:runtime:mystery:the-martian",
-      "category": "cinema",
-      "metricId": "runtime",
-      "target": 144,
-      "promptStyle": "mystery_stat",
-      "promptText": "Which movie runs for exactly 144 min?",
-      "styleBadge": "EXACT STAT",
-      "optimalToken": "adb495cf3c264f50b9b48fc23f"
-    },
-    {
-      "roundIndex": 4,
-      "promptId": "food:carbs:classic:almonds",
-      "category": "food",
-      "metricId": "carbs",
-      "target": 22,
-      "promptStyle": "classic",
-      "promptText": "Name a food with closest to 22 g of carbs per 100g",
-      "optimalToken": "08102b429b84b1"
-    }
-  ],
-  "2026-12-20": [
-    {
-      "roundIndex": 0,
-      "promptId": "wildlife:lifespan:mystery:sloth",
-      "category": "wildlife",
-      "metricId": "lifespan",
-      "target": 25,
-      "promptStyle": "mystery_stat",
-      "promptText": "Pinpoint the exact animal with lifespan of 25 yrs",
-      "styleBadge": "EXACT STAT",
-      "optimalToken": "558d2868c81ebb"
-    },
-    {
-      "roundIndex": 1,
-      "promptId": "history:eventYear:mid:personal-computer-ibm:human-genome-complete:hubble-telescope",
-      "category": "history",
-      "metricId": "eventYear",
-      "target": 1990,
-      "promptStyle": "midpoint",
-      "promptText": "Name a milestone halfway in historical year between IBM Personal Computer Debuts (1981) and Human Genome Project Completed (2003)",
-      "styleBadge": "MIDPOINT",
-      "excludedEntityIds": [
-        "personal-computer-ibm",
-        "human-genome-complete"
-      ],
-      "optimalToken": "0b118983939d42111e10869a949f1708"
-    },
-    {
-      "roundIndex": 2,
-      "promptId": "science:atomicMass:ratio2:chlorine:germanium",
-      "category": "science",
-      "metricId": "atomicMass",
-      "target": 72.63,
-      "promptStyle": "anchor_ratio",
-      "promptText": "Name an element with roughly DOUBLE the atomic mass of Chlorine (35.45 u)",
-      "styleBadge": "DOUBLE ANCHOR",
-      "excludedEntityIds": [
-        "chlorine"
-      ],
-      "optimalToken": "c08e091d5a199681d2"
-    },
-    {
-      "roundIndex": 3,
-      "promptId": "geography:population:offset:france:iran",
-      "category": "geography",
-      "metricId": "population",
-      "target": 89809000,
-      "promptStyle": "gap_offset",
-      "promptText": "Name a country with 21,639,000 MORE than France (68,170,000)",
-      "styleBadge": "OFFSET +",
-      "excludedEntityIds": [
-        "france"
-      ],
-      "optimalToken": "3c5270f8"
-    },
-    {
-      "roundIndex": 4,
-      "promptId": "gaming:storyHours:classic:skyrim",
-      "category": "gaming",
-      "metricId": "storyHours",
-      "target": 34,
-      "promptStyle": "classic",
-      "promptText": "Name a video game whose main story takes closest to 34 hrs",
-      "optimalToken": "037eb63885e4"
-    }
-  ],
-  "2026-12-21": [
-    {
-      "roundIndex": 0,
-      "promptId": "landmarks:height:ratio2:atomium:marina-bay-sands",
-      "category": "landmarks",
-      "metricId": "height",
-      "target": 207,
-      "promptStyle": "anchor_ratio",
-      "promptText": "Name a landmark roughly DOUBLE the height of Atomium (102 m)",
-      "styleBadge": "DOUBLE ANCHOR",
-      "excludedEntityIds": [
-        "atomium"
-      ],
-      "optimalToken": "6d701033f2eccbbc79704721f5eb8aa5"
-    },
-    {
-      "roundIndex": 1,
-      "promptId": "cinema:releaseYear:offset:coco:bohemian-rhapsody",
-      "category": "cinema",
-      "metricId": "releaseYear",
-      "target": 2018,
-      "promptStyle": "gap_offset",
-      "promptText": "Name a movie 1 year AFTER Coco (2017)",
-      "styleBadge": "OFFSET +",
-      "excludedEntityIds": [
-        "coco"
-      ],
-      "optimalToken": "b9b5b1e9233a2270edb2b2e92539317fb1fed3d6c6"
-    },
-    {
-      "roundIndex": 2,
-      "promptId": "food:calories:mystery:white-bread",
-      "category": "food",
-      "metricId": "calories",
-      "target": 265,
-      "promptStyle": "mystery_stat",
-      "promptText": "Which food has exactly 265 kcal per 100g?",
-      "styleBadge": "EXACT STAT",
-      "optimalToken": "8f6ee9d801b7665a857fec"
-    },
-    {
-      "roundIndex": 3,
-      "promptId": "history:eventYear:mid:penicillin-discovery:dna-double-helix:world-war-ii-begins",
-      "category": "history",
-      "metricId": "eventYear",
-      "target": 1939,
-      "promptStyle": "midpoint",
-      "promptText": "Name a milestone halfway in historical year between Discovery of Penicillin (1928) and DNA Double Helix Discovered (1953)",
-      "styleBadge": "MIDPOINT",
-      "excludedEntityIds": [
-        "penicillin-discovery",
-        "dna-double-helix"
-      ],
-      "optimalToken": "553de631dae367b84867f53c9ba47db65b2c97"
-    },
-    {
-      "roundIndex": 4,
-      "promptId": "science:atomicMass:classic:zirconium",
-      "category": "science",
-      "metricId": "atomicMass",
-      "target": 91.224,
-      "promptStyle": "classic",
-      "promptText": "Name an element with an atomic mass closest to 91.22 u",
-      "optimalToken": "14ac0c079d3793951b"
-    }
-  ],
-  "2026-12-22": [
-    {
-      "roundIndex": 0,
-      "promptId": "wildlife:lifespan:ratio2:deer:red-kangaroo",
-      "category": "wildlife",
-      "metricId": "lifespan",
-      "target": 22,
-      "promptStyle": "anchor_ratio",
-      "promptText": "Name an animal that lives roughly DOUBLE as long as a White-Tailed Deer (11 yrs)",
-      "styleBadge": "DOUBLE ANCHOR",
-      "excludedEntityIds": [
-        "deer"
-      ],
-      "optimalToken": "b3779e9230e71455"
-    },
-    {
-      "roundIndex": 1,
-      "promptId": "geography:landArea:offset:hungary:greece",
-      "category": "geography",
-      "metricId": "landArea",
-      "target": 128900,
-      "promptStyle": "gap_offset",
-      "promptText": "Name a country with 38,370 km2 MORE than Hungary (90,530 km2)",
-      "styleBadge": "OFFSET +",
-      "excludedEntityIds": [
-        "hungary"
-      ],
-      "optimalToken": "a4c374083c48"
-    },
-    {
-      "roundIndex": 2,
-      "promptId": "gaming:storyHours:mystery:terraria",
-      "category": "gaming",
-      "metricId": "storyHours",
-      "target": 51,
-      "promptStyle": "mystery_stat",
-      "promptText": "Pinpoint the exact video game with story length of 51 hrs",
-      "styleBadge": "EXACT STAT",
-      "optimalToken": "e3a21b0d6a29849a"
-    },
-    {
-      "roundIndex": 3,
-      "promptId": "science:atomicMass:mid:argon:manganese:titanium",
-      "category": "science",
-      "metricId": "atomicMass",
-      "target": 47.867,
-      "promptStyle": "midpoint",
-      "promptText": "Name a element halfway in atomic mass between Argon (39.9u) and Manganese (54.9u)",
-      "styleBadge": "MIDPOINT",
-      "excludedEntityIds": [
-        "argon",
-        "manganese"
-      ],
-      "optimalToken": "e657293360cbacbb"
-    },
-    {
-      "roundIndex": 4,
-      "promptId": "landmarks:annualVisitors:classic:buckingham-palace",
-      "category": "landmarks",
-      "metricId": "annualVisitors",
-      "target": 1.5,
-      "promptStyle": "classic",
-      "promptText": "Name a landmark attracting closest to 1.5M / yr visitors",
-      "optimalToken": "5040f93fc7c779b84b40bf2cc7cd77bb47"
-    }
-  ],
-  "2026-12-23": [
-    {
-      "roundIndex": 0,
-      "promptId": "history:eventYear:offset:sputnik-launch:apollo-11-moon",
-      "category": "history",
-      "metricId": "eventYear",
-      "target": 1969,
-      "promptStyle": "gap_offset",
-      "promptText": "Name a milestone 12 years AFTER Launch of Sputnik 1 (1957)",
-      "styleBadge": "OFFSET +",
-      "excludedEntityIds": [
-        "sputnik-launch"
-      ],
-      "optimalToken": "ce6f90af5fec5676862a9aa454e5"
-    },
-    {
-      "roundIndex": 1,
-      "promptId": "food:calories:ratio0.5:peanuts:pizza",
-      "category": "food",
-      "metricId": "calories",
-      "target": 280,
-      "promptStyle": "anchor_ratio",
-      "promptText": "Name a food with roughly HALF the calories of Peanuts (567 kcal) per 100g",
-      "styleBadge": "HALF ANCHOR",
-      "excludedEntityIds": [
-        "peanuts"
-      ],
-      "optimalToken": "1c69a45d8ce83fcf057f"
-    },
-    {
-      "roundIndex": 2,
-      "promptId": "cinema:boxOffice:classic:shrek-2",
-      "category": "cinema",
-      "metricId": "boxOffice",
-      "target": 932,
-      "promptStyle": "classic",
-      "promptText": "Name a movie with worldwide box office closest to $932M",
-      "optimalToken": "13e4a3ef973d67"
-    },
-    {
-      "roundIndex": 3,
-      "promptId": "wildlife:topSpeed:mystery:alligator",
-      "category": "wildlife",
-      "metricId": "topSpeed",
-      "target": 32,
-      "promptStyle": "mystery_stat",
-      "promptText": "Which animal tops out at exactly 32 km/h?",
-      "styleBadge": "EXACT STAT",
-      "optimalToken": "d314a969498535ebd8"
-    },
-    {
-      "roundIndex": 4,
-      "promptId": "science:meltingPoint:mid:scandium:chromium:thorium",
-      "category": "science",
-      "metricId": "meltingPoint",
-      "target": 1750,
-      "promptStyle": "midpoint",
-      "promptText": "Name a element halfway in melting point between Scandium (1541C) and Chromium (1907C)",
-      "styleBadge": "MIDPOINT",
-      "excludedEntityIds": [
-        "scandium",
-        "chromium"
-      ],
-      "optimalToken": "c84e6a2d49cfec"
-    }
-  ],
-  "2026-12-24": [
-    {
-      "roundIndex": 0,
-      "promptId": "gaming:storyHours:ratio0.5:the-last-of-us-2:super-mario-64",
-      "category": "gaming",
-      "metricId": "storyHours",
-      "target": 12,
-      "promptStyle": "anchor_ratio",
-      "promptText": "Name a game roughly HALF the story length of The Last of Us Part II (24 hrs)",
-      "styleBadge": "HALF ANCHOR",
-      "excludedEntityIds": [
-        "the-last-of-us-2"
-      ],
-      "optimalToken": "4798d5cfd1025d53"
-    },
-    {
-      "roundIndex": 1,
-      "promptId": "landmarks:yearOpened:offset:lincoln-memorial:empire-state-building",
-      "category": "landmarks",
-      "metricId": "yearOpened",
-      "target": 1931,
-      "promptStyle": "gap_offset",
-      "promptText": "Name a landmark 9 years AFTER Lincoln Memorial (1922)",
-      "styleBadge": "OFFSET +",
-      "excludedEntityIds": [
-        "lincoln-memorial"
-      ],
-      "optimalToken": "768c818dfa0c5a146599d69ee4141a0d6891f1"
-    },
-    {
-      "roundIndex": 2,
-      "promptId": "geography:population:mystery:ecuador",
-      "category": "geography",
-      "metricId": "population",
-      "target": 18190000,
-      "promptStyle": "mystery_stat",
-      "promptText": "Pinpoint the exact country with population of 18,190,000",
-      "styleBadge": "EXACT STAT",
-      "optimalToken": "c5defad7584e79"
-    },
-    {
-      "roundIndex": 3,
-      "promptId": "science:meltingPoint:mid:arsenic:gold:germanium",
-      "category": "science",
-      "metricId": "meltingPoint",
-      "target": 938.3,
-      "promptStyle": "midpoint",
-      "promptText": "Name a element halfway in melting point between Arsenic (817C) and Gold (1064C)",
-      "styleBadge": "MIDPOINT",
-      "excludedEntityIds": [
-        "arsenic",
-        "gold"
-      ],
-      "optimalToken": "e240242f78d7bbb3f0"
-    },
-    {
-      "roundIndex": 4,
-      "promptId": "history:eventYear:classic:model-t-ford",
-      "category": "history",
-      "metricId": "eventYear",
-      "target": 1908,
-      "promptStyle": "classic",
-      "promptText": "Name a historical milestone or invention closest to 1908",
-      "optimalToken": "ab118bf336cf1f3fb80995fa"
-    }
-  ],
-  "2026-12-25": [
-    {
-      "roundIndex": 0,
-      "promptId": "food:protein:ratio0.5:peanuts:popcorn",
-      "category": "food",
-      "metricId": "protein",
-      "target": 13,
-      "promptStyle": "anchor_ratio",
-      "promptText": "Name a food with roughly HALF the protein of Peanuts (26 g)",
-      "styleBadge": "HALF ANCHOR",
-      "excludedEntityIds": [
-        "peanuts"
-      ],
-      "optimalToken": "11a65e359227c4"
-    },
-    {
-      "roundIndex": 1,
-      "promptId": "wildlife:lifespan:offset:hippopotamus:humpback-whale",
-      "category": "wildlife",
-      "metricId": "lifespan",
-      "target": 50,
-      "promptStyle": "gap_offset",
-      "promptText": "Name a animal with 5 yrs LONGER than Hippopotamus (45 yrs)",
-      "styleBadge": "OFFSET +",
-      "excludedEntityIds": [
-        "hippopotamus"
-      ],
-      "optimalToken": "947f61310eeefdb39f"
-    },
-    {
-      "roundIndex": 2,
-      "promptId": "cinema:runtime:mid:iron-man-3:terminator-2:black-panther",
-      "category": "cinema",
-      "metricId": "runtime",
-      "target": 134,
-      "promptStyle": "midpoint",
-      "promptText": "Name a movie halfway in runtime between Iron Man 3 (130m) and Terminator 2: Judgment Day (137m)",
-      "styleBadge": "MIDPOINT",
-      "excludedEntityIds": [
-        "iron-man-3",
-        "terminator-2"
-      ],
-      "optimalToken": "a167555434bac0d2b567545a25"
-    },
-    {
-      "roundIndex": 3,
-      "promptId": "landmarks:height:mystery:great-pyramid",
-      "category": "landmarks",
-      "metricId": "height",
-      "target": 139,
-      "promptStyle": "mystery_stat",
-      "promptText": "Which landmark stands exactly 139 m tall?",
-      "styleBadge": "EXACT STAT",
-      "optimalToken": "784d0867f78e99fb75460867ef"
-    },
-    {
-      "roundIndex": 4,
-      "promptId": "geography:population:classic:uzbekistan",
-      "category": "geography",
-      "metricId": "population",
-      "target": 36412000,
-      "promptStyle": "classic",
-      "promptText": "Name a country with a population closest to 36,412,000",
-      "optimalToken": "44c90345c64696d048c5"
+      "target": 364555,
+      "promptStyle": "question",
+      "promptText": "Which country covers about 365K km2?",
+      "optimalToken": "cd9427cb55"
     }
   ],
   "2026-12-26": [
     {
       "roundIndex": 0,
-      "promptId": "science:atomicNumber:mystery:gallium",
+      "promptId": "science:meltingPoint:direct:cerium",
       "category": "science",
-      "metricId": "atomicNumber",
-      "target": 31,
-      "promptStyle": "mystery_stat",
-      "promptText": "Pinpoint the exact element with atomic number of #31",
-      "styleBadge": "EXACT STAT",
-      "optimalToken": "3eecf1baac6474"
+      "metricId": "meltingPoint",
+      "target": 795,
+      "promptStyle": "direct",
+      "promptText": "Name an element that melts near 795 C",
+      "optimalToken": "4c564b56c6c2"
     },
     {
       "roundIndex": 1,
-      "promptId": "history:eventYear:offset:edison-light-bulb:penicillin-discovery",
+      "promptId": "history:eventYear:question:chernobyl-disaster",
       "category": "history",
       "metricId": "eventYear",
-      "target": 1928,
-      "promptStyle": "gap_offset",
-      "promptText": "Name a milestone 49 years AFTER Edison Practical Light Bulb (1879)",
-      "styleBadge": "OFFSET +",
+      "target": 1986,
+      "promptStyle": "question",
+      "promptText": "What major event or invention happened in 1986?",
+      "optimalToken": "505d7e95c1c6fd1a47007786d4c0e41f4657"
+    },
+    {
+      "roundIndex": 2,
+      "promptId": "gaming:storyHours:ratio0.5:red-dead-2:mass-effect-2",
+      "category": "gaming",
+      "metricId": "storyHours",
+      "target": 25,
+      "promptStyle": "twice_half",
+      "promptText": "Name a game half as long as Red Dead Redemption 2",
       "excludedEntityIds": [
-        "edison-light-bulb"
+        "red-dead-2"
       ],
-      "optimalToken": "251e11d5aa8e9754240d5ad0a89c905f330e7df5"
+      "optimalToken": "b80fb404359a278ba843ec5978d5"
+    },
+    {
+      "roundIndex": 3,
+      "promptId": "food:protein:ratio2:dark-chocolate:granola",
+      "category": "food",
+      "metricId": "protein",
+      "target": 10,
+      "promptStyle": "twice_half",
+      "promptText": "Name a food with twice the protein of Dark Chocolate",
+      "excludedEntityIds": [
+        "dark-chocolate"
+      ],
+      "optimalToken": "db9094914f1210"
+    },
+    {
+      "roundIndex": 4,
+      "promptId": "cinema:releaseYear:direct:home-alone",
+      "category": "cinema",
+      "metricId": "releaseYear",
+      "target": 1990,
+      "promptStyle": "direct",
+      "promptText": "Name a movie released around 1990",
+      "optimalToken": "78318faaa1a30a246623"
+    }
+  ],
+  "2026-12-27": [
+    {
+      "roundIndex": 0,
+      "promptId": "landmarks:yearOpened:direct:lincoln-memorial",
+      "category": "landmarks",
+      "metricId": "yearOpened",
+      "target": 1922,
+      "promptStyle": "direct",
+      "promptText": "Name a famous landmark built around 1922",
+      "optimalToken": "576cc37ac8f547b04e78c87eddf840f9"
+    },
+    {
+      "roundIndex": 1,
+      "promptId": "geography:highestPeak:question:australia",
+      "category": "geography",
+      "metricId": "highestPeak",
+      "target": 2228,
+      "promptStyle": "question",
+      "promptText": "Which country's tallest peak is near 2,228 m?",
+      "optimalToken": "bb37649834bfff01a3"
+    },
+    {
+      "roundIndex": 2,
+      "promptId": "wildlife:topSpeed:ratio0.5:ostrich:green-iguana",
+      "category": "wildlife",
+      "metricId": "topSpeed",
+      "target": 35,
+      "promptStyle": "twice_half",
+      "promptText": "Name an animal half as fast as a Ostrich",
+      "excludedEntityIds": [
+        "ostrich"
+      ],
+      "optimalToken": "ae5ec2bf35c54b3bb541"
+    },
+    {
+      "roundIndex": 3,
+      "promptId": "gaming:storyHours:ratio0.5:red-dead-2:ghost-of-tsushima",
+      "category": "gaming",
+      "metricId": "storyHours",
+      "target": 25,
+      "promptStyle": "twice_half",
+      "promptText": "Name a game half as long as Red Dead Redemption 2",
+      "excludedEntityIds": [
+        "red-dead-2"
+      ],
+      "optimalToken": "7df5444af060d7c56db91c17bd2f"
+    },
+    {
+      "roundIndex": 4,
+      "promptId": "cinema:boxOffice:direct:the-martian",
+      "category": "cinema",
+      "metricId": "boxOffice",
+      "target": 630,
+      "promptStyle": "direct",
+      "promptText": "Name a movie that grossed near $630M",
+      "optimalToken": "a1b97215242ce1c8a4a871"
+    }
+  ],
+  "2026-12-28": [
+    {
+      "roundIndex": 0,
+      "promptId": "science:atomicNumber:ratio2:copper:cerium",
+      "category": "science",
+      "metricId": "atomicNumber",
+      "target": 58,
+      "promptStyle": "twice_half",
+      "promptText": "Name an element with twice the atomic number of Copper",
+      "excludedEntityIds": [
+        "copper"
+      ],
+      "optimalToken": "596bed16d3ff"
+    },
+    {
+      "roundIndex": 1,
+      "promptId": "history:eventYear:question:suez-canal-opens",
+      "category": "history",
+      "metricId": "eventYear",
+      "target": 1869,
+      "promptStyle": "question",
+      "promptText": "What major event or invention happened in 1869?",
+      "optimalToken": "e32699d377b31656e0768fda68be145ff730aaf3838d6f66"
+    },
+    {
+      "roundIndex": 2,
+      "promptId": "food:protein:direct:tofu",
+      "category": "food",
+      "metricId": "protein",
+      "target": 8,
+      "promptStyle": "direct",
+      "promptText": "Name a food with about 8 g protein per 100g",
+      "optimalToken": "c9e02f88457da50bc6"
+    },
+    {
+      "roundIndex": 3,
+      "promptId": "cinema:runtime:question:casino-royale",
+      "category": "cinema",
+      "metricId": "runtime",
+      "target": 144,
+      "promptStyle": "question",
+      "promptText": "Which movie runs for about 2h 24m?",
+      "optimalToken": "aeffdae63f6d0079baffc0eb3c"
+    },
+    {
+      "roundIndex": 4,
+      "promptId": "geography:highestPeak:question:malaysia",
+      "category": "geography",
+      "metricId": "highestPeak",
+      "target": 4095,
+      "promptStyle": "question",
+      "promptText": "Which country's tallest peak is near 4,095 m?",
+      "optimalToken": "41145b91c99ada15"
+    }
+  ],
+  "2026-12-29": [
+    {
+      "roundIndex": 0,
+      "promptId": "wildlife:topSpeed:direct:goat",
+      "category": "wildlife",
+      "metricId": "topSpeed",
+      "target": 24,
+      "promptStyle": "direct",
+      "promptText": "Name an animal with a top speed near 24 km/h",
+      "optimalToken": "f1fa543b7b6fd1a2eb"
+    },
+    {
+      "roundIndex": 1,
+      "promptId": "landmarks:annualVisitors:question:trevi-fountain",
+      "category": "landmarks",
+      "metricId": "annualVisitors",
+      "target": 10.5,
+      "promptStyle": "question",
+      "promptText": "Which landmark draws about 10.5M visitors/yr?",
+      "optimalToken": "9a4a39461b89bedb834e205913c2"
     },
     {
       "roundIndex": 2,
@@ -1681,9 +1605,8 @@
       "category": "gaming",
       "metricId": "storyHours",
       "target": 26,
-      "promptStyle": "anchor_ratio",
-      "promptText": "Name a game roughly DOUBLE the story length of Super Mario Odyssey (13 hrs)",
-      "styleBadge": "DOUBLE ANCHOR",
+      "promptStyle": "twice_half",
+      "promptText": "Name a game twice as long as Super Mario Odyssey",
       "excludedEntityIds": [
         "super-mario-odyssey"
       ],
@@ -1691,358 +1614,136 @@
     },
     {
       "roundIndex": 3,
-      "promptId": "food:calories:mid:bagel:milk-chocolate:popcorn",
-      "category": "food",
-      "metricId": "calories",
-      "target": 387,
-      "promptStyle": "midpoint",
-      "promptText": "Name a food halfway in calories (per 100g) between Plain Bagel (257kcal) and Milk Chocolate (535kcal)",
-      "styleBadge": "MIDPOINT",
-      "excludedEntityIds": [
-        "bagel",
-        "milk-chocolate"
-      ],
-      "optimalToken": "cdf3f1624e726b"
-    },
-    {
-      "roundIndex": 4,
-      "promptId": "cinema:releaseYear:classic:the-avengers",
-      "category": "cinema",
-      "metricId": "releaseYear",
-      "target": 2012,
-      "promptStyle": "classic",
-      "promptText": "Name a movie released closest to 2012",
-      "optimalToken": "25d4741eab4fe5"
-    }
-  ],
-  "2026-12-27": [
-    {
-      "roundIndex": 0,
-      "promptId": "landmarks:annualVisitors:mystery:mount-rushmore",
-      "category": "landmarks",
-      "metricId": "annualVisitors",
-      "target": 2.4,
-      "promptStyle": "mystery_stat",
-      "promptText": "Pinpoint the exact landmark with annual visitors of 2.4M / yr",
-      "styleBadge": "EXACT STAT",
-      "optimalToken": "2ad74d54af09cecb2cc85d5da149"
-    },
-    {
-      "roundIndex": 1,
-      "promptId": "geography:landArea:ratio0.5:bolivia:france",
-      "category": "geography",
-      "metricId": "landArea",
-      "target": 547557,
-      "promptStyle": "anchor_ratio",
-      "promptText": "Name a country with roughly HALF the land area of Bolivia (1,083,300 km2)",
-      "styleBadge": "HALF ANCHOR",
-      "excludedEntityIds": [
-        "bolivia"
-      ],
-      "optimalToken": "8ecefe6c1745"
-    },
-    {
-      "roundIndex": 2,
-      "promptId": "wildlife:lifespan:classic:lion",
-      "category": "wildlife",
-      "metricId": "lifespan",
-      "target": 14,
-      "promptStyle": "classic",
-      "promptText": "Name an animal with an average lifespan closest to 14 yrs",
-      "optimalToken": "3e2dc37d"
-    },
-    {
-      "roundIndex": 3,
-      "promptId": "gaming:copiesSold:offset:the-last-of-us-2:half-life-2",
-      "category": "gaming",
-      "metricId": "copiesSold",
-      "target": 12,
-      "promptStyle": "gap_offset",
-      "promptText": "Name a video game with 2M copies MORE than The Last of Us Part II (10M copies)",
-      "styleBadge": "OFFSET +",
-      "excludedEntityIds": [
-        "the-last-of-us-2"
-      ],
-      "optimalToken": "c49f47431d0ec6c7d1cb11"
-    },
-    {
-      "roundIndex": 4,
-      "promptId": "cinema:boxOffice:mid:bohemian-rhapsody:harry-potter-sorcerers-stone:the-lion-king",
-      "category": "cinema",
-      "metricId": "boxOffice",
-      "target": 968,
-      "promptStyle": "midpoint",
-      "promptText": "Name a movie halfway in box office between Bohemian Rhapsody ($910M) and Harry Potter and the Sorcerer's Stone ($1.02B)",
-      "styleBadge": "MIDPOINT",
-      "excludedEntityIds": [
-        "bohemian-rhapsody",
-        "harry-potter-sorcerers-stone"
-      ],
-      "optimalToken": "d5fb74115166fad694e0705a52"
-    }
-  ],
-  "2026-12-28": [
-    {
-      "roundIndex": 0,
-      "promptId": "science:atomicMass:mystery:bromine",
-      "category": "science",
-      "metricId": "atomicMass",
-      "target": 79.904,
-      "promptStyle": "mystery_stat",
-      "promptText": "Pinpoint the exact element with atomic mass of 79.9 u",
-      "styleBadge": "EXACT STAT",
-      "optimalToken": "6f1b56e5f89bd8"
-    },
-    {
-      "roundIndex": 1,
-      "promptId": "history:eventYear:offset:watt-steam-engine:mendeleev-periodic-table",
+      "promptId": "history:eventYear:direct:bluetooth-launched",
       "category": "history",
       "metricId": "eventYear",
-      "target": 1869,
-      "promptStyle": "gap_offset",
-      "promptText": "Name a milestone 100 years AFTER James Watt Steam Engine (1769)",
-      "styleBadge": "OFFSET +",
-      "excludedEntityIds": [
-        "watt-steam-engine"
-      ],
-      "optimalToken": "4db82061d92dafe44ee83668c620aded59ae13412d13d6d4"
-    },
-    {
-      "roundIndex": 2,
-      "promptId": "food:calories:mid:bagel:honey:pizza",
-      "category": "food",
-      "metricId": "calories",
-      "target": 280,
-      "promptStyle": "midpoint",
-      "promptText": "Name a food halfway in calories (per 100g) between Plain Bagel (257kcal) and Honey (304kcal)",
-      "styleBadge": "MIDPOINT",
-      "excludedEntityIds": [
-        "bagel",
-        "honey"
-      ],
-      "optimalToken": "a84ae70838cb7c9ab15c"
-    },
-    {
-      "roundIndex": 3,
-      "promptId": "cinema:boxOffice:ratio2:knives-out:casino-royale",
-      "category": "cinema",
-      "metricId": "boxOffice",
-      "target": 616,
-      "promptStyle": "anchor_ratio",
-      "promptText": "Name a movie that earned roughly DOUBLE the box office of Knives Out ($312M)",
-      "styleBadge": "DOUBLE ANCHOR",
-      "excludedEntityIds": [
-        "knives-out"
-      ],
-      "optimalToken": "770c3ba7e69ee138630c21aae5"
+      "target": 1999,
+      "promptStyle": "direct",
+      "promptText": "Name a historical event or invention near 1999",
+      "optimalToken": "b427ff263eb861b3a67eee2a37b165a7a33f"
     },
     {
       "roundIndex": 4,
-      "promptId": "geography:population:classic:south-africa",
-      "category": "geography",
-      "metricId": "population",
-      "target": 60414000,
-      "promptStyle": "classic",
-      "promptText": "Name a country with a population closest to 60,414,000",
-      "optimalToken": "89f15e340e2fcea290ef4029"
-    }
-  ],
-  "2026-12-29": [
-    {
-      "roundIndex": 0,
-      "promptId": "wildlife:weight:mystery:great-white-shark",
-      "category": "wildlife",
-      "metricId": "weight",
-      "target": 1100,
-      "promptStyle": "mystery_stat",
-      "promptText": "Pinpoint the exact animal with body weight of 1100 kg",
-      "styleBadge": "EXACT STAT",
-      "optimalToken": "49e0896bd4731a"
-    },
-    {
-      "roundIndex": 1,
-      "promptId": "landmarks:annualVisitors:ratio2:tokyo-tower:leaning-tower-pisa",
-      "category": "landmarks",
-      "metricId": "annualVisitors",
-      "target": 5,
-      "promptStyle": "anchor_ratio",
-      "promptText": "Name a landmark with roughly DOUBLE the annual visitors of Tokyo Tower (2.5M / yr)",
-      "styleBadge": "DOUBLE ANCHOR",
-      "excludedEntityIds": [
-        "tokyo-tower"
-      ],
-      "optimalToken": "506a97ccc9fd150b507889cfdab60a475f7e"
-    },
-    {
-      "roundIndex": 2,
-      "promptId": "gaming:copiesSold:mid:pokemon-red-blue:red-dead-2:witcher-3",
-      "category": "gaming",
-      "metricId": "copiesSold",
-      "target": 50,
-      "promptStyle": "midpoint",
-      "promptText": "Name a video game halfway in copies sold between Pokemon Red & Blue (31M) and Red Dead Redemption 2 (67M)",
-      "styleBadge": "MIDPOINT",
-      "excludedEntityIds": [
-        "pokemon-red-blue",
-        "red-dead-2"
-      ],
-      "optimalToken": "912e7d9915a5e80c8e"
-    },
-    {
-      "roundIndex": 3,
-      "promptId": "history:eventYear:offset:gutenberg-press:french-revolution",
-      "category": "history",
-      "metricId": "eventYear",
-      "target": 1789,
-      "promptStyle": "gap_offset",
-      "promptText": "Name a milestone 349 years AFTER Gutenberg Printing Press (1440)",
-      "styleBadge": "OFFSET +",
-      "excludedEntityIds": [
-        "gutenberg-press"
-      ],
-      "optimalToken": "f7ed8bd16e6b4749ecf189db707f0b5cef"
-    },
-    {
-      "roundIndex": 4,
-      "promptId": "geography:landArea:classic:philippines",
+      "promptId": "geography:landArea:ratio0.5:chile:norway",
       "category": "geography",
       "metricId": "landArea",
-      "target": 298170,
-      "promptStyle": "classic",
-      "promptText": "Name a country with a land area closest to 298,170 km2",
-      "optimalToken": "e806fc236d8261a2ee13ee"
+      "target": 365268,
+      "promptStyle": "twice_half",
+      "promptText": "Name a country half the size of Chile",
+      "excludedEntityIds": [
+        "chile"
+      ],
+      "optimalToken": "1bff70f68875"
     }
   ],
   "2026-12-30": [
     {
       "roundIndex": 0,
-      "promptId": "food:carbs:mystery:sweet-corn",
+      "promptId": "food:calories:direct:granola",
       "category": "food",
-      "metricId": "carbs",
-      "target": 19,
-      "promptStyle": "mystery_stat",
-      "promptText": "Pinpoint the exact food with carbs (per 100g) of 19 g",
-      "styleBadge": "EXACT STAT",
-      "optimalToken": "92e8f676092e74f88be9"
+      "metricId": "calories",
+      "target": 471,
+      "promptStyle": "direct",
+      "promptText": "Name a food with about 471 kcal per 100g",
+      "optimalToken": "667fb5a8f2fd31"
     },
     {
       "roundIndex": 1,
-      "promptId": "cinema:boxOffice:mid:the-batman:spider-man:et-extra-terrestrial",
+      "promptId": "cinema:boxOffice:ratio2:toy-story:et-extra-terrestrial",
       "category": "cinema",
       "metricId": "boxOffice",
       "target": 792,
-      "promptStyle": "midpoint",
-      "promptText": "Name a movie halfway in box office between The Batman ($772M) and Spider-Man ($825M)",
-      "styleBadge": "MIDPOINT",
+      "promptStyle": "twice_half",
+      "promptText": "Name a movie that earned twice as much as Toy Story",
       "excludedEntityIds": [
-        "the-batman",
-        "spider-man"
+        "toy-story"
       ],
-      "optimalToken": "86189e9807844518d600de87059d4c058115a2a1"
+      "optimalToken": "fc58b07b7dc46bfbac40f0647fdd62e6fb558c42"
     },
     {
       "roundIndex": 2,
-      "promptId": "science:meltingPoint:offset:boron:iridium",
+      "promptId": "science:atomicMass:question:magnesium",
       "category": "science",
-      "metricId": "meltingPoint",
-      "target": 2446,
-      "promptStyle": "gap_offset",
-      "promptText": "Name a element with 370 C HOTTER than Boron (2076 C)",
-      "styleBadge": "OFFSET +",
-      "excludedEntityIds": [
-        "boron"
-      ],
-      "optimalToken": "b3a680ff2f3d00"
+      "metricId": "atomicMass",
+      "target": 24.305,
+      "promptStyle": "question",
+      "promptText": "Which element has an atomic mass near 24 u?",
+      "optimalToken": "0e8d11ec9a039b7316"
     },
     {
       "roundIndex": 3,
-      "promptId": "geography:highestPeak:ratio0.5:ethiopia:israel",
+      "promptId": "geography:highestPeak:question:egypt",
       "category": "geography",
       "metricId": "highestPeak",
-      "target": 2236,
-      "promptStyle": "anchor_ratio",
-      "promptText": "Name a country whose highest peak is roughly HALF Ethiopia's (4,550 m)",
-      "styleBadge": "HALF ANCHOR",
-      "excludedEntityIds": [
-        "ethiopia"
-      ],
-      "optimalToken": "59550680c9d6"
+      "target": 2629,
+      "promptStyle": "question",
+      "promptText": "Which country's tallest peak is near 2,629 m?",
+      "optimalToken": "931c49d91e"
     },
     {
       "roundIndex": 4,
-      "promptId": "landmarks:height:classic:hoover-dam",
+      "promptId": "landmarks:yearOpened:direct:tower-bridge",
       "category": "landmarks",
-      "metricId": "height",
-      "target": 221,
-      "promptStyle": "classic",
-      "promptText": "Name a famous landmark standing closest to 221 m tall",
-      "optimalToken": "5d613d89cce0fb1f4c7b"
+      "metricId": "yearOpened",
+      "target": 1894,
+      "promptStyle": "direct",
+      "promptText": "Name a famous landmark built around 1894",
+      "optimalToken": "9eca9a8f04140b1c9bd98287"
     }
   ],
   "2026-12-31": [
     {
       "roundIndex": 0,
-      "promptId": "history:eventYear:classic:morse-telegraph",
+      "promptId": "history:eventYear:question:wifi-released",
       "category": "history",
       "metricId": "eventYear",
-      "target": 1844,
-      "promptStyle": "classic",
-      "promptText": "Name a historical milestone or invention closest to 1844",
-      "optimalToken": "58885154cc56d3c6419a4c5dc003c7"
+      "target": 1997,
+      "promptStyle": "question",
+      "promptText": "What major event or invention happened in 1997?",
+      "optimalToken": "dc75c3d342e54b1ccc67cad342e15f"
     },
     {
       "roundIndex": 1,
-      "promptId": "wildlife:lifespan:mid:lion:domestic-cat:jaguar",
+      "promptId": "wildlife:topSpeed:direct:platypus",
       "category": "wildlife",
-      "metricId": "lifespan",
-      "target": 15,
-      "promptStyle": "midpoint",
-      "promptText": "Name a animal halfway in lifespan between Lion (14y) and House Cat (16y)",
-      "styleBadge": "MIDPOINT",
-      "excludedEntityIds": [
-        "lion",
-        "domestic-cat"
-      ],
-      "optimalToken": "239eedd3b411"
+      "metricId": "topSpeed",
+      "target": 35,
+      "promptStyle": "direct",
+      "promptText": "Name an animal with a top speed near 35 km/h",
+      "optimalToken": "740afdcfef91744b6f15"
     },
     {
       "roundIndex": 2,
-      "promptId": "gaming:storyHours:offset:pubg:red-dead-2",
+      "promptId": "gaming:storyHours:ratio0.5:pokemon-red-blue:super-mario-odyssey",
       "category": "gaming",
       "metricId": "storyHours",
-      "target": 50,
-      "promptStyle": "gap_offset",
-      "promptText": "Name a video game with 10 hrs LONGER than PUBG: Battlegrounds (40 hrs)",
-      "styleBadge": "OFFSET +",
+      "target": 13,
+      "promptStyle": "twice_half",
+      "promptText": "Name a game half as long as Pokemon Red & Blue",
       "excludedEntityIds": [
-        "pubg"
+        "pokemon-red-blue"
       ],
-      "optimalToken": "4adf910dc04310c00d90"
+      "optimalToken": "fc5980a125c80125e90dd6"
     },
     {
       "roundIndex": 3,
-      "promptId": "cinema:runtime:mystery:harry-potter-sorcerers-stone",
+      "promptId": "cinema:releaseYear:question:iron-man-3",
       "category": "cinema",
-      "metricId": "runtime",
-      "target": 152,
-      "promptStyle": "mystery_stat",
-      "promptText": "Which movie runs for exactly 152 min?",
-      "styleBadge": "EXACT STAT",
-      "optimalToken": "cf8aee9b425a6802cb87f1931e0c7f17d49e9ebcb934452e3bac8ab4"
+      "metricId": "releaseYear",
+      "target": 2013,
+      "promptStyle": "question",
+      "promptText": "Which movie came out in 2013?",
+      "optimalToken": "79d93964e659"
     },
     {
       "roundIndex": 4,
-      "promptId": "landmarks:annualVisitors:ratio2:space-needle:chichen-itza",
+      "promptId": "landmarks:annualVisitors:direct:brooklyn-bridge",
       "category": "landmarks",
       "metricId": "annualVisitors",
-      "target": 2.6,
-      "promptStyle": "anchor_ratio",
-      "promptText": "Name a landmark with roughly DOUBLE the annual visitors of Space Needle (1.3M / yr)",
-      "styleBadge": "DOUBLE ANCHOR",
-      "excludedEntityIds": [
-        "space-needle"
-      ],
-      "optimalToken": "3686c4eaa4060a722e84"
+      "target": 6,
+      "promptStyle": "direct",
+      "promptText": "Name a landmark with about 6M visitors/yr",
+      "optimalToken": "e687ba0373052886b18faf0d74063c"
     }
   ]
 }

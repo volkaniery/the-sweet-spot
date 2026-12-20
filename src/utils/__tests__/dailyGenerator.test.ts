@@ -82,8 +82,8 @@ describe('Datasets & Deterministic Daily Generator (8 Rotating Topics)', () => {
       }
     }
 
-    // All 8 topics and all 6 styles appear naturally over time
+    // All 8 topics and all 3 natural styles appear over time
     expect(seenCategories.size).toBe(8);
-    expect(seenStyles.size).toBeGreaterThanOrEqual(5);
+    expect(seenStyles.size).toBe(3);
   });
 });
