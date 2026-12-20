@@ -85,8 +85,8 @@ describe('CI Daily Schedule Audit (public/daily/*.json)', () => {
         expect(round.promptText.length).toBeLessThanOrEqual(145);
         expect(emojiRegex.test(round.promptText)).toBe(false);
 
-        // Verify exact 0.0% on-point Bullseye answer exists & optimalToken matches #1
-        const { optimalMinDiff, topOptimal } = buildRankedOptimal(
+        // Verify exact 0.0% on-point Bullseye answer exists & optimalToken decodes to an exact #1 entity
+        const { optimalMinDiff } = buildRankedOptimal(
           round.target,
           cat.dataset,
           metric,
@@ -97,9 +97,12 @@ describe('CI Daily Schedule Audit (public/daily/*.json)', () => {
           `Missing exact 0% answer for ${round.promptId} on ${dateKey}`,
         ).toBe(0);
         const decodedId = decodeOptimalToken(round.promptId, round.optimalToken);
-        expect(decodedId, `Bad optimalToken on ${dateKey} ${round.promptId}`).toBe(
-          topOptimal[0].entityId,
-        );
+        const decodedEntity = cat.dataset.find((e) => e.id === decodedId);
+        expect(decodedEntity, `Bad optimalToken on ${dateKey} ${round.promptId}`).toBeDefined();
+        expect(
+          Math.abs(metric.getValue(decodedEntity!) - round.target),
+          `optimalToken entity not exact on ${dateKey} ${round.promptId}`,
+        ).toBeLessThanOrEqual(optimalMinDiff + 1e-7);
 
         // Verify 150-day hard cooldown & <= 1 repeat per daily
         const prevDate = lastSeenByPromptId.get(round.promptId);

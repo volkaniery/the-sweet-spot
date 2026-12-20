@@ -13,7 +13,7 @@ interface EntitySearchProps {
   onAutoLockCandidateChange: (entity: AnyEntity | null) => void;
 }
 
-/* Free-text blind input with inline typo autocorrect (no dropdown, never auto-submits a typo) */
+/* Free-text input with forgiving inline autocorrect (waits for user confirm) + clear failed-answer feedback */
 export function EntitySearch({
   category,
   shotNumber,
@@ -24,34 +24,44 @@ export function EntitySearch({
 }: EntitySearchProps) {
   const catConfig = CATEGORY_CONFIG[category];
   const [query, setQuery] = useState('');
-  const [submitAttempted, setSubmitAttempted] = useState(false);
+  const [failedFlash, setFailedFlash] = useState(false);
+  const [shakeCount, setShakeCount] = useState(0);
 
   const inputRef = useRef<HTMLInputElement | null>(null);
 
   useEffect(() => {
     setQuery('');
-    setSubmitAttempted(false);
+    setFailedFlash(false);
     const id = window.setTimeout(() => {
       inputRef.current?.focus();
     }, 30);
     return () => window.clearTimeout(id);
   }, [category, shotNumber]);
 
-  const excludedIds = useMemo(() => {
-    const ids = new Set(
-      placedShots
-        .map((s) => s.entityId)
-        .filter((id): id is string => Boolean(id)),
-    );
-    if (excludedEntityIds) {
-      for (const id of excludedEntityIds) ids.add(id);
-    }
-    return ids;
-  }, [excludedEntityIds, placedShots]);
+  const guessedIds = useMemo(
+    () =>
+      new Set(
+        placedShots
+          .map((s) => s.entityId)
+          .filter((id): id is string => Boolean(id)),
+      ),
+    [placedShots],
+  );
+
+  const anchorIds = useMemo(
+    () => new Set(excludedEntityIds ?? []),
+    [excludedEntityIds],
+  );
+
+  const allExcludedIds = useMemo(() => {
+    const merged = new Set(guessedIds);
+    for (const id of anchorIds) merged.add(id);
+    return merged;
+  }, [anchorIds, guessedIds]);
 
   const resolution = useMemo(
-    () => resolveAutocorrectEntity(catConfig.dataset, query, excludedIds),
-    [catConfig.dataset, excludedIds, query],
+    () => resolveAutocorrectEntity(catConfig.dataset, query, allExcludedIds),
+    [allExcludedIds, catConfig.dataset, query],
   );
 
   // On timeout, auto-try submitting whatever exact or autocorrectable answer is in the box
@@ -64,10 +74,17 @@ export function EntitySearch({
     return () => onAutoLockCandidateChange(null);
   }, [onAutoLockCandidateChange, resolution]);
 
+  const triggerFailureFeedback = () => {
+    setFailedFlash(true);
+    setShakeCount((c) => c + 1);
+    retroAudio.playMiss();
+    inputRef.current?.focus();
+  };
+
   const applyCorrection = (entity: AnyEntity) => {
     retroAudio.playSelect();
     setQuery(entity.name);
-    setSubmitAttempted(false);
+    setFailedFlash(false);
     inputRef.current?.focus();
   };
 
@@ -77,12 +94,11 @@ export function EntitySearch({
       return;
     }
     if (resolution.status === 'corrected') {
-      // Apply the inline autocorrect without submitting so the player sees & confirms it
+      // Fix the typo inline and wait for user confirmation
       applyCorrection(resolution.entity);
       return;
     }
-    setSubmitAttempted(true);
-    retroAudio.playMiss();
+    triggerFailureFeedback();
   };
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
@@ -97,47 +113,57 @@ export function EntitySearch({
     }
   };
 
-  const buttonDisabled = resolution.status === 'empty' || resolution.status === 'excluded';
+  const isFailedState =
+    failedFlash && (resolution.status === 'none' || resolution.status === 'excluded');
+
   const buttonLabel =
-    resolution.status === 'corrected' ? 'APPLY CORRECTION' : 'CONFIRM';
+    resolution.status === 'corrected' ? 'FIX & REVIEW' : 'CONFIRM';
+
+  const isExcludedAnchor =
+    resolution.status === 'excluded' && anchorIds.has(resolution.entity.id);
 
   return (
     <div className="space-y-2.5">
-      {/* Header row with fixed height (zero shift) */}
+      {/* Header row with fixed height (zero layout shift) */}
       <div className="flex items-center justify-between h-5 text-xs text-[var(--text-secondary)]">
         <span className="tracking-wider">SHOT {shotNumber} / 3</span>
         {resolution.status === 'exact' && (
-          <span className="text-[var(--state-correct)] truncate max-w-[230px]">
-            MATCH: {resolution.entity.name}
+          <span className="text-[var(--state-correct)] truncate max-w-[240px]">
+            READY: {resolution.entity.name}
           </span>
         )}
       </div>
 
-      {/* Free-type input (no suggestion dropdown) */}
-      <input
-        ref={inputRef}
-        type="text"
-        value={query}
-        onChange={(e) => {
-          setQuery(e.target.value);
-          setSubmitAttempted(false);
-        }}
-        onKeyDown={handleKeyDown}
-        placeholder={catConfig.placeholder}
-        autoComplete="off"
-        autoCorrect="off"
-        spellCheck={false}
-        aria-label={`Shot ${shotNumber} answer`}
-        className={`pixel-input w-full px-3 py-3 text-sm bg-[var(--bg-panel-solid)] border-2 ${
-          resolution.status === 'exact'
-            ? 'border-[var(--state-correct)] text-[var(--text-primary)]'
-            : resolution.status === 'corrected'
-              ? 'border-[var(--state-warn)] text-[var(--text-primary)]'
-              : 'border-[var(--border-pixel)] text-[var(--text-primary)]'
-        } placeholder:text-[var(--text-muted)]`}
-      />
+      {/* Free-type input with failed-answer shake & border feedback */}
+      <div key={shakeCount} className={isFailedState ? 'animate-micro-shake' : ''}>
+        <input
+          ref={inputRef}
+          type="text"
+          value={query}
+          onChange={(e) => {
+            setQuery(e.target.value);
+            setFailedFlash(false);
+          }}
+          onKeyDown={handleKeyDown}
+          placeholder={catConfig.placeholder}
+          autoComplete="off"
+          autoCorrect="off"
+          spellCheck={false}
+          aria-invalid={isFailedState}
+          aria-label={`Shot ${shotNumber} answer`}
+          className={`pixel-input w-full px-3 py-3 text-sm bg-[var(--bg-panel-solid)] border-2 ${
+            isFailedState || resolution.status === 'excluded'
+              ? 'border-[var(--state-wrong)] text-[var(--text-primary)]'
+              : resolution.status === 'exact'
+                ? 'border-[var(--state-correct)] text-[var(--text-primary)]'
+                : resolution.status === 'corrected'
+                  ? 'border-[var(--state-warn)] text-[var(--text-primary)]'
+                  : 'border-[var(--border-pixel)] text-[var(--text-primary)]'
+          } placeholder:text-[var(--text-muted)]`}
+        />
+      </div>
 
-      {/* Reserved fixed-height inline autocorrect / feedback row (zero layout shift) */}
+      {/* Reserved fixed-height inline autocorrect / failure feedback row (zero shift) */}
       <div
         className="h-7 flex items-center justify-between gap-2 text-xs"
         aria-live="polite"
@@ -145,7 +171,7 @@ export function EntitySearch({
         {resolution.status === 'corrected' ? (
           <>
             <span className="text-[var(--state-warn)] truncate">
-              DID YOU MEAN: <strong>{resolution.entity.name}</strong>?
+              AUTOCORRECT -&gt; <strong>{resolution.entity.name}</strong>
             </span>
             <button
               type="button"
@@ -157,11 +183,13 @@ export function EntitySearch({
           </>
         ) : resolution.status === 'excluded' ? (
           <span className="text-[var(--state-wrong)] truncate">
-            ALREADY USED: {resolution.entity.name}
+            {isExcludedAnchor
+              ? `${resolution.entity.name} IS IN THE PROMPT — PICK ANOTHER`
+              : `ALREADY GUESSED ${resolution.entity.name} — TRY ANOTHER`}
           </span>
-        ) : submitAttempted && resolution.status === 'none' ? (
-          <span className="text-[var(--state-wrong)]">
-            NO MATCHING {catConfig.entityNoun.toUpperCase()} FOUND
+        ) : isFailedState ? (
+          <span className="text-[var(--state-wrong)] truncate">
+            NOT RECOGNIZED — CHECK SPELLING OR TRY ANOTHER {catConfig.entityNoun.toUpperCase()}
           </span>
         ) : (
           <span className="text-[11px] text-[var(--text-muted)]">
@@ -172,7 +200,7 @@ export function EntitySearch({
 
       <button
         type="button"
-        disabled={buttonDisabled}
+        disabled={resolution.status === 'empty'}
         onClick={handleAction}
         className={`pixel-btn w-full py-3 text-xs sm:text-sm tracking-widest font-bold ${
           resolution.status === 'corrected'

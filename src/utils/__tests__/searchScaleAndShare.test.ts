@@ -1,6 +1,10 @@
 import { describe, expect, it } from 'vitest';
+import { ANIMALS } from '../../data/animals';
 import { COUNTRIES } from '../../data/countries';
 import { ELEMENTS } from '../../data/elements';
+import { FOODS } from '../../data/foods';
+import { LANDMARKS } from '../../data/landmarks';
+import { MOVIES } from '../../data/movies';
 import { generateDailyPuzzle } from '../dailyGenerator';
 import {
   findExactAvailableEntity,
@@ -30,12 +34,47 @@ describe('Fuzzy Autocomplete, Symmetric-Log Number Line & Share Guardrails', () 
     expect(findExactAvailableEntity(COUNTRIES, 'Germany', excluded)).toBeNull();
     expect(findExactAvailableEntity(COUNTRIES, 'Atlantis', new Set())).toBeNull();
 
-    // Autocorrect catches phonetic/typo guesses (e.g. crypton -> Krypton) without matching gibberish
+    // Autocorrect catches phonetic/typo/plural/article guesses without matching gibberish
     const kryptonFix = resolveAutocorrectEntity(ELEMENTS, 'crypton', new Set());
     expect(kryptonFix.status).toBe('corrected');
-    if (kryptonFix.status === 'corrected') {
-      expect(kryptonFix.entity.id).toBe('krypton');
-    }
+    if (kryptonFix.status === 'corrected') expect(kryptonFix.entity.id).toBe('krypton');
+
+    // Quaker parrot / monk parraket / quaker parot
+    const quakerExact = resolveAutocorrectEntity(ANIMALS, 'quaker parrot', new Set());
+    expect(quakerExact.status).toBe('exact');
+    if (quakerExact.status === 'exact') expect(quakerExact.entity.id).toBe('monk-parakeet');
+
+    const monkTypo = resolveAutocorrectEntity(ANIMALS, 'monk parraket', new Set());
+    expect(monkTypo.status).toBe('corrected');
+    if (monkTypo.status === 'corrected') expect(monkTypo.entity.id).toBe('monk-parakeet');
+
+    const quakerTypo = resolveAutocorrectEntity(ANIMALS, 'quaker parot', new Set());
+    expect(quakerTypo.status).toBe('corrected');
+    if (quakerTypo.status === 'corrected') expect(quakerTypo.entity.id).toBe('monk-parakeet');
+
+    // Phonetic, plural, partial, and article-stripped matches across categories
+    const elefantFix = resolveAutocorrectEntity(ANIMALS, 'elefant', new Set());
+    expect(elefantFix.status).toBe('corrected');
+    if (elefantFix.status === 'corrected') expect(elefantFix.entity.id).toBe('african-elephant');
+
+    const tigersPlural = resolveAutocorrectEntity(ANIMALS, 'tigers', new Set());
+    expect(tigersPlural.status).toBe('exact');
+
+    const godfatherNoThe = resolveAutocorrectEntity(MOVIES, 'godfather', new Set());
+    expect(godfatherNoThe.status).toBe('exact');
+
+    const statueLiberty = resolveAutocorrectEntity(LANDMARKS, 'statue liberty', new Set());
+    expect(statueLiberty.status).toBe('exact');
+    if (statueLiberty.status === 'exact') expect(statueLiberty.entity.id).toBe('statue-of-liberty');
+
+    const statueTypo = resolveAutocorrectEntity(LANDMARKS, 'statue libery', new Set());
+    expect(statueTypo.status).toBe('corrected');
+    if (statueTypo.status === 'corrected') expect(statueTypo.entity.id).toBe('statue-of-liberty');
+
+    const brocoliFix = resolveAutocorrectEntity(FOODS, 'brocoli', new Set());
+    expect(brocoliFix.status).toBe('corrected');
+    if (brocoliFix.status === 'corrected') expect(brocoliFix.entity.id).toBe('broccoli');
+
     expect(resolveAutocorrectEntity(ELEMENTS, 'xyzqwert', new Set()).status).toBe(
       'none',
     );

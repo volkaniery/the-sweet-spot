@@ -54,5 +54,9 @@ export const LANDMARKS: LandmarkEntity[] = [
   { id: 'flatiron-building', name: 'Flatiron Building', height: 87, yearOpened: 1902, annualVisitors: 2.0 },
   { id: 'us-capitol', name: 'U.S. Capitol', aliases: ['Capitol Building'], height: 88, yearOpened: 1800, annualVisitors: 3.0 },
   { id: 'westminster-abbey', name: 'Westminster Abbey', height: 69, yearOpened: 1269, annualVisitors: 1.9 },
-  { id: 'st-basils-cathedral', name: "St. Basil's Cathedral", height: 48, yearOpened: 1561, annualVisitors: 1.2 },
+  { id: 'st-basils-cathedral', name: "St. Basil's Cathedral", aliases: ['St Basils'], height: 48, yearOpened: 1561, annualVisitors: 1.2 },
+  { id: 'stonehenge', name: 'Stonehenge', height: 7, yearOpened: 1800, annualVisitors: 1.3 },
+  { id: 'machu-picchu', name: 'Machu Picchu', height: 12, yearOpened: 1450, annualVisitors: 1.5 },
+  { id: 'sydney-harbour-bridge', name: 'Sydney Harbour Bridge', height: 134, yearOpened: 1932, annualVisitors: 4.5 },
+  { id: 'neuschwanstein', name: 'Neuschwanstein Castle', aliases: ['Neuschwanstein'], height: 65, yearOpened: 1886, annualVisitors: 1.4 },
 ];
