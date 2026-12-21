@@ -267,7 +267,15 @@ async function resolveFromWikidata(
     if (category === 'gaming') {
       if (!p31.has('Q7889')) continue;
       const releaseYear = readWdYear(claims, ['P577']);
-      if (metricId === 'gameReleaseYear' && releaseYear && releaseYear >= 1970) {
+      const unitsRaw = readWdQuantity(claims, 'P2664');
+      const copiesSold =
+        unitsRaw && unitsRaw >= 50_000
+          ? Math.round((unitsRaw / 1_000_000) * 10) / 10
+          : Number.NaN;
+      const valid =
+        (metricId === 'gameReleaseYear' && releaseYear !== undefined && releaseYear >= 1970) ||
+        (metricId === 'copiesSold' && Number.isFinite(copiesSold) && copiesSold > 0);
+      if (valid) {
         return {
           found: true,
           source: 'wikidata',
@@ -276,8 +284,8 @@ async function resolveFromWikidata(
             name: label,
             familiarity: 65,
             coreTarget: false,
-            releaseYear,
-            copiesSold: Number.NaN,
+            releaseYear: releaseYear ?? Number.NaN,
+            copiesSold,
             storyHours: Number.NaN,
           },
         };
@@ -311,11 +319,19 @@ async function resolveFromWikidata(
     }
 
     if (category === 'landmarks') {
-      const height = readWdQuantity(claims, 'P2048');
-      const yearOpened = readWdYear(claims, ['P1619', 'P571']);
+      // Reject human biographies (Q5)
+      if (p31.has('Q5')) continue;
+      const heightRaw = readWdQuantity(claims, 'P2048') ?? readWdQuantity(claims, 'P2044');
+      const yearOpened = readWdYear(claims, ['P1619', 'P571', 'P580']);
+      const visitorsRaw = readWdQuantity(claims, 'P1174');
+      const annualVisitors =
+        visitorsRaw && visitorsRaw >= 10_000
+          ? Math.round((visitorsRaw / 1_000_000) * 100) / 100
+          : Number.NaN;
       const valid =
-        (metricId === 'height' && height !== undefined && height >= 5 && height <= 1000) ||
-        (metricId === 'yearOpened' && yearOpened !== undefined && yearOpened >= -3000);
+        (metricId === 'height' && heightRaw !== undefined && heightRaw >= 3 && heightRaw <= 9000) ||
+        (metricId === 'yearOpened' && yearOpened !== undefined && yearOpened >= -3500) ||
+        (metricId === 'annualVisitors' && Number.isFinite(annualVisitors) && annualVisitors > 0);
       if (!valid) continue;
 
       return {
@@ -326,9 +342,9 @@ async function resolveFromWikidata(
           name: label,
           familiarity: 65,
           coreTarget: false,
-          height: height ? Math.round(height) : Number.NaN,
+          height: heightRaw ? Math.round(heightRaw) : Number.NaN,
           yearOpened: yearOpened ?? Number.NaN,
-          annualVisitors: Number.NaN,
+          annualVisitors,
         },
       };
     }

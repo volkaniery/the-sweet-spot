@@ -129,7 +129,20 @@ async function querySparql(sparql, label) {
  *   extra Wikidata aliases and familiarity without overriding verified core stats.
  * - Deduplicates harvested entries by normalized name.
  */
-function mergeEntities(coreList, extraList) {
+function loadExistingJson(category) {
+  const p = path.join(OUT_DIR, `${category}.json`);
+  if (!fs.existsSync(p)) return [];
+  try {
+    const data = JSON.parse(fs.readFileSync(p, 'utf8'));
+    return Array.isArray(data) ? data : [];
+  } catch {
+    return [];
+  }
+}
+
+function mergeEntities(coreList, extraList, category) {
+  const existingSaved = category ? loadExistingJson(category) : [];
+  const allExtras = [...existingSaved, ...extraList];
   const merged = coreList.map((e, idx) => ({
     ...e,
     aliases: [...(e.aliases ?? [])],
@@ -148,7 +161,7 @@ function mergeEntities(coreList, extraList) {
 
   const usedIds = new Set(merged.map((e) => e.id));
 
-  for (const ext of extraList) {
+  for (const ext of allExtras) {
     const nk = normKey(ext.name);
     if (!nk) continue;
     const existing = byNorm.get(nk);
@@ -164,6 +177,21 @@ function mergeEntities(coreList, extraList) {
       }
       if (typeof ext.familiarity === 'number' && ext.familiarity > (existing.familiarity ?? 0)) {
         existing.familiarity = ext.familiarity;
+      }
+      // Backfill any missing numeric metrics from secondary queries without overriding verified values
+      for (const [k, v] of Object.entries(ext)) {
+        if (
+          k !== 'id' &&
+          k !== 'name' &&
+          k !== 'aliases' &&
+          k !== 'familiarity' &&
+          k !== 'coreTarget' &&
+          typeof v === 'number' &&
+          Number.isFinite(v) &&
+          existing[k] === undefined
+        ) {
+          existing[k] = v;
+        }
       }
       continue;
     }
@@ -200,8 +228,6 @@ SELECT ?item ?itemLabel
   (MAX(?pop) AS ?population)
   (MAX(?area) AS ?landArea)
   (MAX(?elev) AS ?highestPeak)
-  (MAX(?sitelinks) AS ?fam)
-  (GROUP_CONCAT(DISTINCT ?alt; separator="|") AS ?alts)
 WHERE {
   { ?item wdt:P31 wd:Q3624078. }
   UNION
@@ -212,14 +238,10 @@ WHERE {
   ?item wdt:P1082 ?pop.
   ?item wdt:P2046 ?area.
   OPTIONAL { ?item wdt:P610/wdt:P2044 ?elev. }
-  ?item wikibase:sitelinks ?sitelinks.
-  FILTER(?sitelinks >= 40)
-  OPTIONAL { ?item skos:altLabel ?alt. FILTER(LANG(?alt) = "en") }
   SERVICE wikibase:label { bd:serviceParam wikibase:language "en". }
 }
 GROUP BY ?item ?itemLabel
-ORDER BY DESC(?fam)
-LIMIT 320
+LIMIT 360
 `;
   const rows = await querySparql(sparql, 'countries');
   const extras = [];
@@ -228,8 +250,8 @@ LIMIT 320
     const population = parseNum(r, 'population');
     const landArea = parseNum(r, 'landArea');
     const highestPeak = parseNum(r, 'highestPeak');
-    const fam = parseNum(r, 'fam') ?? 50;
-    if (!name || !population || population < 1000 || !landArea || landArea < 1) continue;
+    const fam = parseNum(r, 'fam') ?? 65;
+    if (!name || !population || population < 500 || !landArea || landArea < 0.4) continue;
     const entry = {
       id: slugify('wd-co', name),
       name,
@@ -243,94 +265,126 @@ LIMIT 320
     }
     extras.push(entry);
   }
-  return mergeEntities(COUNTRIES, extras);
+  return mergeEntities(COUNTRIES, extras, 'geography');
 }
 
 /* ============================================================================
- * 2. CINEMA (Top ~1,000 films via Wikidata)
+ * 2. CINEMA (~2,000+ films via Wikidata: box-office hits + award-winning classics)
  * ========================================================================== */
 async function harvestMovies() {
-  const sparql = `
-SELECT ?item ?itemLabel
-  (MIN(YEAR(?pub)) AS ?releaseYear)
-  (MAX(?dur) AS ?runtime)
-  (MAX(?bo) AS ?boxOfficeRaw)
-  (MAX(?sitelinks) AS ?fam)
-WHERE {
-  ?item wdt:P2142 ?bo.
-  FILTER(?bo >= 10000000 && ?bo <= 4000000000)
-  ?item wdt:P31 wd:Q11424.
-  ?item wikibase:sitelinks ?sitelinks.
-  FILTER(?sitelinks >= 30)
-  ?item wdt:P577 ?pub.
-  OPTIONAL { ?item wdt:P2047 ?dur. FILTER(?dur >= 45 && ?dur <= 360) }
+  const sparqlBoxOffice = `
+SELECT ?item ?itemLabel ?pub ?dur ?bo WHERE {
+  {
+    SELECT DISTINCT ?item WHERE {
+      ?item wdt:P2142 ?b; wdt:P31 wd:Q11424.
+      FILTER(?b >= 8000000 && ?b <= 4000000000)
+    }
+    LIMIT 1800
+  }
+  ?item wdt:P2142 ?bo; wdt:P577 ?pub.
+  OPTIONAL { ?item wdt:P2047 ?dur. }
   SERVICE wikibase:label { bd:serviceParam wikibase:language "en". }
 }
-GROUP BY ?item ?itemLabel
-LIMIT 1200
+LIMIT 3200
 `;
-  const rows = await querySparql(sparql, 'cinema');
+  const sparqlOscar = `
+SELECT ?item ?itemLabel ?pub ?dur WHERE {
+  {
+    SELECT DISTINCT ?item WHERE {
+      VALUES ?aw { wd:Q102427 wd:Q103360 wd:Q106291 wd:Q1011547 }
+      ?item wdt:P166 ?aw; wdt:P31 wd:Q11424.
+    }
+    LIMIT 800
+  }
+  ?item wdt:P577 ?pub.
+  OPTIONAL { ?item wdt:P2047 ?dur. }
+  SERVICE wikibase:label { bd:serviceParam wikibase:language "en". }
+}
+LIMIT 1600
+`;
+  const rowsA = await querySparql(sparqlBoxOffice, 'cinema-bo');
+  await sleep(600);
+  const rowsB = await querySparql(sparqlOscar, 'cinema-oscars');
   const extras = [];
-  for (const r of rows) {
+  for (const r of [...rowsA, ...rowsB]) {
     const name = cleanLabel(r.itemLabel?.value);
-    const releaseYear = parseNum(r, 'releaseYear');
-    const runtime = parseNum(r, 'runtime');
-    const boRaw = parseNum(r, 'boxOfficeRaw');
-    const fam = parseNum(r, 'fam') ?? 45;
-    if (!name || !releaseYear || releaseYear < 1900 || releaseYear > 2026) continue;
+    const pubStr = r.pub?.value;
+    const releaseYear = pubStr ? Number(String(pubStr).slice(0, 4)) : undefined;
+    const runtime = parseNum(r, 'dur');
+    const boRaw = parseNum(r, 'bo');
+    if (!name || !releaseYear || !Number.isFinite(releaseYear) || releaseYear < 1900 || releaseYear > 2026) continue;
     const entry = {
       id: slugify('wd-mv', name),
       name,
-      aliases: parseAliases(r.alts?.value, name),
-      familiarity: Math.round(fam),
+      familiarity: 60,
       releaseYear: Math.round(releaseYear),
     };
     if (runtime && runtime >= 45 && runtime <= 360) {
       entry.runtime = Math.round(runtime);
     }
-    if (boRaw && boRaw >= 1_000_000) {
+    if (boRaw && boRaw >= 1_000_000 && boRaw <= 4_000_000_000) {
       entry.boxOffice = Math.round(boRaw / 1_000_000);
     }
     extras.push(entry);
   }
-  return mergeEntities(MOVIES, extras);
+  return mergeEntities(MOVIES, extras, 'cinema');
 }
 
 /* ============================================================================
- * 3. GAMING (Top ~800 video games via Wikidata)
+ * 3. GAMING (~1,000+ video games via Wikidata: units-sold + major platforms)
  * ========================================================================== */
 async function harvestGames() {
-  const sparql = `
-SELECT ?item ?itemLabel
-  (MIN(YEAR(?pub)) AS ?releaseYear)
-  (MAX(?sitelinks) AS ?fam)
-WHERE {
-  ?item wdt:P166 ?award.
-  ?item wdt:P31 wd:Q7889.
-  ?item wikibase:sitelinks ?sitelinks.
-  FILTER(?sitelinks >= 18)
+  const sparqlSold = `
+SELECT ?item ?itemLabel ?pub ?sold WHERE {
+  {
+    SELECT DISTINCT ?item WHERE {
+      ?item wdt:P2664 ?s; wdt:P31 wd:Q7889.
+      FILTER(?s >= 100000)
+    }
+    LIMIT 800
+  }
+  ?item wdt:P2664 ?sold; wdt:P577 ?pub.
+  SERVICE wikibase:label { bd:serviceParam wikibase:language "en". }
+}
+LIMIT 1600
+`;
+  const sparqlPlatforms = `
+SELECT ?item ?itemLabel ?pub WHERE {
+  {
+    SELECT DISTINCT ?item WHERE {
+      VALUES ?plat { wd:Q19610114 wd:Q63184502 }
+      ?item wdt:P400 ?plat; wdt:P31 wd:Q7889.
+    }
+    LIMIT 900
+  }
   ?item wdt:P577 ?pub.
   SERVICE wikibase:label { bd:serviceParam wikibase:language "en". }
 }
-GROUP BY ?item ?itemLabel
-LIMIT 900
+LIMIT 1600
 `;
-  const rows = await querySparql(sparql, 'gaming');
+  const rowsSold = await querySparql(sparqlSold, 'gaming-sold');
+  await sleep(600);
+  const rowsPlat = await querySparql(sparqlPlatforms, 'gaming-platforms');
+
   const extras = [];
-  for (const r of rows) {
+  for (const r of [...rowsSold, ...rowsPlat]) {
     const name = cleanLabel(r.itemLabel?.value);
-    const releaseYear = parseNum(r, 'releaseYear');
-    const fam = parseNum(r, 'fam') ?? 30;
-    if (!name || !releaseYear || releaseYear < 1970 || releaseYear > 2026) continue;
-    extras.push({
+    const pubStr = r.pub?.value;
+    const releaseYear = pubStr ? Number(String(pubStr).slice(0, 4)) : undefined;
+    const unitsSold = parseNum(r, 'sold');
+    if (!name || !releaseYear || !Number.isFinite(releaseYear) || releaseYear < 1970 || releaseYear > 2026) continue;
+    const entry = {
       id: slugify('wd-gm', name),
       name,
-      aliases: parseAliases(r.alts?.value, name),
-      familiarity: Math.round(fam),
+      familiarity: unitsSold ? 85 : 55,
       releaseYear: Math.round(releaseYear),
-    });
+    };
+    if (unitsSold && unitsSold >= 100_000) {
+      entry.copiesSold = Math.round((unitsSold / 1_000_000) * 10) / 10;
+    }
+    extras.push(entry);
   }
-  return mergeEntities(VIDEO_GAMES, extras);
+  return mergeEntities(VIDEO_GAMES, extras, 'gaming');
 }
 
 /* ============================================================================
@@ -464,131 +518,179 @@ const CURATED_WILDLIFE_EXTRAS = [
 ];
 
 async function harvestWildlife() {
-  const sparql = `
-SELECT ?item ?itemLabel
-  (MAX(?life) AS ?lifespan)
-  (MAX(?mass) AS ?weight)
-  (MAX(?spd) AS ?speed)
-  (MAX(?sitelinks) AS ?fam)
-WHERE {
+  const sparqlLife = `
+SELECT ?item ?itemLabel ?life ?mass ?spd WHERE {
+  {
+    SELECT DISTINCT ?item WHERE {
+      ?item wdt:P2250 ?l; wdt:P31 wd:Q16521.
+      FILTER(?l >= 1 && ?l <= 250)
+    }
+    LIMIT 600
+  }
   ?item wdt:P2250 ?life.
-  FILTER(?life >= 1 && ?life <= 250)
-  ?item wdt:P31 wd:Q16521.
-  ?item wikibase:sitelinks ?sitelinks.
-  FILTER(?sitelinks >= 25)
-  OPTIONAL { ?item wdt:P2067 ?mass. FILTER(?mass > 0.001 && ?mass <= 200000) }
-  OPTIONAL { ?item wdt:P2052 ?spd. FILTER(?spd > 1 && ?spd <= 400) }
+  OPTIONAL { ?item wdt:P2067 ?mass. }
+  OPTIONAL { ?item wdt:P2052 ?spd. }
   SERVICE wikibase:label { bd:serviceParam wikibase:language "en". }
 }
-GROUP BY ?item ?itemLabel
-LIMIT 700
+LIMIT 1200
 `;
-  const rows = await querySparql(sparql, 'wildlife');
+  const sparqlSpeed = `
+SELECT ?item ?itemLabel ?life ?mass ?spd WHERE {
+  {
+    SELECT DISTINCT ?item WHERE {
+      ?item wdt:P2052 ?s; wdt:P31 wd:Q16521.
+      FILTER(?s > 0.5 && ?s <= 400)
+    }
+    LIMIT 500
+  }
+  ?item wdt:P2052 ?spd.
+  OPTIONAL { ?item wdt:P2250 ?life. }
+  OPTIONAL { ?item wdt:P2067 ?mass. }
+  SERVICE wikibase:label { bd:serviceParam wikibase:language "en". }
+}
+LIMIT 1000
+`;
+  const rowsA = await querySparql(sparqlLife, 'wildlife-life');
+  await sleep(600);
+  const rowsB = await querySparql(sparqlSpeed, 'wildlife-speed');
+
   const extras = [...CURATED_WILDLIFE_EXTRAS];
-  for (const r of rows) {
+  for (const r of [...rowsA, ...rowsB]) {
     const name = cleanLabel(r.itemLabel?.value);
-    const lifespan = parseNum(r, 'lifespan');
-    const weight = parseNum(r, 'weight');
-    const topSpeed = parseNum(r, 'speed');
-    const fam = parseNum(r, 'fam') ?? 40;
+    const lifespan = parseNum(r, 'life');
+    const weight = parseNum(r, 'mass');
+    const topSpeed = parseNum(r, 'spd');
     if (!name) continue;
     if (!lifespan && !weight && !topSpeed) continue;
     const entry = {
       id: slugify('wd-an', name),
       name,
-      aliases: parseAliases(r.alts?.value, name),
-      familiarity: Math.round(fam),
+      familiarity: 55,
     };
     if (lifespan && lifespan >= 1 && lifespan <= 250) entry.lifespan = Math.round(lifespan);
     if (weight && weight > 0.001 && weight <= 200000) entry.weight = Math.round(weight * 100) / 100;
-    if (topSpeed && topSpeed > 1 && topSpeed <= 400) entry.topSpeed = Math.round(topSpeed * 10) / 10;
+    if (topSpeed && topSpeed > 0.5 && topSpeed <= 400) entry.topSpeed = Math.round(topSpeed * 10) / 10;
     extras.push(entry);
   }
-  return mergeEntities(ANIMALS, extras);
+  return mergeEntities(ANIMALS, extras, 'wildlife');
 }
 
 /* ============================================================================
- * 5. LANDMARKS (Towers, skyscrapers, monuments, bridges, temples, stadiums)
+ * 5. LANDMARKS (~1,200+ attractions, natural wonders, museums, towers, bridges)
  * ========================================================================== */
 async function harvestLandmarks() {
-  const sparql = `
-SELECT ?item ?itemLabel
-  (MAX(?h) AS ?height)
-  (MIN(YEAR(?inc)) AS ?yearOpened)
-  (MAX(?sitelinks) AS ?fam)
-WHERE {
-  VALUES ?cls { wd:Q11303 wd:Q12518 wd:Q4989906 }
-  ?item wdt:P31 ?cls.
-  ?item wdt:P2048 ?h.
-  FILTER(?h >= 15 && ?h <= 1000)
-  ?item wikibase:sitelinks ?sitelinks.
-  FILTER(?sitelinks >= 18)
+  const sparqlVisitors = `
+SELECT ?item ?itemLabel ?vis ?h ?inc WHERE {
+  {
+    SELECT DISTINCT ?item WHERE {
+      ?item wdt:P1174 ?v.
+      FILTER(?v >= 200000 && ?v <= 200000000)
+    }
+    LIMIT 900
+  }
+  ?item wdt:P1174 ?vis.
+  OPTIONAL { ?item wdt:P2048 ?h. }
   OPTIONAL { ?item wdt:P571 ?inc. }
   SERVICE wikibase:label { bd:serviceParam wikibase:language "en". }
 }
-GROUP BY ?item ?itemLabel
-LIMIT 750
+LIMIT 1800
 `;
-  const rows = await querySparql(sparql, 'landmarks');
+  const sparqlSkyscrapers = `
+SELECT ?item ?itemLabel ?h ?inc WHERE {
+  {
+    SELECT DISTINCT ?item WHERE {
+      VALUES ?cls { wd:Q11303 wd:Q12518 wd:Q4989906 wd:Q12280 }
+      ?item wdt:P31 ?cls; wdt:P2048 ?ht.
+      FILTER(?ht >= 30 && ?ht <= 1000)
+    }
+    LIMIT 900
+  }
+  ?item wdt:P2048 ?h.
+  OPTIONAL { ?item wdt:P571 ?inc. }
+  SERVICE wikibase:label { bd:serviceParam wikibase:language "en". }
+}
+LIMIT 1600
+`;
+  const rowsVis = await querySparql(sparqlVisitors, 'landmarks-visitors');
+  await sleep(600);
+  const rowsStruct = await querySparql(sparqlSkyscrapers, 'landmarks-structures');
+
   const extras = [];
-  for (const r of rows) {
+  for (const r of [...rowsVis, ...rowsStruct]) {
     const name = cleanLabel(r.itemLabel?.value);
-    const height = parseNum(r, 'height');
-    const yearOpened = parseNum(r, 'yearOpened');
-    const fam = parseNum(r, 'fam') ?? 35;
-    if (!name || (!height && !yearOpened)) continue;
+    const height = parseNum(r, 'h');
+    const incStr = r.inc?.value;
+    const yearMatch = incStr ? String(incStr).match(/^([+-]?\d{1,4})/) : null;
+    const yearOpened = yearMatch ? Number(yearMatch[1]) : undefined;
+    const visitorsRaw = parseNum(r, 'vis');
+    if (!name || (!height && !yearOpened && !visitorsRaw)) continue;
     const entry = {
       id: slugify('wd-lm', name),
       name,
-      aliases: parseAliases(r.alts?.value, name),
-      familiarity: Math.round(fam),
+      familiarity: visitorsRaw ? 75 : 50,
     };
-    if (height && height >= 5 && height <= 1000) entry.height = Math.round(height);
-    if (yearOpened && yearOpened >= -3000 && yearOpened <= 2026) entry.yearOpened = Math.round(yearOpened);
+    if (height && height >= 3 && height <= 9000) entry.height = Math.round(height);
+    if (yearOpened !== undefined && Number.isFinite(yearOpened) && yearOpened >= -3500 && yearOpened <= 2026) {
+      entry.yearOpened = Math.round(yearOpened);
+    }
+    if (visitorsRaw && visitorsRaw >= 20_000 && visitorsRaw <= 200_000_000) {
+      entry.annualVisitors = Math.round((visitorsRaw / 1_000_000) * 100) / 100;
+    }
     extras.push(entry);
   }
-  return mergeEntities(LANDMARKS, extras);
+  return mergeEntities(LANDMARKS, extras, 'landmarks');
 }
 
 /* ============================================================================
- * 6. HISTORY (Wars, battles, treaties, discoveries, inventions, iconic companies)
+ * 6. HISTORY (~1,100+ wars, battles, treaties, revolutions, spaceflights, & inventions)
  * ========================================================================== */
 async function harvestHistory() {
-  const sparql = `
-SELECT ?item ?itemLabel
-  (MIN(YEAR(?dt)) AS ?eventYear)
-  (MAX(?sitelinks) AS ?fam)
-WHERE {
-  VALUES ?cls { wd:Q198 wd:Q131569 wd:Q10931 }
-  ?item wdt:P31 ?cls.
-  ?item wikibase:sitelinks ?sitelinks.
-  FILTER(?sitelinks >= 35)
-  { ?item wdt:P585 ?dt. }
-  UNION
-  { ?item wdt:P580 ?dt. }
-  UNION
-  { ?item wdt:P571 ?dt. }
+  const sparqlEvents = `
+SELECT ?item ?itemLabel ?dt WHERE {
+  {
+    SELECT DISTINCT ?item WHERE {
+      VALUES ?cls { wd:Q198 wd:Q131569 wd:Q10931 wd:Q45382 wd:Q2133344 }
+      ?item wdt:P31 ?cls.
+    }
+    LIMIT 900
+  }
+  { ?item wdt:P585 ?dt. } UNION { ?item wdt:P580 ?dt. } UNION { ?item wdt:P571 ?dt. }
   SERVICE wikibase:label { bd:serviceParam wikibase:language "en". }
 }
-GROUP BY ?item ?itemLabel
-LIMIT 900
+LIMIT 1600
 `;
-  const rows = await querySparql(sparql, 'history');
+  const sparqlInventions = `
+SELECT ?item ?itemLabel ?dt WHERE {
+  {
+    SELECT DISTINCT ?item WHERE {
+      ?item wdt:P61 ?inv; wdt:P575 ?d.
+    }
+    LIMIT 800
+  }
+  ?item wdt:P575 ?dt.
+  SERVICE wikibase:label { bd:serviceParam wikibase:language "en". }
+}
+LIMIT 1400
+`;
+  const rowsEv = await querySparql(sparqlEvents, 'history-events');
+  await sleep(600);
+  const rowsInv = await querySparql(sparqlInventions, 'history-inventions');
+
   const extras = [];
-  for (const r of rows) {
+  for (const r of [...rowsEv, ...rowsInv]) {
     const name = cleanLabel(r.itemLabel?.value);
-    const eventYear = parseNum(r, 'eventYear');
-    const fam = parseNum(r, 'fam') ?? 45;
-    if (!name || !eventYear || eventYear < 1000 || eventYear > 2026) continue;
+    const dtStr = r.dt?.value;
+    const yrMatch = dtStr ? String(dtStr).match(/^([+-]?\d{4})/) : null;
+    const eventYear = yrMatch ? Number(yrMatch[1]) : undefined;
+    if (!name || !eventYear || !Number.isFinite(eventYear) || eventYear < 1000 || eventYear > 2026) continue;
     extras.push({
       id: slugify('wd-hi', name),
       name,
-      aliases: parseAliases(r.alts?.value, name),
-      familiarity: Math.round(fam),
+      familiarity: 55,
       eventYear: Math.round(eventYear),
     });
   }
-  return mergeEntities(HISTORY_EVENTS, extras);
+  return mergeEntities(HISTORY_EVENTS, extras, 'history');
 }
 
 /* ============================================================================
@@ -691,6 +793,78 @@ const CURATED_FOOD_EXTRAS = [
   { id: 'fd-almond-milk', name: 'Almond Milk', aliases: ['Unsweetened Almond Milk'], calories: 15, protein: 0.6, carbs: 0.6, familiarity: 120 },
   { id: 'fd-oat-milk', name: 'Oat Milk', aliases: ['Oatmilk'], calories: 48, protein: 1.0, carbs: 7.0, familiarity: 120 },
   { id: 'fd-coffee', name: 'Black Coffee', aliases: ['Coffee', 'Espresso'], calories: 2, protein: 0.3, carbs: 0, familiarity: 140 },
+  // Extra Everyday Snacks, Candies, Fast Foods, Fruits, Meats & Drinks
+  { id: 'fd-snickers', name: 'Snickers Bar', aliases: ['Snickers'], calories: 488, protein: 7.5, carbs: 60, familiarity: 135 },
+  { id: 'fd-kitkat', name: 'Kit Kat', aliases: ['KitKat'], calories: 518, protein: 7.0, carbs: 65, familiarity: 135 },
+  { id: 'fd-twix', name: 'Twix', calories: 495, protein: 4.9, carbs: 65, familiarity: 130 },
+  { id: 'fd-mms', name: "M&M's", aliases: ['M&Ms', 'MMs'], calories: 492, protein: 4.3, carbs: 71, familiarity: 135 },
+  { id: 'fd-skittles', name: 'Skittles', calories: 405, protein: 0, carbs: 91, familiarity: 130 },
+  { id: 'fd-gummy-bears', name: 'Gummy Bears', aliases: ['Haribo', 'Gummies'], calories: 343, protein: 6.9, carbs: 77, familiarity: 130 },
+  { id: 'fd-marshmallows', name: 'Marshmallows', aliases: ['Marshmallow'], calories: 318, protein: 1.8, carbs: 81, familiarity: 130 },
+  { id: 'fd-pringles', name: 'Pringles', calories: 536, protein: 4.0, carbs: 53, familiarity: 135 },
+  { id: 'fd-cheetos', name: 'Cheetos', calories: 566, protein: 6.0, carbs: 53, familiarity: 130 },
+  { id: 'fd-peanut-mms', name: 'Reeses Peanut Butter Cups', aliases: ['Reeses'], calories: 515, protein: 10.5, carbs: 55, familiarity: 130 },
+  { id: 'fd-kinder-bueno', name: 'Kinder Bueno', aliases: ['Kinder', 'Kinder Chocolate'], calories: 572, protein: 8.6, carbs: 49.5, familiarity: 135 },
+  { id: 'fd-ferrero-rocher', name: 'Ferrero Rocher', calories: 603, protein: 8.2, carbs: 44.4, familiarity: 130 },
+  { id: 'fd-toblerone', name: 'Toblerone', calories: 535, protein: 5.6, carbs: 60, familiarity: 125 },
+  { id: 'fd-churros', name: 'Churros', aliases: ['Churro'], calories: 447, protein: 4.6, carbs: 42, familiarity: 125 },
+  { id: 'fd-cinnamon-roll', name: 'Cinnamon Roll', aliases: ['Cinnabon'], calories: 360, protein: 6.0, carbs: 54, familiarity: 125 },
+  { id: 'fd-muffin', name: 'Blueberry Muffin', aliases: ['Muffin', 'Chocolate Muffin'], calories: 377, protein: 4.5, carbs: 54, familiarity: 130 },
+  { id: 'fd-cupcake', name: 'Cupcake', aliases: ['Vanilla Cupcake'], calories: 350, protein: 3.5, carbs: 56, familiarity: 125 },
+  { id: 'fd-apple-pie', name: 'Apple Pie', aliases: ['Pie'], calories: 237, protein: 1.9, carbs: 34, familiarity: 130 },
+  { id: 'fd-chocolate-chip-cookie', name: 'Chocolate Chip Cookie', aliases: ['Cookie', 'Cookies'], calories: 488, protein: 5.4, carbs: 66, familiarity: 140 },
+  { id: 'fd-macaron', name: 'Macaron', aliases: ['French Macaron'], calories: 404, protein: 7.0, carbs: 57, familiarity: 120 },
+  { id: 'fd-gelato', name: 'Gelato', aliases: ['Sorbet'], calories: 175, protein: 3.8, carbs: 25, familiarity: 125 },
+  { id: 'fd-french-toast', name: 'French Toast', calories: 229, protein: 7.7, carbs: 25, familiarity: 130 },
+  { id: 'fd-sourdough', name: 'Sourdough Bread', aliases: ['Sourdough'], calories: 274, protein: 11, carbs: 52, familiarity: 130 },
+  { id: 'fd-baguette', name: 'French Baguette', aliases: ['Baguette'], calories: 272, protein: 9.4, carbs: 55, familiarity: 130 },
+  { id: 'fd-tortilla', name: 'Flour Tortilla', aliases: ['Tortilla', 'Corn Tortilla'], calories: 312, protein: 8.2, carbs: 52, familiarity: 125 },
+  { id: 'fd-naan', name: 'Naan Bread', aliases: ['Naan', 'Garlic Naan'], calories: 290, protein: 9.0, carbs: 50, familiarity: 125 },
+  { id: 'fd-taco', name: 'Beef Taco', aliases: ['Taco', 'Tacos'], calories: 226, protein: 9.0, carbs: 20, familiarity: 135 },
+  { id: 'fd-chicken-wings', name: 'Chicken Wings', aliases: ['Buffalo Wings', 'Hot Wings'], calories: 290, protein: 27, carbs: 0.5, familiarity: 135 },
+  { id: 'fd-pork-chop', name: 'Pork Chop', aliases: ['Pork', 'Roast Pork'], calories: 231, protein: 26, carbs: 0, familiarity: 130 },
+  { id: 'fd-meatballs', name: 'Beef Meatballs', aliases: ['Meatballs', 'Meatball'], calories: 245, protein: 17, carbs: 8, familiarity: 125 },
+  { id: 'fd-duck-meat', name: 'Roast Duck', aliases: ['Duck Meat'], calories: 337, protein: 19, carbs: 0, familiarity: 115 },
+  { id: 'fd-lobster-meat', name: 'Cooked Lobster', aliases: ['Lobster'], calories: 89, protein: 19, carbs: 0, familiarity: 120 },
+  { id: 'fd-crab-meat', name: 'Crab Meat', aliases: ['Crab'], calories: 87, protein: 18, carbs: 0, familiarity: 120 },
+  { id: 'fd-oysters', name: 'Oysters', aliases: ['Oyster'], calories: 68, protein: 7, carbs: 3.9, familiarity: 115 },
+  { id: 'fd-brie', name: 'Brie Cheese', aliases: ['Brie', 'Camembert'], calories: 334, protein: 21, carbs: 0.5, familiarity: 120 },
+  { id: 'fd-gouda', name: 'Gouda Cheese', aliases: ['Gouda'], calories: 356, protein: 25, carbs: 2.2, familiarity: 120 },
+  { id: 'fd-halloumi', name: 'Halloumi Cheese', aliases: ['Halloumi'], calories: 321, protein: 22, carbs: 2.0, familiarity: 120 },
+  { id: 'fd-ricotta', name: 'Ricotta Cheese', aliases: ['Ricotta'], calories: 174, protein: 11, carbs: 3.0, familiarity: 115 },
+  { id: 'fd-sour-cream', name: 'Sour Cream', calories: 193, protein: 2.4, carbs: 4.6, familiarity: 120 },
+  { id: 'fd-whipped-cream', name: 'Whipped Cream', aliases: ['Heavy Cream'], calories: 257, protein: 3.2, carbs: 12.5, familiarity: 120 },
+  { id: 'fd-coconut-oil', name: 'Coconut Oil', calories: 862, protein: 0, carbs: 0, familiarity: 120 },
+  { id: 'fd-sunflower-seeds', name: 'Sunflower Seeds', calories: 584, protein: 21, carbs: 20, familiarity: 125 },
+  { id: 'fd-pumpkin-seeds', name: 'Pumpkin Seeds', calories: 559, protein: 30, carbs: 11, familiarity: 120 },
+  { id: 'fd-chia-seeds', name: 'Chia Seeds', calories: 486, protein: 17, carbs: 42, familiarity: 120 },
+  { id: 'fd-hazelnuts', name: 'Hazelnuts', aliases: ['Hazelnut'], calories: 628, protein: 15, carbs: 17, familiarity: 120 },
+  { id: 'fd-pecans', name: 'Pecans', aliases: ['Pecan'], calories: 691, protein: 9.2, carbs: 14, familiarity: 120 },
+  { id: 'fd-macadamia', name: 'Macadamia Nuts', aliases: ['Macadamia'], calories: 718, protein: 7.9, carbs: 14, familiarity: 115 },
+  { id: 'fd-papaya', name: 'Papaya', calories: 43, protein: 0.5, carbs: 11, familiarity: 120 },
+  { id: 'fd-passion-fruit', name: 'Passion Fruit', calories: 97, protein: 2.2, carbs: 23, familiarity: 115 },
+  { id: 'fd-dragon-fruit', name: 'Dragon Fruit', aliases: ['Pitaya'], calories: 60, protein: 1.2, carbs: 13, familiarity: 115 },
+  { id: 'fd-lychee', name: 'Lychee', calories: 66, protein: 0.8, carbs: 17, familiarity: 115 },
+  { id: 'fd-apricot', name: 'Apricot', aliases: ['Apricots'], calories: 48, protein: 1.4, carbs: 11, familiarity: 120 },
+  { id: 'fd-figs', name: 'Fresh Figs', aliases: ['Fig', 'Figs'], calories: 74, protein: 0.8, carbs: 19, familiarity: 120 },
+  { id: 'fd-blackberries', name: 'Blackberries', aliases: ['Blackberry'], calories: 43, protein: 1.4, carbs: 10, familiarity: 120 },
+  { id: 'fd-cranberries', name: 'Cranberries', aliases: ['Cranberry'], calories: 46, protein: 0.5, carbs: 12, familiarity: 115 },
+  { id: 'fd-beets', name: 'Beetroot', aliases: ['Beets', 'Beet'], calories: 43, protein: 1.6, carbs: 10, familiarity: 120 },
+  { id: 'fd-radish', name: 'Radish', aliases: ['Radishes'], calories: 16, protein: 0.7, carbs: 3.4, familiarity: 115 },
+  { id: 'fd-artichoke', name: 'Artichoke', calories: 47, protein: 3.3, carbs: 11, familiarity: 115 },
+  { id: 'fd-brussels-sprouts', name: 'Brussels Sprouts', calories: 43, protein: 3.4, carbs: 9, familiarity: 120 },
+  { id: 'fd-green-beans', name: 'Green Beans', aliases: ['String Beans'], calories: 31, protein: 1.8, carbs: 7, familiarity: 120 },
+  { id: 'fd-pumpkin', name: 'Pumpkin', aliases: ['Butternut Squash'], calories: 26, protein: 1.0, carbs: 6.5, familiarity: 125 },
+  { id: 'fd-pho', name: 'Beef Pho', aliases: ['Pho', 'Vietnamese Noodle Soup'], calories: 85, protein: 6.5, carbs: 10, familiarity: 125 },
+  { id: 'fd-biryani', name: 'Chicken Biryani', aliases: ['Biryani'], calories: 165, protein: 9.0, carbs: 21, familiarity: 125 },
+  { id: 'fd-butter-chicken', name: 'Butter Chicken', aliases: ['Chicken Tikka Masala'], calories: 175, protein: 14, carbs: 6, familiarity: 125 },
+  { id: 'fd-miso-soup', name: 'Miso Soup', calories: 35, protein: 2.5, carbs: 4.5, familiarity: 120 },
+  { id: 'fd-apple-juice', name: 'Apple Juice', calories: 46, protein: 0.1, carbs: 11.3, familiarity: 130 },
+  { id: 'fd-red-bull', name: 'Red Bull', aliases: ['Energy Drink', 'Monster Energy'], calories: 45, protein: 0, carbs: 11, familiarity: 135 },
+  { id: 'fd-green-tea', name: 'Green Tea', aliases: ['Tea', 'Black Tea'], calories: 1, protein: 0, carbs: 0, familiarity: 135 },
+  { id: 'fd-latte', name: 'Caffe Latte', aliases: ['Latte', 'Cappuccino'], calories: 54, protein: 3.0, carbs: 4.8, familiarity: 135 },
+  { id: 'fd-chocolate-milk', name: 'Chocolate Milk', aliases: ['Shoko'], calories: 83, protein: 3.2, carbs: 10.3, familiarity: 135 },
+  { id: 'fd-water', name: 'Water', aliases: ['Sparkling Water', 'Mineral Water'], calories: 0, protein: 0, carbs: 0, familiarity: 150 },
 ];
 
 async function main() {
@@ -716,7 +890,7 @@ async function main() {
     coreTarget: e.coreTarget !== false,
   }));
 
-  const food = mergeEntities(FOODS, CURATED_FOOD_EXTRAS);
+  const food = mergeEntities(FOODS, CURATED_FOOD_EXTRAS, 'food');
 
   const outputs = {
     geography: countries,

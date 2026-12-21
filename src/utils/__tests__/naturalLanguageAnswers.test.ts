@@ -4,6 +4,7 @@ import { ELEMENTS } from '../../data/elements';
 import { FOODS } from '../../data/foods';
 import { VIDEO_GAMES } from '../../data/games';
 import { HISTORY_EVENTS } from '../../data/history';
+import { LANDMARKS } from '../../data/landmarks';
 import { MOVIES } from '../../data/movies';
 import type { AnyEntity } from '../../types/game';
 import { resolveAutocorrectEntity } from '../fuzzySearch';
@@ -99,6 +100,52 @@ describe('Natural-Language Autocorrect, Disambiguation & Live Fallback', () => {
     expect(resolveAutocorrectEntity(COUNTRIES, 'xyzqwert', empty).status).toBe('none');
     expect(resolveAutocorrectEntity(COUNTRIES, 'sonos', empty).status).toBe('none');
     expect(resolveAutocorrectEntity(ELEMENTS, 'sonos', empty).status).toBe('none');
+  });
+
+  it('resolves Grand Canyon, Great Wall of China, and iconic Israeli moments/landmarks/foods', () => {
+    const empty = new Set<string>();
+
+    const gc = resolveAutocorrectEntity(LANDMARKS, 'grand canyon', empty);
+    expect(gc.status).toBe('exact');
+    if (gc.status === 'exact') {
+      expect(gc.entity.name).toBe('Grand Canyon');
+    }
+
+    const gw = resolveAutocorrectEntity(LANDMARKS, 'great wall of china', empty);
+    expect(gw.status).toBe('exact');
+    if (gw.status === 'exact') {
+      expect(gw.entity.name).toBe('Great Wall of China');
+    }
+
+    const kotel = resolveAutocorrectEntity(LANDMARKS, 'kotel', empty);
+    expect(kotel.status).toBe('exact');
+    if (kotel.status === 'exact') {
+      expect(kotel.entity.name).toBe('Western Wall');
+    }
+
+    const yomKippur = resolveAutocorrectEntity(HISTORY_EVENTS, 'yom kippur war', empty);
+    expect(yomKippur.status).toBe('exact');
+    if (yomKippur.status === 'exact') {
+      expect(yomKippur.entity.name).toBe('Yom Kippur War');
+    }
+
+    const sixDay = resolveAutocorrectEntity(HISTORY_EVENTS, 'six day war', empty);
+    expect(sixDay.status).toBe('exact');
+
+    const israelFounded = resolveAutocorrectEntity(HISTORY_EVENTS, 'israel founded', empty);
+    expect(israelFounded.status).toBe('exact');
+
+    const waze = resolveAutocorrectEntity(HISTORY_EVENTS, 'waze', empty);
+    expect(waze.status).toBe('exact');
+
+    const ironDome = resolveAutocorrectEntity(HISTORY_EVENTS, 'iron dome', empty);
+    expect(ironDome.status).toBe('exact');
+
+    const bamba = resolveAutocorrectEntity(FOODS, 'bamba', empty);
+    expect(bamba.status).toBe('exact');
+
+    const shakshuka = resolveAutocorrectEntity(FOODS, 'shakshuka', empty);
+    expect(shakshuka.status).toBe('exact');
   });
 
   it('resolves unknown food via mocked OpenFoodFacts live fallback', async () => {

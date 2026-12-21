@@ -104,4 +104,11 @@ export const ANIMALS: AnimalEntity[] = [
   { id: 'alligator', name: 'American Alligator', aliases: ['Alligator', 'Gator'], topSpeed: 32, lifespan: 50, weight: 230 },
   { id: 'king-cobra', name: 'King Cobra', aliases: ['Cobra', 'Snake'], topSpeed: 19, lifespan: 20, weight: 6 },
   { id: 'green-iguana', name: 'Green Iguana', aliases: ['Iguana'], topSpeed: 35, lifespan: 15, weight: 4 },
+
+  /* Regional & Israeli Wildlife */
+  { id: 'nubian-ibex', name: 'Nubian Ibex', aliases: ['Ibex', 'Yael'], topSpeed: 50, lifespan: 15, weight: 65, familiarity: 115, coreTarget: false },
+  { id: 'rock-hyrax', name: 'Rock Hyrax', aliases: ['Hyrax', 'Shafan Sela', 'Dassie'], topSpeed: 20, lifespan: 10, weight: 4.0, familiarity: 110, coreTarget: false },
+  { id: 'hoopoe', name: 'Eurasian Hoopoe', aliases: ['Hoopoe', 'Duchifat'], topSpeed: 40, lifespan: 10, weight: 0.07, familiarity: 115, coreTarget: false },
+  { id: 'arabian-oryx', name: 'Arabian Oryx', aliases: ['Oryx'], topSpeed: 60, lifespan: 20, weight: 75, familiarity: 110, coreTarget: false },
+  { id: 'golden-jackal', name: 'Golden Jackal', aliases: ['Jackal'], topSpeed: 55, lifespan: 10, weight: 11, familiarity: 115, coreTarget: false },
 ];
