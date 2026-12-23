@@ -91,7 +91,7 @@ function parseNum(binding, field) {
 async function querySparql(sparql, label) {
   for (let attempt = 1; attempt <= 2; attempt += 1) {
     const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 32000);
+    const timer = setTimeout(() => controller.abort(), 75000);
     try {
       const url = `${SPARQL_ENDPOINT}?format=json&query=${encodeURIComponent(sparql)}`;
       const res = await fetch(url, {
@@ -234,6 +234,12 @@ WHERE {
   { ?item wdt:P31 wd:Q6256. }
   UNION
   { ?item wdt:P31 wd:Q161243. }
+  UNION
+  { ?item wdt:P31 wd:Q3336843. }
+  UNION
+  { ?item wdt:P31 wd:Q46395. }
+  UNION
+  { ?item wdt:P31 wd:Q783733. }
   FILTER NOT EXISTS { ?item wdt:P576 ?dissolved. }
   ?item wdt:P1082 ?pop.
   ?item wdt:P2046 ?area.
@@ -241,7 +247,7 @@ WHERE {
   SERVICE wikibase:label { bd:serviceParam wikibase:language "en". }
 }
 GROUP BY ?item ?itemLabel
-LIMIT 360
+LIMIT 450
 `;
   const rows = await querySparql(sparql, 'countries');
   const extras = [];
@@ -287,24 +293,21 @@ SELECT ?item ?itemLabel ?pub ?dur ?bo WHERE {
 }
 LIMIT 3200
 `;
-  const sparqlOscar = `
+  const sparqlRottenTomatoes = `
 SELECT ?item ?itemLabel ?pub ?dur WHERE {
   {
-    SELECT DISTINCT ?item WHERE {
-      VALUES ?aw { wd:Q102427 wd:Q103360 wd:Q106291 wd:Q1011547 }
-      ?item wdt:P166 ?aw; wdt:P31 wd:Q11424.
+    SELECT ?item ?pub ?dur WHERE {
+      ?item wdt:P1258 ?rt; wdt:P2047 ?dur; wdt:P577 ?pub.
+      FILTER(?dur >= 50 && ?dur <= 320)
     }
-    LIMIT 800
+    LIMIT 2600
   }
-  ?item wdt:P577 ?pub.
-  OPTIONAL { ?item wdt:P2047 ?dur. }
   SERVICE wikibase:label { bd:serviceParam wikibase:language "en". }
 }
-LIMIT 1600
 `;
   const rowsA = await querySparql(sparqlBoxOffice, 'cinema-bo');
   await sleep(600);
-  const rowsB = await querySparql(sparqlOscar, 'cinema-oscars');
+  const rowsB = await querySparql(sparqlRottenTomatoes, 'cinema-rt');
   const extras = [];
   for (const r of [...rowsA, ...rowsB]) {
     const name = cleanLabel(r.itemLabel?.value);
@@ -348,23 +351,20 @@ SELECT ?item ?itemLabel ?pub ?sold WHERE {
 }
 LIMIT 1600
 `;
-  const sparqlPlatforms = `
+  const sparqlSteam = `
 SELECT ?item ?itemLabel ?pub WHERE {
   {
-    SELECT DISTINCT ?item WHERE {
-      VALUES ?plat { wd:Q19610114 wd:Q63184502 }
-      ?item wdt:P400 ?plat; wdt:P31 wd:Q7889.
+    SELECT ?item ?pub WHERE {
+      ?item wdt:P1733 ?st; wdt:P577 ?pub.
     }
-    LIMIT 900
+    LIMIT 2200
   }
-  ?item wdt:P577 ?pub.
   SERVICE wikibase:label { bd:serviceParam wikibase:language "en". }
 }
-LIMIT 1600
 `;
   const rowsSold = await querySparql(sparqlSold, 'gaming-sold');
   await sleep(600);
-  const rowsPlat = await querySparql(sparqlPlatforms, 'gaming-platforms');
+  const rowsPlat = await querySparql(sparqlSteam, 'gaming-steam');
 
   const extras = [];
   for (const r of [...rowsSold, ...rowsPlat]) {
@@ -550,12 +550,25 @@ SELECT ?item ?itemLabel ?life ?mass ?spd WHERE {
 }
 LIMIT 1000
 `;
+  const sparqlCommonMass = `
+SELECT ?item (?cn AS ?itemLabel) ?life ?mass ?spd WHERE {
+  ?item wdt:P1843 ?cn.
+  FILTER(LANG(?cn) = "en")
+  ?item wdt:P2067 ?mass.
+  FILTER(?mass > 0.002 && ?mass <= 200000)
+  OPTIONAL { ?item wdt:P2250 ?life. }
+  OPTIONAL { ?item wdt:P2052 ?spd. }
+}
+LIMIT 1400
+`;
   const rowsA = await querySparql(sparqlLife, 'wildlife-life');
   await sleep(600);
   const rowsB = await querySparql(sparqlSpeed, 'wildlife-speed');
+  await sleep(600);
+  const rowsC = await querySparql(sparqlCommonMass, 'wildlife-common-mass');
 
   const extras = [...CURATED_WILDLIFE_EXTRAS];
-  for (const r of [...rowsA, ...rowsB]) {
+  for (const r of [...rowsA, ...rowsB, ...rowsC]) {
     const name = cleanLabel(r.itemLabel?.value);
     const lifespan = parseNum(r, 'life');
     const weight = parseNum(r, 'mass');
@@ -595,28 +608,59 @@ SELECT ?item ?itemLabel ?vis ?h ?inc WHERE {
 }
 LIMIT 1800
 `;
-  const sparqlSkyscrapers = `
-SELECT ?item ?itemLabel ?h ?inc WHERE {
+  const sparqlVisitorsMore = `
+SELECT ?item ?itemLabel ?vis ?h ?inc WHERE {
   {
     SELECT DISTINCT ?item WHERE {
-      VALUES ?cls { wd:Q11303 wd:Q12518 wd:Q4989906 wd:Q12280 }
-      ?item wdt:P31 ?cls; wdt:P2048 ?ht.
-      FILTER(?ht >= 30 && ?ht <= 1000)
+      ?item wdt:P1174 ?v.
+      FILTER(?v >= 25000 && ?v < 200000)
     }
-    LIMIT 900
+    LIMIT 1100
   }
-  ?item wdt:P2048 ?h.
+  ?item wdt:P1174 ?vis.
+  OPTIONAL { ?item wdt:P2048 ?h. }
   OPTIONAL { ?item wdt:P571 ?inc. }
   SERVICE wikibase:label { bd:serviceParam wikibase:language "en". }
 }
-LIMIT 1600
+LIMIT 1800
+`;
+  const sparqlTallTowers = `
+SELECT ?item ?itemLabel ?h ?inc WHERE {
+  {
+    SELECT ?item ?h WHERE {
+      ?item wdt:P31 wd:Q11303; wdt:P2048 ?h.
+      FILTER(?h >= 120 && ?h <= 1000)
+    }
+    LIMIT 1100
+  }
+  OPTIONAL { ?item wdt:P571 ?inc. }
+  SERVICE wikibase:label { bd:serviceParam wikibase:language "en". }
+}
+LIMIT 1400
+`;
+  const sparqlMountains = `
+SELECT ?item ?itemLabel (?elev AS ?h) WHERE {
+  {
+    SELECT ?item ?elev WHERE {
+      ?item wdt:P31 wd:Q8502; wdt:P2044 ?elev; wdt:P2660 ?prom.
+      FILTER(?elev >= 1800 && ?elev <= 9000 && ?prom >= 1000)
+    }
+    LIMIT 700
+  }
+  SERVICE wikibase:label { bd:serviceParam wikibase:language "en". }
+}
+LIMIT 900
 `;
   const rowsVis = await querySparql(sparqlVisitors, 'landmarks-visitors');
   await sleep(600);
-  const rowsStruct = await querySparql(sparqlSkyscrapers, 'landmarks-structures');
+  const rowsVis2 = await querySparql(sparqlVisitorsMore, 'landmarks-visitors-more');
+  await sleep(600);
+  const rowsTowers = await querySparql(sparqlTallTowers, 'landmarks-skyscrapers');
+  await sleep(600);
+  const rowsMtns = await querySparql(sparqlMountains, 'landmarks-mountains');
 
   const extras = [];
-  for (const r of [...rowsVis, ...rowsStruct]) {
+  for (const r of [...rowsVis, ...rowsVis2, ...rowsTowers, ...rowsMtns]) {
     const name = cleanLabel(r.itemLabel?.value);
     const height = parseNum(r, 'h');
     const incStr = r.inc?.value;
@@ -645,19 +689,29 @@ LIMIT 1600
  * 6. HISTORY (~1,100+ wars, battles, treaties, revolutions, spaceflights, & inventions)
  * ========================================================================== */
 async function harvestHistory() {
-  const sparqlEvents = `
+  const sparqlWars = `
 SELECT ?item ?itemLabel ?dt WHERE {
-  {
-    SELECT DISTINCT ?item WHERE {
-      VALUES ?cls { wd:Q198 wd:Q131569 wd:Q10931 wd:Q45382 wd:Q2133344 }
-      ?item wdt:P31 ?cls.
-    }
-    LIMIT 900
-  }
-  { ?item wdt:P585 ?dt. } UNION { ?item wdt:P580 ?dt. } UNION { ?item wdt:P571 ?dt. }
+  { SELECT ?item ?dt WHERE { ?item wdt:P31 wd:Q198; wdt:P580 ?dt. } LIMIT 700 }
   SERVICE wikibase:label { bd:serviceParam wikibase:language "en". }
 }
-LIMIT 1600
+`;
+  const sparqlTreaties = `
+SELECT ?item ?itemLabel ?dt WHERE {
+  { SELECT ?item ?dt WHERE { ?item wdt:P31 wd:Q131569; wdt:P585 ?dt. } LIMIT 700 }
+  SERVICE wikibase:label { bd:serviceParam wikibase:language "en". }
+}
+`;
+  const sparqlWebsites = `
+SELECT ?item ?itemLabel ?dt WHERE {
+  { SELECT ?item ?dt WHERE { ?item wdt:P31 wd:Q35127; wdt:P571 ?dt. } LIMIT 900 }
+  SERVICE wikibase:label { bd:serviceParam wikibase:language "en". }
+}
+`;
+  const sparqlSpace = `
+SELECT ?item ?itemLabel ?dt WHERE {
+  { SELECT ?item ?dt WHERE { ?item wdt:P31 wd:Q752783; wdt:P619 ?dt. } LIMIT 500 }
+  SERVICE wikibase:label { bd:serviceParam wikibase:language "en". }
+}
 `;
   const sparqlInventions = `
 SELECT ?item ?itemLabel ?dt WHERE {
@@ -672,12 +726,18 @@ SELECT ?item ?itemLabel ?dt WHERE {
 }
 LIMIT 1400
 `;
-  const rowsEv = await querySparql(sparqlEvents, 'history-events');
-  await sleep(600);
-  const rowsInv = await querySparql(sparqlInventions, 'history-inventions');
+  const rWars = await querySparql(sparqlWars, 'history-wars');
+  await sleep(500);
+  const rTreaties = await querySparql(sparqlTreaties, 'history-treaties');
+  await sleep(500);
+  const rWeb = await querySparql(sparqlWebsites, 'history-websites');
+  await sleep(500);
+  const rSpace = await querySparql(sparqlSpace, 'history-space');
+  await sleep(500);
+  const rInv = await querySparql(sparqlInventions, 'history-inventions');
 
   const extras = [];
-  for (const r of [...rowsEv, ...rowsInv]) {
+  for (const r of [...rWars, ...rTreaties, ...rWeb, ...rSpace, ...rInv]) {
     const name = cleanLabel(r.itemLabel?.value);
     const dtStr = r.dt?.value;
     const yrMatch = dtStr ? String(dtStr).match(/^([+-]?\d{4})/) : null;
@@ -867,22 +927,86 @@ const CURATED_FOOD_EXTRAS = [
   { id: 'fd-water', name: 'Water', aliases: ['Sparkling Water', 'Mineral Water'], calories: 0, protein: 0, carbs: 0, familiarity: 150 },
 ];
 
+async function harvestOpenFoodFactsPopular() {
+  const out = [];
+  for (let page = 1; page <= 6; page += 1) {
+    try {
+      const url = `https://world.openfoodfacts.org/cgi/search.pl?action=process&sort_by=unique_scans_n&page_size=100&page=${page}&json=1&fields=product_name,product_name_en,nutriments`;
+      const res = await fetch(url, { headers: { 'User-Agent': USER_AGENT } });
+      if (!res.ok) continue;
+      const json = await res.json();
+      const products = json?.products ?? [];
+      console.log(`[food-off-p${page}] fetched ${products.length} popular foods`);
+      for (const p of products) {
+        const rawName = p.product_name_en || p.product_name;
+        const name = cleanLabel(rawName);
+        if (!name || name.length < 3 || name.length > 46) continue;
+        // Keep clean Latin/Western names so display looks crisp in Departure Mono
+        if (/[^\x00-\x7F\u00C0-\u017F]/.test(name)) continue;
+        const n = p.nutriments ?? {};
+        const kcal = Number(n['energy-kcal_100g']);
+        const prot = Number(n['proteins_100g']);
+        const carbs = Number(n['carbohydrates_100g']);
+        if (!Number.isFinite(kcal) || kcal < 0 || kcal > 920) continue;
+        const entry = {
+          id: slugify('off-fd', name),
+          name,
+          familiarity: 65,
+          calories: Math.round(kcal),
+        };
+        if (Number.isFinite(prot) && prot >= 0 && prot <= 100) entry.protein = Math.round(prot * 10) / 10;
+        if (Number.isFinite(carbs) && carbs >= 0 && carbs <= 100) entry.carbs = Math.round(carbs * 10) / 10;
+        out.push(entry);
+      }
+      await sleep(350);
+    } catch (err) {
+      console.warn(`[food-off-p${page}] failed: ${err?.message ?? err}`);
+    }
+  }
+  return out;
+}
+
 async function main() {
   fs.mkdirSync(OUT_DIR, { recursive: true });
 
-  console.log('Harvesting encyclopedic datasets...');
+  const onlyArg = process.argv.find((a) => a.startsWith('--only='));
+  const onlySet = onlyArg
+    ? new Set(onlyArg.replace('--only=', '').split(',').map((s) => s.trim()))
+    : null;
+  const shouldRun = (cat) => !onlySet || onlySet.has(cat);
 
-  const countries = await harvestCountries();
-  await sleep(1200);
-  const movies = await harvestMovies();
-  await sleep(1200);
-  const games = await harvestGames();
-  await sleep(1200);
-  const wildlife = await harvestWildlife();
-  await sleep(1200);
-  const landmarks = await harvestLandmarks();
-  await sleep(1200);
-  const history = await harvestHistory();
+  console.log('Harvesting encyclopedic datasets...', onlySet ? `(${[...onlySet].join(',')})` : '(all)');
+
+  const countries = shouldRun('geography')
+    ? await harvestCountries()
+    : mergeEntities(COUNTRIES, [], 'geography');
+  if (shouldRun('geography')) await sleep(600);
+
+  const movies = shouldRun('cinema')
+    ? await harvestMovies()
+    : mergeEntities(MOVIES, [], 'cinema');
+  if (shouldRun('cinema')) await sleep(600);
+
+  const games = shouldRun('gaming')
+    ? await harvestGames()
+    : mergeEntities(VIDEO_GAMES, [], 'gaming');
+  if (shouldRun('gaming')) await sleep(600);
+
+  const wildlife = shouldRun('wildlife')
+    ? await harvestWildlife()
+    : mergeEntities(ANIMALS, [], 'wildlife');
+  if (shouldRun('wildlife')) await sleep(600);
+
+  const landmarks = shouldRun('landmarks')
+    ? await harvestLandmarks()
+    : mergeEntities(LANDMARKS, [], 'landmarks');
+  if (shouldRun('landmarks')) await sleep(600);
+
+  const history = shouldRun('history')
+    ? await harvestHistory()
+    : mergeEntities(HISTORY_EVENTS, [], 'history');
+
+  const offFoods = shouldRun('food') ? await harvestOpenFoodFactsPopular() : [];
 
   const elements = ELEMENTS.map((e) => ({
     ...e,
@@ -890,7 +1014,7 @@ async function main() {
     coreTarget: e.coreTarget !== false,
   }));
 
-  const food = mergeEntities(FOODS, CURATED_FOOD_EXTRAS, 'food');
+  const food = mergeEntities(FOODS, [...CURATED_FOOD_EXTRAS, ...offFoods], 'food');
 
   const outputs = {
     geography: countries,
